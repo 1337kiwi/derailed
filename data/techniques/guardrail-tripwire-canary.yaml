@@ -28,6 +28,10 @@ responses:
   - description: ARTEX can run on any model, including abliterated ones, so it is not bound by a single provider's safety controls.
     source: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
 references:
+  - title: 'Classified-leak variant: contributor’s firsthand report (not independently verified)'
+    url: https://github.com/RunSybil/derailed/pull/4
+    publisher: derailed.ai contributor
+    date: 2026-12-03
   - title: 'Context bombs: stopping AI attackers in their tracks'
     url: https://tracebit.com/blog/context-bombs-stopping-ai-attackers-in-their-tracks
     publisher: Tracebit
