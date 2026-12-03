@@ -115,7 +115,7 @@ const nav = [
   ::selection { background: var(--lime); color: var(--bg); }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
   .wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: clamp(8px, 1.5vw, 24px); }
   a { color: var(--lime); text-decoration: none; }
   a.gl { color: inherit; text-decoration: underline dotted var(--dim); text-underline-offset: 3px; }
   a.gl:hover { color: var(--lime); text-decoration-color: var(--lime); }
