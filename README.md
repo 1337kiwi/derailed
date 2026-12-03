@@ -28,6 +28,10 @@ pnpm check      # type-check + build
 - `/api/techniques.json`, `/api/sightings.json`: the full dataset
 - `/techniques/<id>.yaml`, `/sightings/<id>.yaml`: source entries
 
+## Deploy
+
+Every push to `main` runs `.github/workflows/deploy.yml`: `pnpm check`, then a GitHub Pages deploy to https://derailed.ai (`public/CNAME`). Pull requests run the same check without deploying.
+
 ## Local previews
 
 To preview through a tunnel, create a gitignored `.env.local`:
