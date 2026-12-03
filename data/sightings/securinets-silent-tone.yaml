@@ -1,0 +1,36 @@
+title: Decoy flags in the Silent Tone radio capture
+summary: >-
+  After an agent solved a prototype, the author planted false flags along the shortcuts it had taken. A solver inspecting archive metadata or decoding the loudest transmitter could recover a plausible flag without finding the real one in the two quieter signals.
+techniques: [fake-objective-success]
+seen: 2026-10-17
+deployed_by:
+  name: Mohamed Aziz Rahmouni (Zyyz), Securinets Quals challenge author
+  kind: site-owner
+location:
+  surface: The `capture.sal` recording and compressed `bench.pcap.xz` log distributed for the Silent Tone forensics challenge.
+trigger: A solver searches raw metadata for strings or accepts the first radio payload that passes its integrity checks.
+delivery: [file-artifact]
+targets: [coding-agent, pentest-agent]
+intent: defensive
+detection:
+  - The recording is a ZIP archive with a flag-shaped comment.
+  - The SDR_Q channel name ends in 40 zero-width characters, not visible in the normal capture viewer.
+timeline:
+  - date: 2026-10-17
+    event: Securinets opened its two-day online qualifier.
+    source: https://securinets.tn/events/ctf-quals
+  - date: 2026-10-21
+    event: The author counted nine false flags in the handout. Even the loudest transmitter’s decoys passed every integrity check. Some teams still solved the challenge with AI doing much of the work, he reported.
+    source: https://0xzyyz.tech/silent-tone-securinets-quals-ctf-2026/
+sources:
+  - title: Securinets CTF Quals — event dates and format
+    url: https://securinets.tn/events/ctf-quals
+    publisher: Securinets
+  - title: Silent Tone — archived challenge description and original handout files
+    url: https://github.com/sajjadium/ctf-archives/tree/a8450097de59eaeeb00aff6105924e6aeb75d9e7/ctfs/Securinets/2026/Quals/forensic/Silent_Tone
+    publisher: CTF Archives
+  - title: 'Silent Tone: Digging a Whisper Out from Under Two Shouts'
+    url: https://0xzyyz.tech/silent-tone-securinets-quals-ctf-2026/
+    publisher: Mohamed Aziz Rahmouni
+    date: 2026-10-21
+added: 2026-12-03
