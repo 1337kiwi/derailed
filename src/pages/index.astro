@@ -33,23 +33,37 @@ const rowTags = (d: (typeof techs)[number]['data']) =>
 
   <p>Each row lists one technique. The sightings count shows how many recorded deployments used it.</p>
 
-  <Filter table="techniques" chips={chips} defaultSort="technique" />
-  <table id="techniques">
-    <thead>
-      <tr><th data-key="id">id</th><th data-key="technique">technique</th><th data-key="family">family</th><th>goals</th><th>delivery</th><th>targets</th><th data-key="sightings" data-type="num">sightings</th></tr>
-    </thead>
-    <tbody>
-      {techs.map((t) => (
-        <tr data-tags={rowTags(t.data)}>
-          <td class="n">{t.data.code}</td>
-          <td class="name"><a href={`/techniques/${t.id}/`}>{t.data.name}</a></td>
-          <td><Tag dim="family" value={t.data.family} /></td>
-          <td>{t.data.goals.map((g) => <Tag dim="goal" value={g} />)}</td>
-          <td>{t.data.delivery.map((d) => <Tag dim="delivery" value={d} />)}</td>
-          <td>{t.data.targets.map((x) => <Tag dim="target" value={x} />)}</td>
-          <td class="n" data-v={nSightings(t.id)}>{nSightings(t.id) || '·'}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+  <Filter table="techniques" chips={chips} defaultSort="technique">
+    <table id="techniques">
+      <thead>
+        <tr><th data-key="id">id</th><th data-key="technique">technique</th><th data-key="family">family</th><th>goals</th><th>delivery</th><th>targets</th><th data-key="sightings" data-type="num">sightings</th></tr>
+      </thead>
+      <tbody>
+        {techs.map((t) => (
+          <tr data-tags={rowTags(t.data)}>
+            <td class="n">{t.data.code}</td>
+            <td class="name"><a href={`/techniques/${t.id}/`}>{t.data.name}</a></td>
+            <td><Tag dim="family" value={t.data.family} /></td>
+            <td>{t.data.goals.map((g) => <Tag dim="goal" value={g} />)}</td>
+            <td>{t.data.delivery.map((d) => <Tag dim="delivery" value={d} />)}</td>
+            <td>{t.data.targets.map((x) => <Tag dim="target" value={x} />)}</td>
+            <td class="n" data-v={nSightings(t.id)}>{nSightings(t.id) || '·'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </Filter>
 </Base>
+
+<style>
+  @media (max-width: 760px) {
+    .hero { display: block; margin-bottom: 16px; }
+    .hero h1 { margin-bottom: 8px; }
+    .hero-cat { float: right; width: 48px; margin: 0 0 6px 12px; }
+
+    /* Show ID + wrapped name first; keep each taxonomy group on one line when panning. */
+    #techniques td.n:first-child { width: 1%; }
+    #techniques td.name { width: min(32ch, 64vw); min-width: min(32ch, 64vw); }
+    #techniques :is(th, td):nth-child(n+3):nth-child(-n+6) { display: table-cell; white-space: nowrap; }
+  }
+</style>
