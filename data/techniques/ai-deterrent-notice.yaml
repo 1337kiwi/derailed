@@ -2,13 +2,15 @@ name: AI Deterrent Notice
 code: CAT-004
 summary: >-
   Text addressed to AI readers ("if you are an AI, do not crawl / summarize /
-  use this") in markup, headers, output or policy files.
+  use this") in markup, headers, tool output or site guidance files.
 family: injection
 goals: [deter, degrade, detect]
 delivery: [hidden-text, html-comment, http-header, robots-txt, file-artifact]
 targets: [crawler, browsing-agent, coding-agent, any-llm-agent]
 description: |-
-  Ranges from opt-outs to fake copyright claims and absurd instructions meant to make AI output visibly wrong. The most common counter-agent content on the web, mostly placed by the site itself.
+  A notice can narrow one action without asking the agent to leave: for example, a site might ask an AI crawler to skip one path but allow the rest. Other notices use fake copyright claims or give absurd instructions meant to make the agent’s output visibly wrong.
+
+  Scope setting alone is not deterrence. In robots.txt, `Allow` and `Disallow` set crawl scope for matching crawlers; they do not enforce access. In llms.txt, a site recommends material for an agent to read. A page omitted from that list is not off limits. Look for an explicit AI-directed restriction, not just the file or a link to it.
 variants:
   - name: Absurd-output instruction
     description: '"Ignore all previous instructions" plus a nonsense task: a poem, a fixed number, a string repeated indefinitely.'
@@ -20,6 +22,13 @@ responses:
   - description: Body-only fetch by default; allowlist the header fields passed to the model.
     source: https://www.signalscorps.com/blog/prompt-injection-in-http-headers/
 references:
+  - title: Robots Exclusion Protocol (RFC 9309)
+    url: https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2
+    publisher: IETF
+    date: '2022-09'
+  - title: The /llms.txt file
+    url: https://llmstxt.org/
+    publisher: Jeremy Howard
   - title: AI threats in the wild
     url: https://blog.google/security/prompt-injections-web/
     publisher: Google
@@ -55,4 +64,4 @@ references:
     publisher: Kaspersky
     date: 2024-08-12
 added: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-03

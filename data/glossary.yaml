@@ -146,6 +146,14 @@
   term: CTFd
   definition: Open-source platform for running capture-the-flag competitions.
   url: https://github.com/CTFd/CTFd
+- id: robots-txt
+  term: robots.txt
+  definition: A file at the site root that tells matching crawlers which paths to fetch or skip. These rules are not access controls.
+  url: https://www.rfc-editor.org/rfc/rfc9309.html
+- id: llms-txt
+  term: llms.txt
+  definition: A proposed Markdown guide to a site or section. It gives agents context and links to useful material, not a list of permitted or forbidden paths.
+  url: https://llmstxt.org/
 - id: spikestrip
   term: SpikeStrip
   definition: Open-source toolkit that generates decoy content for websites aimed at AI pentest agents.
