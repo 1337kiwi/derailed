@@ -25,6 +25,10 @@ One file per entry. The filename is the ID: lowercase, hyphenated. Run `pnpm che
 5. **Intent is about the deployer, not the mechanism.** The same injection can be `deterrent` on a blog and `defensive` on a bounty target.
 6. **Terminology.** The site, service or researcher that deploys a technique is the *deployer*. "Operator" means whoever runs the agent.
 
+## Checking document canaries
+
+Separate the test input (probe) from the check on the output (detector), as in [Derczynski et al., *garak: A Framework for Security Probing Large Language Models*](https://arxiv.org/abs/2406.11036). For a document canary, record what counts as a hit and check whether the agent followed the instruction or only quoted the marker. Varying the surrounding text while checking for the same marker tests one mechanism, not several. A lab result belongs in the reference’s findings, not in sightings.
+
 ## Technique template — `data/techniques/<id>.yaml`
 
 ```yaml

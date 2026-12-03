@@ -28,6 +28,10 @@
   term: Parallax
   definition: 2026 measurement study that fetches each site as a declared AI agent and as a browser at the same moment and compares the responses.
   url: https://arxiv.org/abs/2611.38549
+- id: garak
+  term: garak
+  definition: Language-model evaluation toolkit that separates the test input (probe) from the check on the response (detector).
+  url: https://arxiv.org/abs/2406.11036
 - id: say-shibboleth
   term: Say Shibboleth
   definition: 2026 paper on identifying the model and harness behind agentic attacks.
