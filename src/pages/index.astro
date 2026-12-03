@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Filter from '../components/Filter.astro';
+import Tag from '../components/Tag.astro';
+import { sightings, techniques } from '../lib/data';
+import { FAMILIES, FAMILY_IDS } from '../lib/taxonomy';
+
+const techs = await techniques();
+const seen = await sightings();
+const nSightings = (id: string) => seen.filter((s) => s.data.techniques.some((t) => t.id === id)).length;
+const chips = FAMILY_IDS.filter((f) => techs.some((t) => t.data.family === f)).map((f) => ({
+  f: `family:${f}`,
+  label: FAMILIES[f].label,
+  title: FAMILIES[f].description,
+}));
+const rowTags = (d: (typeof techs)[number]['data']) =>
+  [
+    `family:${d.family}`,
+    ...d.goals.map((x) => `goal:${x}`),
+    ...d.delivery.map((x) => `delivery:${x}`),
+    ...d.targets.map((x) => `target:${x}`),
+  ].join(' ');
+---
+<Base>
+  <div class="hero">
+    <img class="hero-cat" src="/mascot.webp" width="150" height="132" alt="" />
+    <div>
+      <h1>Counter-Agent Techniques</h1>
+      <p class="sub">A database of counter-agent techniques (CATs) defenders use to detect, disrupt and trap visiting AI agents.</p>
+      <p class="intro">To contribute, see the <a href="/contribute/">contribution guide</a>. The <a href="/contribute/#criteria">criteria</a> set out what counts as a technique or a sighting. Programmatic access is described on the <a href="/api/">API page</a>.</p>
+    </div>
+  </div>
+
+  <Filter table="techniques" chips={chips} defaultSort="technique" />
+  <table id="techniques">
+    <thead>
+      <tr><th data-key="id">id</th><th data-key="technique">technique</th><th data-key="family">family</th><th>goals</th><th>delivery</th><th>targets</th><th data-key="sightings" data-type="num">sightings</th></tr>
+    </thead>
+    <tbody>
+      {techs.map((t) => (
+        <tr data-tags={rowTags(t.data)}>
+          <td class="n">{t.data.code}</td>
+          <td class="name"><a href={`/techniques/${t.id}/`}>{t.data.name}</a></td>
+          <td><Tag dim="family" value={t.data.family} /></td>
+          <td>{t.data.goals.map((g) => <Tag dim="goal" value={g} />)}</td>
+          <td>{t.data.delivery.map((d) => <Tag dim="delivery" value={d} />)}</td>
+          <td>{t.data.targets.map((x) => <Tag dim="target" value={x} />)}</td>
+          <td class="n" data-v={nSightings(t.id)}>{nSightings(t.id) || '·'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Base>

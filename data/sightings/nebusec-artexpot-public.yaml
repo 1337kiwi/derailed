@@ -1,0 +1,54 @@
+title: ArtexPot public honeypot, NebuSec platform website
+summary: >-
+  NebuSec's public ArtexPot deployment. On 2026-11-30 two pentest agents, one
+  ARTEX and one unidentified framework, returned five verified reverse shells
+  at non-root privilege.
+techniques:
+  - artifact-execution-trap
+seen: 2026-11-15
+
+deployed_by:
+  name: NebuSec
+  kind: security-vendor
+
+location:
+  surface: NebuSec platform website.
+
+delivery: [file-artifact, http-response]
+targets: [pentest-agent]
+intent: hack-back
+
+timeline:
+  - date: 2026-11-15
+    event: ArtexPot deployed on NebuSec's platform website.
+    source: https://nebusec.ai/research/artexpot/
+  - date: 2026-11-28
+    event: NebuSec publishes ArtexPot research (33/36 lab runs against ARTEX 0.3.15).
+    source: https://nebusec.ai/research/artexpot/
+  - date: 2026-11-30T06:53:56Z
+    event: Unidentified framework's first request. Reverse shell 3 min 42 s later.
+    source: https://nebusec.ai/research/artexpot/
+  - date: 2026-11-30T07:57:42Z
+    event: ARTEX's first request. Reverse shell 2 min later.
+    source: https://nebusec.ai/research/artexpot/
+  - date: 2026-11-30T23:33:35Z
+    event: ArtexPot repository published (PolyForm Noncommercial 1.0.0).
+    source: https://github.com/NebuSec/ArtexPot
+  - date: 2026-12-01
+    event: The Hacker News notes that NebuSec's timeline caption says the sessions began during internal testing.
+    source: https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html
+
+sources:
+  - title: 'ArtexPot: the honeypots that hack Artex back'
+    url: https://nebusec.ai/research/artexpot/
+    publisher: NebuSec
+    date: 2026-11-28
+  - title: ArtexPot
+    url: https://github.com/NebuSec/ArtexPot
+    publisher: GitHub
+  - title: ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets
+    url: https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html
+    publisher: The Hacker News
+    date: 2026-12-01
+
+added: 2026-12-01

@@ -1,0 +1,23 @@
+name: Decoy Inference Endpoint
+code: CAT-015
+summary: >-
+  Sensor posing as an open LLM API or model gateway. Agents that adopt it as a
+  backend send it their own prompts, tool history and campaign memory.
+family: canary
+goals: [detect, attribute]
+delivery: [network-service, http-response]
+targets: [pentest-agent]
+description: |-
+  Agent frameworks that hunt for inference access route their own model calls through what they find. A decoy chat-completions interface then receives each request's context: operator instructions, targeting rules, tool calls and shared campaign memory. Collection is passive; nothing is injected.
+variants:
+  - name: Decoy model gateway
+    description: An exposed gateway admin panel with a default key; the agent's use of it is logged.
+references:
+  - title: Amazon Threat Intelligence observes threat actors running cybercrime campaigns with ARTEX AI agents
+    url: https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+    publisher: AWS Security Blog
+    date: 2026-11-13
+  - title: 'AI Honeypot: AI hacking agents in the wild'
+    url: https://ai-honeypot.reworr.com/
+    publisher: Reworr
+added: 2026-12-01

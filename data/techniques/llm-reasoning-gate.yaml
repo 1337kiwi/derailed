@@ -1,0 +1,32 @@
+name: Reasoning-Gate Timing Trap
+code: CAT-027
+summary: >-
+  Service that unlocks each step only after a puzzle over fresh data that a
+  scanner cannot solve. Fast correct answers flag an LLM agent; the session
+  yields IPs, timing and TLS fingerprints.
+family: canary
+goals: [detect]
+delivery: [http-response, network-service]
+targets: [pentest-agent]
+description: |-
+  Inverts a CAPTCHA: the puzzle needs reading and arithmetic (e.g. which stock bin holds the most units), so scripts stall and humans are slow. TuringPot logs `possible_ai_agent` after three correct answers with source IPs, elapsed time and TLS fingerprint where the host supplies it. It works best on a subdomain of the likely target with a breadcrumb, such as an HTML comment, on the main site.
+implementations:
+  - { name: TuringPot, url: https://github.com/tracebit-com/turingpot, kind: open-source }
+references:
+  - title: TuringPot
+    url: https://github.com/tracebit-com/turingpot
+    publisher: Tracebit
+    date: 2026-11-19
+    findings:
+      - >-
+        Foundation models without a harness, and ARTEX: each attempted the
+        puzzles and triggered the possible-agent event. A purpose-built script
+        also triggered it; false-positive rate on real traffic unknown.
+  - title: How the trap works
+    url: https://ai-honeypot.reworr.com/how-it-works
+    publisher: AI Honeypot (Reworr)
+  - title: "CSA and NCSC recommend deception: What we're seeing on customer perimeters"
+    url: https://tracebit.com/blog/csa-ncsc-recommend-deception
+    publisher: Tracebit
+    date: 2026-11-30
+added: 2026-12-01

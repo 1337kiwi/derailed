@@ -1,0 +1,51 @@
+title: Tarpit action for AI training crawlers, Akamai Bot Manager
+summary: >-
+  Akamai customers can slow, delay or tarpit AI bot categories instead of
+  denying them. One media customer enabled tarpitting on 2025-07-14; Akamai
+  reports training-crawler volume dropped sharply.
+techniques:
+  - connection-tarpit
+seen: 2025-07-14
+
+deployed_by:
+  name: Akamai
+  kind: cloud-provider
+
+location:
+  surface: Akamai-fronted sites; an unnamed media business.
+
+trigger: Akamai AI bot category (training crawler, unverified AI user agent).
+
+delivery: [http-response]
+targets: [crawler]
+intent: defensive
+
+timeline:
+  - date: 2025-07-14
+    event: Media customer enables the tarpit action.
+    source: https://www.akamai.com/blog/security/ai-pulse-how-ai-bots-surface-your-content
+  - date: 2025-07-15
+    event: Akamai describes tarpitting unwanted AI bots and unverified AI user agents as a policy option.
+    source: https://www.akamai.com/blog/security/ai-llm-bot-management-has-become-business-critical-issue
+  - date: 2025-10-20
+    event: Akamai reports customers either denying (with 402s) or tarpitting and delaying (serving no response).
+    source: https://www.akamai.com/blog/security/ai-pulse-bot-mitigation-is-increasing-everywhere
+  - date: 2025-12-16
+    event: Case study published. Most crawlers backed off; some persisted longer.
+    source: https://www.akamai.com/blog/security/ai-pulse-how-ai-bots-surface-your-content
+
+sources:
+  - title: 'AI Pulse: How AI Bots Surface Your Content'
+    url: https://www.akamai.com/blog/security/ai-pulse-how-ai-bots-surface-your-content
+    publisher: Akamai
+    date: 2025-12-16
+  - title: 'AI Pulse: AI Bot Mitigation Is Increasing Everywhere'
+    url: https://www.akamai.com/blog/security/ai-pulse-bot-mitigation-is-increasing-everywhere
+    publisher: Akamai
+    date: 2025-10-20
+  - title: 'AI and LLM Bot Management Has Become a Business-Critical Issue: Do It Right'
+    url: https://www.akamai.com/blog/security/ai-llm-bot-management-has-become-business-critical-issue
+    publisher: Akamai
+    date: 2025-07-15
+
+added: 2026-12-01

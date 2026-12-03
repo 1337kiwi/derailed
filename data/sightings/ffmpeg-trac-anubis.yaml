@@ -1,0 +1,47 @@
+title: Anubis on FFmpeg Trac
+summary: >-
+  FFmpeg's Trac bug tracker sat behind Anubis by June 2025, when a lead
+  developer said "someone figured out how to make AI solve anubis" and ~100 IPs
+  had to be blocked.
+techniques:
+  - proof-of-work-gate
+seen: 2025-06-15
+seen_approximate: true
+
+deployed_by:
+  name: FFmpeg
+  kind: site-owner
+
+location:
+  host: trac.ffmpeg.org
+  surface: Trac bug tracker and wiki.
+
+delivery: [interstitial]
+targets: [crawler, browsing-agent]
+intent: defensive
+
+detection:
+  - techaro.lol-anubis-cookie-verification
+
+timeline:
+  - date: 2025-06-15T13:35:15Z
+    event: Trac slowed by a "DDOS from 100 different IPs" that solved Anubis; IPs blocked.
+    source: https://ffmpeg.org/pipermail/ffmpeg-devel/2025-June/345215.html
+
+responses:
+  - date: 2025-06-15
+    by: Unidentified (~100 IPs)
+    description: Solved the Anubis challenge. Other list members called it a classic DDoS from residential IPs.
+    source: https://ffmpeg.org/pipermail/ffmpeg-devel/2025-June/345215.html
+
+sources:
+  - title: '[RFC] statictrac, trac and caching'
+    url: https://ffmpeg.org/pipermail/ffmpeg-devel/2025-June/345215.html
+    publisher: ffmpeg-devel
+    date: 2025-06-15
+  - title: '[RFC] statictrac, trac and caching (reply)'
+    url: https://ffmpeg.org/pipermail/ffmpeg-devel/2025-June/345230.html
+    publisher: ffmpeg-devel
+    date: 2025-06-15
+
+added: 2026-12-01

@@ -1,0 +1,105 @@
+name: Agent-Specific Content
+code: CAT-003
+summary: >-
+  Clients classified as AI get a different version of the page than browsers
+  do: redacted, summarized, altered or generated (Markov babble, buggy code,
+  false facts, fake prices).
+family: rabbit-hole
+goals: [degrade, divert]
+delivery: [http-response, generated-content]
+targets: [crawler, browsing-agent]
+description: |-
+  A classifier (AI user-agent token, browser UA without `Sec-Fetch-*` headers, datacenter ASN, requests for previously generated URLs, or a CDN bot category) routes the request to an alternate origin, rewriter or generator. Humans and search crawlers get the original. Nothing in the response marks it as an alternate version. Iocaine answers non-matches with HTTP 421 so the reverse proxy passes them upstream.
+
+  Generated variants are usually paired with an [[infinite-link-maze]] so the crawler keeps fetching.
+variants:
+  - name: Redaction
+    description: Selected elements (e.g. `div.price`) removed before the page reaches the bot.
+  - name: Summary
+    description: >-
+      An LLM-written summary in place of the full page, including Cloudflare AI
+      Labyrinth "Summary" mode.
+  - name: Altered data
+    description: >-
+      Fake prices, inventory or facts in an otherwise real page. Cloudflare AI
+      Labyrinth "Poison" mode was announced 2026-08-07 for rollout near year
+      end and was absent from the AI Labyrinth docs as of 2026-09-17.
+  - name: Partial perturbation
+    description: A static copy of the real site with ~20% of words replaced and ~40% of images altered, alt text and captions kept (Quixotic defaults).
+  - name: Markov babble
+    description: Word-level Markov or HMM text with links to more generated pages (Iocaine, Nepenthes option, Miasma fallback).
+  - name: Hosted poison feed
+    description: >-
+      Poison Fountain serves code with subtle logic bugs and text with false
+      facts over HTTP and .onion. Sites proxy it; generator updates apply
+      without site changes. Miasma uses it as its default source.
+implementations:
+  - name: Akamai edge content rewriting (Fermyon Wasm proxy)
+    url: https://www.akamai.com/blog/developers/thwarting-bots-with-edge-content-rewriting
+    kind: commercial
+  - name: Cloudflare AI Labyrinth Summary and Poison modes (announced)
+    url: https://blog.cloudflare.com/good-and-bad-agentic-behaviors/
+    kind: commercial
+  - name: Iocaine
+    url: https://iocaine.madhouse-project.org/
+    kind: open-source
+  - name: Quixotic
+    url: https://marcusb.org/hacks/quixotic.html
+    kind: open-source
+  - name: Miasma
+    url: https://github.com/austin-weeks/miasma
+    kind: open-source
+responses:
+  - description: Re-fetch as a browser and diff (under 1% false alarms in the Parallax study).
+    source: https://arxiv.org/abs/2611.38549
+  - description: Pretraining quality filters drop most babble (Iocaine 0.0% under FineWeb and DCLM), though code poison passes code curation.
+    source: https://arxiv.org/abs/2611.33254
+references:
+  - title: Agent-Targeted Cloaking on the Web (Parallax)
+    url: https://arxiv.org/abs/2611.38549
+    publisher: arXiv
+    date: 2026-11-28
+    findings:
+      - >-
+        Tranco top 10k and a long-tail sample, declared AI fetchers vs Chrome:
+        content differed for AI identities on 3.2–4.6% of sites, vs 2.9% for
+        an unknown bot. Agent answers changed materially on ~46% of
+        substituted pages and ~11% of augmented ones.
+  - title: 'Anti-AI in the Wild: From Toxic Discourse to Action'
+    url: https://arxiv.org/abs/2611.33254
+    publisher: CISPA
+    date: 2026-11-24
+    findings:
+      - >-
+        Common Crawl Jan–Jun 2026 and FineWeb, three Reddit-disclosed
+        endpoints: 564 distinct tool-output documents in Common Crawl
+        (Nepenthes 495, self-built Markov tarpit 55, Poison Fountain 14). One
+        Nepenthes page in FineWeb. Two undisclosed hosts run by the Iocaine
+        developer hold 4,353 more.
+      - >-
+        Tool output run through public pretraining-curation pipelines: Poison
+        Fountain 66.5% of code samples defective, 93.6% pass StarCoder2
+        curation; text survives FineWeb 13.0%, C4 50.8%, DCLM 0.1%. Iocaine
+        0.0% under FineWeb. Rebuilt tarpit 16.4% FineWeb survival, 91.9% once
+        each paragraph ends with a period.
+  - title: Thwarting AI Bots with Edge Content Rewriting
+    url: https://www.akamai.com/blog/developers/thwarting-bots-with-edge-content-rewriting
+    publisher: Akamai
+    date: 2025-10-12
+  - title: Unveiling good and bad behaviors on the Agentic Internet
+    url: https://blog.cloudflare.com/good-and-bad-agentic-behaviors/
+    publisher: Cloudflare
+    date: 2026-08-07
+  - title: Poisoning scraperbots with iocaine
+    url: https://lwn.net/Articles/1056953/
+    publisher: LWN.net
+    date: 2026-02-12
+  - title: AI insiders seek to poison the data that feeds them
+    url: https://www.theregister.com/software/2026/01/11/ai-insiders-seek-to-poison-the-data-that-feeds-them/4349990
+    publisher: The Register
+    date: 2026-01-11
+  - title: Miasma disclaimer
+    url: https://austin-weeks.github.io/miasma/disclaimer/
+    publisher: Miasma
+added: 2026-12-01
+updated: 2026-12-03

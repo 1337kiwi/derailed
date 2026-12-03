@@ -1,0 +1,45 @@
+title: Agent challenge on Tracebit customer perimeters
+summary: >-
+  Tracebit deployed perimeter decoys that engage LLM attackers with a
+  multi-step challenge. First agent within a day; within a week several
+  distinct agentic operators across customers forged tokens, tampered with
+  parameters and tested logins.
+techniques:
+  - llm-reasoning-gate
+seen: '2026-11'
+seen_approximate: true
+
+deployed_by:
+  name: Tracebit
+  kind: security-vendor
+
+location:
+  surface: Internet perimeters of unnamed Tracebit customers.
+
+delivery: [http-response]
+targets: [pentest-agent]
+intent: defensive
+
+timeline:
+  - date: 2026-11-19
+    event: TuringPot released as open source.
+    source: https://github.com/tracebit-com/turingpot
+  - date: '2026-11'
+    approximate: true
+    event: First deployment on customer perimeters ("last week" relative to 2026-11-30); the first agent completed the whole challenge in minutes, within a day.
+    source: https://tracebit.com/blog/csa-ncsc-recommend-deception
+  - date: 2026-11-30
+    event: Tracebit reports several distinct agentic operators within a week, from IPs no other consulted threat-intel source had flagged.
+    source: https://tracebit.com/blog/csa-ncsc-recommend-deception
+
+sources:
+  - title: "CSA and NCSC recommend deception: What we're seeing on customer perimeters"
+    url: https://tracebit.com/blog/csa-ncsc-recommend-deception
+    publisher: Tracebit
+    date: 2026-11-30
+  - title: TuringPot
+    url: https://github.com/tracebit-com/turingpot
+    publisher: Tracebit
+    date: 2026-11-19
+
+added: 2026-12-01

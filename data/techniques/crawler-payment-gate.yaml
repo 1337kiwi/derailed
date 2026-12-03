@@ -1,0 +1,49 @@
+name: Crawler Payment Gate
+code: CAT-010
+summary: >-
+  Answer AI crawlers with HTTP 402 Payment Required and a price, instead of the
+  page or a plain block.
+family: harness-friction
+goals: [deter, degrade]
+delivery: [http-response, http-header]
+targets: [crawler, browsing-agent]
+description: |-
+  The 402 carries a price (`crawler-price`). A registered crawler retries with `crawler-exact-price`, or sends `crawler-max-price` up front, and gets a 200 with `crawler-charged`. Cloudflare requires Web Bot Auth signatures (`Signature-Agent`, `Signature-Input`, `Signature`) so the identity cannot be spoofed. Unregistered agents just see a 402.
+variants:
+  - name: Custom 402 message
+    description: A blocked bot gets a 402 with the site's text, e.g. a licensing contact, and no payment path.
+implementations:
+  - name: Cloudflare pay per crawl
+    url: https://blog.cloudflare.com/introducing-pay-per-crawl/
+    kind: commercial
+  - name: Cloudflare AI Crawl Control (custom 402)
+    url: https://blog.cloudflare.com/introducing-ai-crawl-control/
+    kind: commercial
+references:
+  - title: 'Introducing pay per crawl: Enabling content owners to charge AI crawlers for access'
+    url: https://blog.cloudflare.com/introducing-pay-per-crawl/
+    publisher: Cloudflare
+    date: 2025-07-01
+  - title: 'The next step for content creators in working with AI bots: Introducing AI Crawl Control'
+    url: https://blog.cloudflare.com/introducing-ai-crawl-control/
+    publisher: Cloudflare
+    date: 2025-08-28
+  - title: 'AI Pulse: AI Bot Mitigation Is Increasing Everywhere'
+    url: https://www.akamai.com/blog/security/ai-pulse-bot-mitigation-is-increasing-everywhere
+    publisher: Akamai
+    date: 2025-10-20
+  - title: CrawlIndex report, October 2026
+    url: https://crawlindex.org/reports/2026-10
+    publisher: CrawlIndex
+    findings:
+      - >-
+        3,686 Tranco-ranked domains: 9 answered an agent with HTTP 402.
+  - title: Agent-Targeted Cloaking on the Web
+    url: https://arxiv.org/abs/2611.38549
+    publisher: arXiv
+    date: 2026-11-28
+    findings:
+      - >-
+        Tranco top 10k and a long-tail sample, AI identities: 3.9% of denials
+        were HTTP 402.
+added: 2026-12-01

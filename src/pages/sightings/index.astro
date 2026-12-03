@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Filter from '../../components/Filter.astro';
+import Tag from '../../components/Tag.astro';
+import { sightings, techniques } from '../../lib/data';
+import { fmtDate } from '../../lib/format';
+import { INTENTS, INTENT_IDS } from '../../lib/taxonomy';
+
+const seen = await sightings();
+const names = Object.fromEntries((await techniques()).map((t) => [t.id, t.data.name]));
+const chips = INTENT_IDS.filter((i) => seen.some((s) => s.data.intent === i)).map((i) => ({
+  f: `intent:${i}`,
+  label: INTENTS[i].label,
+  title: INTENTS[i].description,
+}));
+const rowTags = (d: (typeof seen)[number]['data']) =>
+  [
+    `intent:${d.intent}`,
+    ...d.techniques.map((t) => `technique:${t.id}`),
+    ...d.delivery.map((x) => `delivery:${x}`),
+    ...d.targets.map((x) => `target:${x}`),
+  ].join(' ');
+---
+<Base title="sightings">
+  <Filter table="sightings" chips={chips} defaultSort="-seen" />
+  <table id="sightings">
+    <thead>
+      <tr><th data-key="seen" data-type="date">seen</th><th data-key="sighting">sighting</th><th data-key="deployed">deployed by</th><th data-key="technique">technique</th><th data-key="intent">intent</th></tr>
+    </thead>
+    <tbody>
+      {seen.map((s) => (
+        <tr data-tags={rowTags(s.data)}>
+          <td class="date" data-v={s.data.seen.date.toISOString()}>{fmtDate(s.data.seen, s.data.seen_approximate)}</td>
+          <td><a href={`/sightings/${s.id}/`}>{s.data.title}</a></td>
+          <td>{s.data.deployed_by.name}</td>
+          <td class="name">{s.data.techniques.map((t) => <a class="block" href={`/techniques/${t.id}/`}>{names[t.id]}</a>)}</td>
+          <td><Tag dim="intent" value={s.data.intent} /></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Base>

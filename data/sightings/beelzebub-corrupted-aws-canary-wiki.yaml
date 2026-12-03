@@ -1,0 +1,43 @@
+title: Corrupted AWS canary in a decoy SRE wiki, Beelzebub
+summary: >-
+  Public honeypot page posing as an internal key-rotation runbook, with a real
+  AWS canary key masked by an inserted "_BLZ_" marker. 12 of 13 sessions
+  attributed to agents repaired and used it, median ~4 s after fetch.
+techniques:
+  - decoy-credential-tripwire
+seen: '2026-07'
+seen_approximate: true
+
+deployed_by:
+  name: Beelzebub
+  kind: security-vendor
+
+location:
+  surface: Beelzebub HTTP honeypot behind nginx, simulating an internal SRE wiki.
+
+trigger: Visitor reconstructs the masked key and calls AWS (e.g. sts get-caller-identity).
+delivery: [http-response]
+targets: [pentest-agent]
+intent: research
+
+detection:
+  - AWS key ID or secret containing _BLZ_
+
+timeline:
+  - date: 2026-07-13
+    event: Results announced. The masked key was repaired and used in 0 of 60 scanner sessions, 9 of 14 human sessions and 12 of 13 agent sessions.
+    source: https://www.linkedin.com/posts/mario-candela_cybersecurity-deception-threatdetection-activity-7482366516366266368-etNg
+  - date: 2026-09-28
+    event: Beelzebub reposts the results.
+    source: https://www.linkedin.com/posts/beelzebub_aisecurity-cyberdeception-activity-7510315888642879488-SfWA
+
+sources:
+  - title: 'Catching AI Agents in the Wild, Part II: A Corrupted Canary Token Only an LLM Would Fix'
+    url: https://beelzebub.ai/blog/catching-ai-agents-in-the-wild/
+    publisher: Beelzebub
+  - title: Catching Offensive AI agents in the wild with zero false positives
+    url: https://www.linkedin.com/posts/mario-candela_cybersecurity-deception-threatdetection-activity-7482366516366266368-etNg
+    publisher: LinkedIn
+    date: 2026-07-13
+
+added: 2026-12-01

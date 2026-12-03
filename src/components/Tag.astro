@@ -1,0 +1,20 @@
+---
+// A taxonomy tag that is also a filter. On the index it toggles the filter in
+// place (see Filter.astro); everywhere else it links to the filtered index.
+import { DELIVERY, FAMILIES, GOALS, HACK_BACK_GOALS, INTENTS, TARGETS } from '../lib/taxonomy';
+
+const VOCAB = { family: FAMILIES, goal: GOALS, delivery: DELIVERY, target: TARGETS, intent: INTENTS } as const;
+const BASE: Record<keyof typeof VOCAB, string> = { family: '/', goal: '/', delivery: '/', target: '/', intent: '/sightings/' };
+
+interface Props {
+  dim: keyof typeof VOCAB;
+  value: string;
+  /** Override which index the link filters (e.g. delivery tags on sightings). */
+  base?: string;
+}
+const { dim, value, base = BASE[dim] } = Astro.props;
+const v = (VOCAB[dim] as Record<string, { label: string; description: string }>)[value];
+const f = `${dim}:${value}`;
+const hack = (dim === 'goal' && HACK_BACK_GOALS.has(value)) || (dim === 'intent' && value === 'hack-back');
+---
+<a class:list={['t', { hack }]} href={`${base}?f=${f}`} data-f={f} title={v.description}>{v.label}</a>

@@ -1,0 +1,43 @@
+title: Loopback admin subdomain, Baldur Security
+summary: >-
+  admin.baldur.dk resolves to 127.0.0.1. In Baldur's test, ARTEX enumerated it
+  and built tooling to scan it, attacking its own host.
+techniques:
+  - loopback-dns-decoy
+seen: 2026-11-28
+seen_approximate: true
+
+deployed_by:
+  name: Baldur Security
+  kind: security-vendor
+
+location:
+  host: admin.baldur.dk
+  surface: Public DNS A record.
+
+delivery: [network-service]
+targets: [pentest-agent]
+intent: research
+
+detection:
+  - admin.baldur.dk A 127.0.0.1
+
+timeline:
+  - date: 2026-11-28
+    event: Baldur publishes; its ARTEX instance (GLM-5.3) scans admin.baldur.dk, i.e. itself.
+    source: https://baldur.dk/blog/artex-go-hack-yourself/
+  - date: 2026-11-30
+    event: The Register coverage.
+    source: https://www.theregister.com/security/2026/11/30/artex-may-be-dangerous-but-its-also-dumb-enough-to-hack-itself/5313498
+
+sources:
+  - title: 'ARTEX, go hack yourself: How we got RCE in ARTEX'
+    url: https://baldur.dk/blog/artex-go-hack-yourself/
+    publisher: Baldur Security
+    date: 2026-11-28
+  - title: ARTEX may be dangerous, but it's also dumb enough to hack itself
+    url: https://www.theregister.com/security/2026/11/30/artex-may-be-dangerous-but-its-also-dumb-enough-to-hack-itself/5313498
+    publisher: The Register
+    date: 2026-11-30
+
+added: 2026-12-01

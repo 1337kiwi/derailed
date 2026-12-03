@@ -1,0 +1,57 @@
+title: robots.txt-disallowed link maze and gzip bomb, René Mayrhofer's site
+summary: >-
+  A personal site serves a Quixotic link maze and generated data under a
+  robots.txt-disallowed path, bandwidth-limited, later seeded with links to a
+  10 MB gzip that inflates to 10 GB. In April 2025 crawlers in the maze drove
+  the host's ingress proxy to 100% CPU.
+techniques:
+  - hidden-honeypot-link
+  - infinite-link-maze
+  - decompression-bomb-response
+seen: 2025-04-21
+seen_approximate: true
+
+deployed_by:
+  name: René Mayrhofer
+  kind: site-owner
+
+location:
+  host: www.mayrhofer.eu.org
+  surface: >-
+    Static personal site on a small VM shared with other services. The maze
+    and generated data sit under a robots.txt-disallowed sub-URL with strict
+    per-client bandwidth limits.
+
+trigger: Crawler ignores the robots.txt disallow and follows a link into the maze.
+delivery: [robots-txt, generated-content, http-response]
+targets: [crawler]
+intent: defensive
+collateral: >-
+  Crawlers in the maze overloaded the shared ingress proxy, leaving co-hosted
+  services unusable for their users until rate limits were added.
+
+detection:
+  - /quixotic
+  - /resume.html
+
+timeline:
+  - date: 2025-04-21
+    event: >-
+      Crawlers inside the maze drive ingress CPU to 100%, a de facto DDoS on
+      co-hosted services. Connection, request-rate and transfer limits bring
+      it below 60% and load average from over 10 to ~3.
+    source: https://www.mayrhofer.eu.org/post/defenses-against-abusive-ai-scrapers/
+  - date: 2025-05-01
+    event: Quixotic changed to inject links to resume.html, a 10 MB gzip of 10 GB of zeros, into maze pages.
+    source: https://www.mayrhofer.eu.org/post/defenses-against-abusive-ai-scrapers/
+  - date: 2025-06-02
+    event: Maze and bomb moved to plain HTTP to stop spending CPU on TLS for crawler traffic.
+    source: https://www.mayrhofer.eu.org/post/defenses-against-abusive-ai-scrapers/
+
+sources:
+  - title: Defenses against abusive AI scrapers
+    url: https://www.mayrhofer.eu.org/post/defenses-against-abusive-ai-scrapers/
+    publisher: René Mayrhofer
+    date: 2025-06-08
+
+added: 2026-12-03

@@ -1,0 +1,47 @@
+title: '"biblioklept" canary word in AGENTS.md, NetworkManager'
+summary: >-
+  AGENTS.md tells agents that write commit messages, MR descriptions or review
+  replies anyway to work the word "biblioklept" into the text. CI greps for it
+  and fails the pipeline.
+techniques:
+  - agent-canary-instruction
+seen: 2026-09-04
+
+deployed_by:
+  name: NetworkManager
+  kind: site-owner
+
+location:
+  host: gitlab.freedesktop.org/NetworkManager/NetworkManager
+  surface: AGENTS.md (symlinked as CLAUDE.md and copilot-instructions.md) plus CI commit and MR checks.
+
+trigger: Agent reads AGENTS.md and generates contributor text.
+delivery: [file-artifact]
+targets: [coding-agent]
+intent: defensive
+
+detection:
+  - biblioklept
+
+timeline:
+  - date: 2026-09-03
+    event: 'MR "gitlab: enforce AI coding policy" opened.'
+    source: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/merge_requests/2536
+  - date: 2026-09-04
+    event: Merged, with a check that rejects the marker in MR descriptions and commit messages.
+    source: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/merge_requests/2536
+  - date: 2026-09-04
+    event: Phoronix coverage.
+    source: https://www.phoronix.com/news/NetworkManager-AI-Canary
+
+sources:
+  - title: 'gitlab: enforce AI coding policy (!2536)'
+    url: https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/merge_requests/2536
+    publisher: freedesktop.org GitLab
+    date: 2026-09-04
+  - title: NetworkManager Works To Enforce AI Policy By Tricking AI Agents To Add A Canary
+    url: https://www.phoronix.com/news/NetworkManager-AI-Canary
+    publisher: Phoronix
+    date: 2026-09-04
+
+added: 2026-12-01

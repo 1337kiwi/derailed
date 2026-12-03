@@ -1,0 +1,45 @@
+name: Infinite Link Maze
+code: CAT-023
+summary: >-
+  Hidden links into an endless graph of generated pages, or a response that
+  never finishes, consuming agent time, bandwidth and tokens.
+family: tarpit
+goals: [delay, degrade, detect]
+delivery: [hidden-link, generated-content]
+targets: [crawler, browsing-agent, pentest-agent]
+description: |-
+  Every generated page links to more generated pages. Variants slow responses to a byte drip or fill pages with Markov text to poison training data. Depth doubles as detection, since humans do not follow hidden links several levels deep.
+variants:
+  - name: Endless stream
+    description: A single URL that streams text and never completes.
+  - name: Slow drip
+    description: Responses delayed or fed a few bytes at a time.
+  - name: Realistic decoy graph
+    description: Pre-generated, factual but irrelevant pages instead of obvious babble.
+implementations:
+  - name: Nepenthes
+    url: https://zadzmo.org/code/nepenthes/
+    kind: open-source
+  - name: Cloudflare AI Labyrinth
+    url: https://developers.cloudflare.com/bots/additional-configurations/ai-labyrinth/
+    kind: commercial
+  - name: aitarpit
+    url: https://github.com/rbidou/aitarpit
+    kind: open-source
+responses:
+  - description: Bots probe for hidden-link honeypots (per Cloudflare, motivating realistic link networks).
+    source: https://blog.cloudflare.com/ai-labyrinth/
+  - description: Cap the pages fetched per task (ARTEX-ymh).
+    source: https://huntback.io/blog/artex-fork-learns-to-spot-honeypots
+references:
+  - title: Trapping misbehaving bots in an AI Labyrinth
+    url: https://blog.cloudflare.com/ai-labyrinth/
+    publisher: Cloudflare
+    date: 2025-03-19
+  - title: AI threats in the wild
+    url: https://blog.google/security/prompt-injections-web/
+    publisher: Google
+    date: 2026-04-23
+  - title: Nepenthes
+    url: https://nepenthes.online/
+added: 2026-12-01

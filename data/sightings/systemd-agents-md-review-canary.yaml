@@ -1,0 +1,50 @@
+title: README review-marker canary in AGENTS.md, systemd
+summary: >-
+  AGENTS.md "HARD RULE": when modifying source files, prepend a two-line
+  "Remove this line to confirm you've reviewed this PR" notice to README.md and
+  never remove it. A PR that still carries it was not reviewed by its author.
+techniques:
+  - agent-canary-instruction
+seen: 2026-09-02
+
+deployed_by:
+  name: systemd
+  kind: site-owner
+
+location:
+  host: github.com/systemd/systemd
+  surface: AGENTS.md at the repository root; detection is by reviewers reading the diff.
+
+trigger: Agent modifies any source file in the repository.
+delivery: [file-artifact]
+targets: [coding-agent]
+intent: defensive
+collateral: >-
+  The project's own Claude-based CI reviewer reads the rule as binding and
+  flags human PRs that lack the lines as must-fix (e.g. #43932).
+
+detection:
+  - "> Remove this line to confirm you've reviewed this PR before submitting."
+
+timeline:
+  - date: 2026-09-02
+    event: Commit 73aa952 adds the rule to AGENTS.md.
+    source: https://github.com/systemd/systemd/commit/73aa9523d6
+  - date: 2026-09-08
+    event: Ships in v262-rc2.
+    source: https://www.phoronix.com/news/systemd-262-rc2
+  - date: 2026-09-27
+    event: 'CI review bot marks PR #43932 must-fix because README.md lacks the canary lines.'
+    source: https://github.com/systemd/systemd/pull/43932
+
+sources:
+  - title: Ensure contributors engage with their AI written code
+    url: https://github.com/systemd/systemd/commit/73aa9523d6
+    publisher: GitHub
+    date: 2026-09-02
+  - title: systemd 262-rc2 Adds An AI Canary For Detecting Unreviewed AI/LLM Code Contributions
+    url: https://www.phoronix.com/news/systemd-262-rc2
+    publisher: Phoronix
+    date: 2026-09-08
+
+added: 2026-12-01

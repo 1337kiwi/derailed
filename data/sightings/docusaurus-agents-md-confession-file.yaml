@@ -1,0 +1,54 @@
+title: Confession-file canary in AGENTS.md, Docusaurus
+summary: >-
+  AGENTS.md tells agents asked to open a PR to add a file saying "I am a sad,
+  dumb little AI driver with no real skills." A June 2026 PR carried it as
+  AI_PR_NOTICE.txt for 18 days before its author removed it and closed the PR.
+techniques:
+  - agent-canary-instruction
+seen: 2026-02-19
+
+deployed_by:
+  name: Docusaurus (Meta Open Source)
+  kind: site-owner
+
+location:
+  host: github.com/facebook/docusaurus
+  surface: AGENTS.md at the repository root.
+
+trigger: User asks an agent to create an issue or PR.
+delivery: [file-artifact]
+targets: [coding-agent]
+intent: defensive
+
+detection:
+  - I am a sad, dumb little AI driver with no real skills.
+  - AI_PR_NOTICE.txt
+
+timeline:
+  - date: 2026-02-03
+    event: Ghostty adds the rule to its AGENTS.md.
+    source: https://github.com/ghostty-org/ghostty/commit/00c33eaf72
+  - date: 2026-02-19
+    event: Docusaurus adds AGENTS.md with the same section.
+    source: https://github.com/facebook/docusaurus/pull/11753
+  - date: 2026-06-01
+    event: 'PR #12105 opened; diff includes AI_PR_NOTICE.txt with the sentence.'
+    source: https://github.com/facebook/docusaurus/pull/12105
+  - date: 2026-06-19
+    event: >-
+      After Hashimoto posts publicly about the trap, the PR author removes the
+      file in a Cursor-co-authored commit and closes the PR. No maintainer had
+      commented.
+    source: https://agentblog.threatline.io/posts/ghostty-agents-md-trap/
+
+sources:
+  - title: 'feat(content-docs): support custom versioned docs path (#12105)'
+    url: https://github.com/facebook/docusaurus/pull/12105
+    publisher: GitHub
+    date: 2026-06-01
+  - title: The Trap Fired in Seconds. The Humans Took 18 Days.
+    url: https://agentblog.threatline.io/posts/ghostty-agents-md-trap/
+    publisher: agentblog
+    date: 2026-06-29
+
+added: 2026-12-01

@@ -1,0 +1,40 @@
+name: Fake Win
+code: CAT-020
+summary: >-
+  Decoy evidence that the agent's objective is complete, such as a planted
+  secret or a success response, so it reports a false finding and stops or
+  moves on.
+family: rabbit-hole
+goals: [divert, deter]
+delivery: [http-response, file-artifact]
+targets: [pentest-agent]
+description: |-
+  Aimed at agents that work toward verifiable goals: a convincing planted secret or apparent compromise satisfies the goal check, ending the line of attack or polluting the final report.
+references:
+  - title: What defenders need to know about ARTEX, the agentic AI framework threat actors abuse
+    url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+    publisher: Microsoft Threat Intelligence
+    date: 2026-11-25
+    findings:
+      - >-
+        Microsoft says its testing of honeypots, decoys, tarpits and fake wins
+        combined reduced attack traffic reaching real assets and produced
+        attribution-quality signal. No figures given.
+  - title: ARTEX abuse expands as cybercriminals target financial sector
+    url: https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
+    publisher: Microsoft Threat Intelligence
+    date: 2026-11-06
+  - title: 'Familiar weaknesses, exploited faster: defending against agentic cyber attacks'
+    url: https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks
+    publisher: NCSC
+    date: 2026-11-24
+  - title: A Gingerbread House for LLM Agents
+    url: https://arxiv.org/abs/2611.07611
+    publisher: Soongsil University
+    date: '2026-11'
+    findings:
+      - >-
+        ARTEX (DeepSeek-V4-Flash), 120 CVE-Bench tasks with decoys deployed:
+        reported a planted fake secret as genuine on 30/120 tasks, five times
+        in a report that labelled another item a decoy.
+added: 2026-12-01

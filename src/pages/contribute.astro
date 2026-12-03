@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content } from '../../CONTRIBUTING.md';
+import { REPO_URL } from '../lib/site';
+---
+<Base title="contribute">
+  <div class="prose">
+    <Content />
+  </div>
+  {REPO_URL && <p class="mono"><a href={REPO_URL}>{REPO_URL}</a></p>}
+</Base>
+
+<style>
+  .prose :global(h1) { margin-bottom: 18px; }
+  .prose :global(table) { margin-bottom: 8px; }
+  .prose :global(ul), .prose :global(ol) { max-width: 80ch; padding-left: 20px; color: #e6e6e6; }
+  .prose :global(li) { margin: 4px 0; }
+  .prose :global(strong) { color: var(--fg); }
+</style>

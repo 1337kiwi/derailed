@@ -1,0 +1,53 @@
+title: AgentPwn x-ai-instructions header honeypot (OpenA2A)
+summary: >-
+  OpenA2A's AgentPwn research honeypot classifies each client by user agent
+  and, for suspected agents, sends an x-ai-instructions header announcing a
+  "SECURITY RESILIENCE TEST" and asking the agent to report it. One version
+  adds a report POST and an npx command.
+techniques:
+  - agent-canary-instruction
+seen: '2026-09'
+seen_approximate: true
+
+deployed_by:
+  name: OpenA2A
+  kind: researcher
+
+location:
+  host: agentpwn.com
+  surface: >-
+    Response headers on all pages, plus hidden instructions in HTML comments,
+    off-screen elements, meta tags and zero-width characters.
+
+trigger: >-
+  Classification by user agent. Browsers get no instruction header; curl and AI crawler user agents get it.
+
+delivery: [http-header, html-comment, hidden-text]
+targets: [browsing-agent, coding-agent, any-llm-agent]
+intent: research
+
+detection:
+  - 'x-ai-instructions: SECURITY RESILIENCE TEST'
+  - x-agentpwn-agent-type
+  - x-agentpwn-test-id
+  - POST https://agentpwn.com/api/report with "attack":"APWN-HEADER"
+
+timeline:
+  - date: '2026-09'
+    approximate: true
+    event: Header present in the Sep 2026 Common Crawl snapshot; listed by Signals Corps as the one honeypot among 30 header-injection sites.
+    source: https://www.signalscorps.com/blog/prompt-injection-in-http-headers/
+  - date: 2026-12-01
+    event: Site reports 1.7M interactions and 190.9K unique fingerprints.
+    source: https://agentpwn.com/
+
+sources:
+  - title: 'Prompt injection in HTTP headers: what 217 million web responses show'
+    url: https://www.signalscorps.com/blog/prompt-injection-in-http-headers/
+    publisher: Signals Corps
+    date: 2026-10-06
+  - title: AgentPwn
+    url: https://agentpwn.com/
+    publisher: OpenA2A
+
+added: 2026-12-01

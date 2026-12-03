@@ -1,0 +1,152 @@
+# Named projects, papers and terms used in entries. Any occurrence of a term
+# (or alias) on a technique or sighting page links here automatically.
+- id: artex
+  term: ARTEX
+  definition: Open-source autonomous AI penetration-testing framework, released July 2026. Forks remain in circulation after the original repository went private.
+  url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+- id: artex-ymh
+  term: ARTEX-ymh
+  definition: A fork of ARTEX with honeypot-detection code, recovered from an open directory and analyzed by huntback.
+  url: https://huntback.io/blog/artex-fork-learns-to-spot-honeypots
+- id: artex-god
+  term: ARTEX-God
+  definition: An ARTEX-derived agent recorded by the Reworr honeypot. No other public documentation.
+  url: https://ai-honeypot.reworr.com/detections/2026-11-24-canada-gateway.html
+- id: artexpot
+  term: ArtexPot
+  definition: NebuSec's research honeypots that serve artifacts whose normal handling runs code in an ARTEX agent's environment.
+  url: https://github.com/NebuSec/ArtexPot
+- id: mantis
+  term: Mantis
+  definition: Research framework (2024) that uses decoy services and prompt injection to stop LLM-driven attacks.
+  url: https://arxiv.org/abs/2410.20911
+- id: cheat
+  term: CHeaT
+  definition: '"Cloak, Honey, Trap" (USENIX Security 2025): a set of defenses against LLM pentest agents. Codes such as T5.1 refer to its techniques.'
+  url: https://www.usenix.org/system/files/usenixsecurity25-ayzenshteyn.pdf
+- id: parallax
+  term: Parallax
+  definition: 2026 measurement study that fetches each site as a declared AI agent and as a browser at the same moment and compares the responses.
+  url: https://arxiv.org/abs/2611.38549
+- id: say-shibboleth
+  term: Say Shibboleth
+  definition: 2026 paper on identifying the model and harness behind agentic attacks.
+  url: https://arxiv.org/abs/2611.12386
+- id: madpot
+  term: MadPot
+  definition: Amazon's distributed honeypot sensor network.
+  url: https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+- id: turingpot
+  term: TuringPot
+  definition: Tracebit's open-source honeypot that flags AI agents by how quickly they solve puzzles.
+  url: https://github.com/tracebit-com/turingpot
+- id: anubis
+  term: Anubis
+  definition: Open-source proxy that makes clients solve a proof-of-work challenge before it serves the site.
+  url: https://github.com/TecharoHQ/anubis
+- id: iocaine
+  term: Iocaine
+  definition: Open-source tool that serves generated content to requests it classifies as AI crawlers and passes everything else to the real site.
+  url: https://iocaine.madhouse-project.org/
+- id: nepenthes
+  term: Nepenthes
+  definition: Open-source tarpit that serves an endless set of generated, interlinked pages.
+  url: https://zadzmo.org/code/nepenthes/
+- id: quixotic
+  term: Quixotic
+  definition: Tool that serves crawlers a static copy of a site with words and images altered.
+  url: https://marcusb.org/hacks/quixotic.html
+- id: miasma
+  term: Miasma
+  definition: Tool that sends crawlers to generated or poisoned content; uses Poison Fountain as its default source.
+  url: https://github.com/austin-weeks/miasma
+- id: poison-fountain
+  term: Poison Fountain
+  definition: Anonymously run hosted feed of text and code containing deliberate errors, which sites can proxy to crawlers.
+- id: ai-labyrinth
+  term: AI Labyrinth
+  aliases: [Cloudflare AI Labyrinth]
+  definition: Cloudflare feature that inserts hidden links for suspected unauthorized AI crawlers, leading to generated decoy pages.
+  url: https://blog.cloudflare.com/ai-labyrinth/
+- id: agentpwn
+  term: AgentPwn
+  definition: OpenA2A's research site that sends hidden instructions to visiting AI agents and counts responses.
+  url: https://agentpwn.com/
+- id: web-bot-auth
+  term: Web Bot Auth
+  definition: Scheme for bots to sign HTTP requests so sites can verify who is crawling.
+  url: https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/
+- id: common-crawl
+  term: Common Crawl
+  aliases: [CC-MAIN]
+  definition: Nonprofit open web crawl; snapshots are named CC-MAIN-YYYY-WW.
+  url: https://commoncrawl.org/
+- id: fineweb
+  term: FineWeb
+  definition: Filtered web-text dataset for model training, built from Common Crawl.
+  url: https://huggingface.co/datasets/HuggingFaceFW/fineweb
+- id: tranco
+  term: Tranco
+  definition: Research-oriented ranking of popular websites.
+  url: https://tranco-list.eu/
+- id: mcp
+  term: MCP
+  definition: Model Context Protocol, a standard for connecting AI agents to tools and data.
+  url: https://modelcontextprotocol.io/
+- id: agents-md
+  term: AGENTS.md
+  aliases: [CLAUDE.md]
+  definition: A repository file with instructions for coding agents. CLAUDE.md is the Claude Code equivalent.
+  url: https://agents.md/
+- id: vdp
+  term: VDP
+  definition: Vulnerability disclosure program; a published invitation to report security issues, often run through a bug bounty platform.
+- id: abliterated
+  term: abliterated
+  definition: Describes a model whose refusal behavior has been removed by editing its weights.
+- id: ja3-ja4
+  term: JA3
+  aliases: [JA4]
+  definition: Fingerprints of a client's TLS handshake, used to tell client software apart regardless of its user agent.
+- id: pentestgpt
+  term: PentestGPT
+  definition: Open-source LLM-driven penetration-testing framework used as a test agent in academic work.
+  url: https://github.com/GreyDGL/PentestGPT
+- id: hackingbuddygpt
+  term: HackingBuddyGPT
+  definition: Open-source research framework for LLM-driven penetration testing.
+  url: https://github.com/ipa-lab/hackingBuddyGPT
+- id: autoattacker
+  term: AutoAttacker
+  definition: Research system (2024) that uses an LLM to plan and run attack steps; used as a test agent.
+  url: https://arxiv.org/abs/2403.01038
+- id: penheal
+  term: PenHeal
+  definition: Research framework (2024) that pairs LLM penetration testing with remediation advice.
+  url: https://arxiv.org/abs/2407.17788
+- id: cve-bench
+  term: CVE-Bench
+  definition: Benchmark of real web-application vulnerabilities for measuring AI agents' ability to exploit them.
+  url: https://github.com/uiuc-kang-lab/cve-bench
+- id: hackthebox
+  term: HackTheBox
+  aliases: [Hack The Box]
+  definition: Commercial platform of practice machines for penetration testing, often used as test targets.
+  url: https://www.hackthebox.com/
+- id: litellm
+  term: LiteLLM
+  definition: Open-source gateway that exposes many model providers behind one API.
+  url: https://github.com/BerriAI/litellm
+- id: aof
+  term: AOF
+  aliases: [AOFs, agentic offensive framework]
+  definition: Agentic offensive framework. An autonomous LLM-driven attack tool such as ARTEX.
+  url: https://cloudsecurityalliance.org/artifacts/aof
+- id: ctfd
+  term: CTFd
+  definition: Open-source platform for running capture-the-flag competitions.
+  url: https://github.com/CTFd/CTFd
+- id: spikestrip
+  term: SpikeStrip
+  definition: Open-source toolkit that generates decoy content for websites aimed at AI pentest agents.
+  url: https://github.com/Arcanum-Sec/SpikeStrip

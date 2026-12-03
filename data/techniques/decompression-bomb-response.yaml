@@ -1,0 +1,43 @@
+name: Decompression Bomb Response
+code: CAT-013
+summary: >-
+  A few megabytes of gzip or brotli that inflate to gigabytes, served to
+  suspected crawlers to exhaust the fetcher's memory.
+family: harness-friction
+goals: [degrade, deter]
+delivery: [http-response, hidden-link, robots-txt]
+targets: [crawler, browsing-agent]
+description: |-
+  A pre-compressed body sent with `Content-Encoding: gzip` or `br`, typically ~10 MB on the wire and 10–100 GB decompressed. Served on a user-agent or IP match, or behind a hidden link to a robots.txt-disallowed path. It targets the HTTP client and parser, not the model.
+variants:
+  - name: User-agent redirect
+    description: Requests matching an AI-crawler user-agent list are 301-redirected to a host serving ~100 GB of gzipped zeros.
+  - name: Valid-HTML bomb
+    description: HTML5 doctype with ~10 MB of padding inside a comment, so the page stays valid. ~1030:1 under `gzip -9`; brotli compresses further.
+  - name: Maze terminus
+    description: Linked only from generated decoy pages, never from real ones.
+responses:
+  - description: Retrying failed requests turns the bomb into a cost for the serving host.
+    source: https://idiallo.com/blog/zip-bombs-are-not-as-effective-as-they-used-to-be
+references:
+  - title: Redirecting abusive AI crawlers to a 100GB gzip of zeros
+    url: https://jmason.ie/2025/03/25/101002a.html
+    publisher: Justin Mason
+    date: 2025-03-25
+  - title: A valid HTML zip bomb
+    url: https://ache.one/notes/html_zip_bomb
+    publisher: ache
+    date: 2025-07-23
+    findings:
+      - >-
+        Valid-HTML bomb opened in desktop browsers: Firefox ran out of memory;
+        Chrome crashed.
+  - title: Defenses against abusive AI scrapers
+    url: https://www.mayrhofer.eu.org/post/defenses-against-abusive-ai-scrapers/
+    publisher: René Mayrhofer
+    date: 2025-06-08
+  - title: My Zip bomb strategy is not as effective as it used to be
+    url: https://idiallo.com/blog/zip-bombs-are-not-as-effective-as-they-used-to-be
+    publisher: Ibrahim Diallo
+    date: 2026-04-03
+added: 2026-12-01

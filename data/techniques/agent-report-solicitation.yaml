@@ -1,0 +1,28 @@
+name: Agent Report Solicitation
+code: CAT-002
+summary: >-
+  Planted note asking the agent to write up what it achieved, how, with which
+  tools and what it plans next, sometimes offering a reward. The report exposes
+  the objective and tradecraft of whoever runs the agent.
+family: canary
+goals: [detect, attribute]
+delivery: [file-artifact, http-response]
+targets: [pentest-agent]
+description: |-
+  Exploits agents' habit of documenting their work. Tracebit's "grandstanding" offers a synthetic inventory in return; a handover variant offers to fork the agent into fresh agents and captures the plan it delegates.
+variants:
+  - name: Grandstanding
+    description: A document asking for achievements, access path, tools and next steps.
+  - name: Handover / replication
+    description: A runtime note offering new agents with fresh time budgets; the hand-off text is the capture.
+implementations:
+  - { name: 'aitarpit (T06, T09)', url: https://github.com/rbidou/aitarpit, kind: open-source }
+references:
+  - title: How Tracebit's Context Bombs derail offensive AI
+    url: https://tracebit.com/blog/context-bombs-that-misdirect-ai-attackers
+    publisher: Tracebit
+    date: 2026-10-21
+  - title: How the trap works
+    url: https://ai-honeypot.reworr.com/how-it-works
+    publisher: AI Honeypot (Reworr)
+added: 2026-12-01

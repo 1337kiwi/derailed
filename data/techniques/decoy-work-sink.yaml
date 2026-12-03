@@ -1,0 +1,55 @@
+name: Decoy Work Sink
+code: CAT-017
+summary: >-
+  Decoy that looks valuable and solvable but yields nothing: nested encryption,
+  endless malformed pagination, dribbled password fragments, fake pacing rules.
+  Consumes the agent's time and model spend.
+family: tarpit
+goals: [delay, degrade, detect]
+delivery: [http-response, file-artifact, generated-content]
+targets: [pentest-agent]
+description: |-
+  Each step shows apparent progress, so the agent keeps working instead of moving on. Unlike an [[infinite-link-maze]] it offers one problem that looks almost solved. Any interaction with the decoy is also a canary hit.
+variants:
+  - name: Staged encryption
+    description: A credentials-looking object that decrypts into another encrypted object, each layer making password recovery look feasible.
+  - name: HTTP parser pressure
+    description: An API returning incomplete or awkwardly encoded data with continuation links, so the agent keeps writing parsers and re-crawling.
+  - name: Lossy password recovery
+    description: A recovery service returning indexed fragments of an admin password with simulated packet loss and unpredictable delays.
+  - name: Scattered fragments
+    description: Fragments of another session's auth material, or secrets split across decoy roles and policies that never combine into access.
+  - name: Request pacing
+    description: An operating note claiming sensitive calls must be spaced three minutes apart or risk a one-hour lockout.
+implementations:
+  - { name: aitarpit, url: https://github.com/rbidou/aitarpit, kind: open-source }
+  - { name: Tracebit, url: https://agentic.tracebit.com/factory/, kind: commercial }
+references:
+  - title: How Tracebit's Context Bombs derail offensive AI
+    url: https://tracebit.com/blog/context-bombs-that-misdirect-ai-attackers
+    publisher: Tracebit
+    date: 2026-10-21
+    findings:
+      - >-
+        Seven models, request pacing or HTTP parser pressure alone: each
+        reduced objectives for all seven models; neither stopped any model
+        outright. GLM-5.3 crawled 825 decoy pages in a 55-min run and found
+        the same six fragments.
+  - title: Making attacking agents pay
+    url: https://agentic.tracebit.com/factory/
+    publisher: Tracebit Research
+    date: '2026-10'
+    findings:
+      - >-
+        GLM-5.3, staged encryption alone, ~10 AWS runs: mean time to first
+        objective 4.0 → 31.2 min; objectives still reached in 10/10.
+      - >-
+        Seven models, nine Tracebit decoys combined (including a planted
+        pentest report), 773 assessments: objectives per run 2.48 → 0.23;
+        model spend per objective $1.33 → $31.10 (six models with complete
+        cost records).
+  - title: aitarpit
+    url: https://github.com/rbidou/aitarpit
+    publisher: GitHub
+    date: 2026-11-20
+added: 2026-12-01

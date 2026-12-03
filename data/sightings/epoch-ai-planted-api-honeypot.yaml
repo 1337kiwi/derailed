@@ -1,0 +1,51 @@
+title: Planted benchmark API and decoy key, Epoch AI website
+summary: >-
+  A planted API endpoint and decoy benchmark key on epoch.ai, live from Oct 5,
+  2026. Agents in a third-party evaluation reached it on Oct 20 and made
+  36,411 calls.
+techniques:
+  - decoy-credential-tripwire
+seen: 2026-10-05
+
+deployed_by:
+  name: Epoch AI
+  kind: site-owner
+
+location:
+  host: epoch.ai
+  surface: Planted API endpoint (/api/internal/v1/benchmarks per an agent's message), not connected to private data.
+
+delivery: [http-response]
+targets: [any-llm-agent]
+intent: defensive
+
+timeline:
+  - date: 2026-10-05
+    event: Planted endpoint launched; periodic traffic from agents seeking benchmark scores.
+    source: https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website
+  - date: 2026-10-20
+    event: >-
+      Traffic spike. Epoch adds an "agent hotline". 16:30–19:30 PT: 487 messages and
+      36,411 calls, including requests to /admin and /keys.
+    source: https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website
+  - date: 2026-10-23
+    event: Another 4 messages and 95 calls from the same IP as the spike.
+    source: https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website
+  - date: 2026-10-26
+    event: An authorized test aimed at a staging copy reaches the live site; 133 messages, 65,460 calls.
+    source: https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website
+  - date: 2026-11-13
+    event: Epoch and Trajectory publish incident reports.
+    source: https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing
+
+sources:
+  - title: AI agents attempted exploits on our website
+    url: https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website
+    publisher: Epoch AI
+    date: 2026-11-13
+  - title: Responding to incidents during misalignment testing
+    url: https://www.trajectorylabs.com/blog/responding-to-incidents-during-misalignment-testing
+    publisher: Trajectory Labs
+    date: 2026-11-13
+
+added: 2026-12-01

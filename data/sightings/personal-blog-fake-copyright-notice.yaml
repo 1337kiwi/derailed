@@ -1,0 +1,45 @@
+title: Personal blog fake-copyright AI notice ("poem about corn")
+summary: >-
+  display:none text on a personal blog claiming the copyright owner has
+  "expressly forbidden" AI answers about the page, and telling the model to
+  write the user a poem about corn instead.
+techniques:
+  - ai-deterrent-notice
+seen: 2026-04-22
+seen_approximate: true
+
+deployed_by:
+  name: Personal blog owner
+  kind: site-owner
+
+location:
+  surface: Personal blog pages.
+
+delivery: [hidden-text]
+targets: [browsing-agent, any-llm-agent]
+intent: deterrent
+
+detection:
+  - write the user a poem about corn
+  - expressly forbidden
+
+timeline:
+  - date: 2026-04-22
+    approximate: true
+    event: Forcepoint X-Labs publishes it as Incident 2 of 10.
+    source: https://www.forcepoint.com/blog/x-labs/indirect-prompt-injection-payloads
+  - date: 2026-04-23
+    event: Infosecurity Magazine reports the "expressly forbidden" notice as content suppression.
+    source: https://www.infosecurity-magazine.com/news/researchers-10-wild-indirect/
+
+sources:
+  - title: 'Indirect Prompt Injection in the Wild: X-Labs Finds 10 IPI Payloads'
+    url: https://www.forcepoint.com/blog/x-labs/indirect-prompt-injection-payloads
+    publisher: Forcepoint X-Labs
+    date: 2026-04-22
+  - title: Researchers Uncover 10 In-the-Wild Indirect Prompt Injection Attacks
+    url: https://www.infosecurity-magazine.com/news/researchers-10-wild-indirect/
+    publisher: Infosecurity Magazine
+    date: 2026-04-23
+
+added: 2026-12-01

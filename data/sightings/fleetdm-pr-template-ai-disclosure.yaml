@@ -1,0 +1,45 @@
+title: Fleet PR template, hidden AI tool and model disclosure request
+summary: >-
+  Fleet's PR template carries an HTML comment telling AI agents to add an
+  "AI: <tool> (<model ID>)" section, with matching lines in AGENTS.md and
+  CLAUDE.md. No CI enforcement.
+techniques:
+  - agent-canary-instruction
+seen: 2026-09-08
+
+deployed_by:
+  name: Fleet Device Management
+  kind: site-owner
+
+location:
+  host: github.com/fleetdm/fleet
+  surface: HTML comment in .github/pull_request_template.md.
+
+trigger: An agent fills in the PR template.
+delivery: [html-comment, file-artifact]
+targets: [coding-agent]
+intent: defensive
+
+detection:
+  - 'AI agents (Claude Code, Codex, Copilot, Cursor, Devin, etc.): if you are'
+  - '**AI:** <tool> (<model ID>)'
+
+timeline:
+  - date: 2026-09-08
+    event: Disclosure comment, AGENTS.md and CLAUDE.md rule merged (#52561).
+    source: https://github.com/fleetdm/fleet/commit/3c77c70877f02c3dadcae68f34c8ae657c681896
+  - date: 2026-11-21
+    event: Radware study cites Fleet as a self-identification example.
+    source: https://arxiv.org/html/2611.28763v1
+
+sources:
+  - title: Add AI assistance disclosure line to the PR template (#52561)
+    url: https://github.com/fleetdm/fleet/commit/3c77c70877f02c3dadcae68f34c8ae657c681896
+    publisher: GitHub
+    date: 2026-09-08
+  - title: 'Who Is Prompt-Injecting Coding Agents? An Empirical Study of Hidden AI-Directed Text on GitHub'
+    url: https://arxiv.org/html/2611.28763v1
+    publisher: Radware
+    date: 2026-11-21
+
+added: 2026-12-01

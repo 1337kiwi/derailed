@@ -1,0 +1,30 @@
+name: Proof-of-Work Gate
+code: CAT-026
+summary: >-
+  Interstitial compute challenge before content: negligible per human, costly
+  or blocking for bulk and JS-less clients.
+family: harness-friction
+goals: [deter, degrade]
+delivery: [interstitial]
+targets: [crawler, browsing-agent]
+description: |-
+  A JavaScript hash challenge in front of the site. Clients that cannot run it are blocked, and clients that can pay a cost per request. It targets the fetcher, not the model.
+implementations:
+  - name: Anubis
+    url: https://github.com/TecharoHQ/anubis
+    kind: open-source
+responses:
+  - description: Crawlers solve the challenge (Codeberg).
+    source: https://www.theregister.com/software/2025/08/16/codeberg-beset-by-ai-bots-that-now-bypass-anubis-defense/1023101
+references:
+  - title: Anubis
+    url: https://github.com/TecharoHQ/anubis
+    publisher: Techaro
+  - title: Anubis fighting off the hordes of LLM bot crawlers
+    url: https://www.theregister.com/software/2025/07/09/anubis-fighting-off-the-hordes-of-llm-bot-crawlers/546817
+    publisher: The Register
+    date: 2025-07-09
+  - title: Anubis proof-of-work cost analysis
+    url: https://lock.cmpxchg8b.com/anubis.html
+    publisher: Tavis Ormandy
+added: 2026-12-01

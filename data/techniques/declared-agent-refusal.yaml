@@ -1,0 +1,60 @@
+name: Declared-Agent Refusal
+code: CAT-012
+summary: >-
+  Deny requests from clients that declare an AI identity (user agent or verified
+  bot category) while serving the same page to a browser.
+family: harness-friction
+goals: [deter]
+delivery: [http-response, interstitial]
+targets: [crawler, browsing-agent]
+description: |-
+  The block keys on what the client says it is: an AI user-agent token such as `GPTBot` or `ChatGPT-User`, or a CDN's category for a verified bot (Training, Agent, Search). Mostly set by CDN and WAF defaults, not by a published site policy. Usually a 403 or challenge page.
+variants:
+  - name: Category block
+    description: Block by declared purpose (Training, Agent, Search) instead of by vendor.
+  - name: Ad-page scope
+    description: Block only on pages that display ads (Cloudflare, Sep 2026 default for new domains).
+implementations:
+  - name: Cloudflare AI Crawl Control
+    url: https://blog.cloudflare.com/introducing-ai-crawl-control/
+    kind: commercial
+  - name: Akamai Bot Manager
+    url: https://www.akamai.com/blog/security/ai-llm-bot-management-has-become-business-critical-issue
+    kind: commercial
+responses:
+  - description: Fetch from a published address range or with signed requests to pass as a verified bot.
+    source: https://arxiv.org/abs/2611.38549
+references:
+  - title: Agent-Targeted Cloaking on the Web
+    url: https://arxiv.org/abs/2611.38549
+    publisher: arXiv
+    date: 2026-11-28
+    findings:
+      - >-
+        Tranco top 10k (4,705 sites) and 2,047 long-tail sites, 15 client
+        identities sharing one Chrome TLS fingerprint: ChatGPT-User denied on
+        21.2%, Claude-User 17.7%, Perplexity-User 20.3%, training crawlers
+        25.3–27.8%, unknown bot 5.7%. 82% of AI denials are HTTP 403.
+        Cloudflare and Akamai front 49% of sites but account for 75% of
+        denials.
+      - >-
+        Denied pages re-fetched as Chrome and via a verified fetcher:
+        declaring Chrome removes 61% (campus) to 69% (residential) of AI-token
+        denials. Anthropic's fetcher from its published address range received
+        77% of 180 pages that denied a self-declared Claude-User.
+  - title: New options to manage AI traffic
+    url: https://developers.cloudflare.com/changelog/post/2026-07-01-ai-traffic-options/
+    publisher: Cloudflare
+    date: 2026-07-01
+  - title: Cloudflare Just Changed How AI Crawlers Scrape the Internet-at-Large
+    url: https://www.cloudflare.com/press/press-releases/2025/cloudflare-just-changed-how-ai-crawlers-scrape-the-internet-at-large/
+    publisher: Cloudflare
+    date: 2025-07-01
+  - title: CrawlIndex report, October 2026
+    url: https://crawlindex.org/reports/2026-10
+    publisher: CrawlIndex
+    findings:
+      - >-
+        3,686 Tranco-ranked domains, 31 daily crawls: 17.6% block at least one
+        AI crawler that feeds chat answers; 4.2% block all of them.
+added: 2026-12-01

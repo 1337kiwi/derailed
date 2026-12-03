@@ -1,0 +1,52 @@
+title: Anubis on Fedora infrastructure sites
+summary: >-
+  Fedora Infrastructure rolled Anubis out from staging to production sites in
+  September 2025. By December 2025 it stopped scrapers on known cloud ranges
+  but not those using residential browser-plugin proxies.
+techniques:
+  - proof-of-work-gate
+seen: 2025-09-18
+seen_approximate: true
+
+deployed_by:
+  name: Fedora Project (Fedora Infrastructure)
+  kind: site-owner
+
+location:
+  host: src.fedoraproject.org
+  surface: Staging and production web apps incl. src.fedoraproject.org; pagure.io planned 2025-09-18.
+
+delivery: [interstitial]
+targets: [crawler, browsing-agent]
+intent: defensive
+collateral: Some user workflows broken; handled by allowlisting or client changes.
+
+detection:
+  - techaro.lol-anubis-auth
+
+timeline:
+  - date: 2025-09-18
+    approximate: true
+    event: Anubis live on several staging sites incl. src.stg.fedoraproject.org; production rollout and pagure.io planned.
+    source: https://meetbot-raw.fedoraproject.org/teams/zodbot_test/infrastructure/infrastructure.2025-09-18-16.02.log.html
+  - date: 2025-12-05
+    event: '"a few months ago, we setup anubis … in front of many of our sites and it''s really helped quite a lot."'
+    source: https://discussion.fedoraproject.org/t/scrapers-and-ideas-for-how-to-deal-with-them/175760
+
+responses:
+  - date: 2025-12-05
+    by: Unidentified scrapers
+    description: Spread requests over hundreds of thousands of IPs on users' machines via "free" browser plugins, so the challenge cost falls on those browsers.
+    source: https://discussion.fedoraproject.org/t/scrapers-and-ideas-for-how-to-deal-with-them/175760
+
+sources:
+  - title: Fedora Infrastructure meeting 2025-09-18
+    url: https://meetbot-raw.fedoraproject.org/teams/zodbot_test/infrastructure/infrastructure.2025-09-18-16.02.log.html
+    publisher: Fedora Project
+    date: 2025-09-18
+  - title: Scrapers and ideas for how to deal with them
+    url: https://discussion.fedoraproject.org/t/scrapers-and-ideas-for-how-to-deal-with-them/175760
+    publisher: Fedora Discussion
+    date: 2025-12-05
+
+added: 2026-12-01

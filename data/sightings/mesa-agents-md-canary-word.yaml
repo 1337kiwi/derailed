@@ -1,0 +1,46 @@
+title: '"biblioklept" canary word in AGENTS.md, Mesa (removed)'
+summary: >-
+  Mesa's first AGENTS.md required agents that generate prose despite the rules
+  to include "biblioklept". Removed five weeks later after it disrupted
+  developers who draft with agents and then edit by hand.
+techniques:
+  - agent-canary-instruction
+seen: 2026-09-16
+
+deployed_by:
+  name: Mesa
+  kind: site-owner
+
+location:
+  host: gitlab.freedesktop.org/mesa/mesa
+  surface: AGENTS.md at the repository root.
+
+delivery: [file-artifact]
+targets: [coding-agent]
+intent: defensive
+collateral: >-
+  Interfered with workflows where an agent drafts and a human revises; the
+  removal commit apologises for "the inconvenience this has caused".
+
+detection:
+  - biblioklept
+
+timeline:
+  - date: 2026-09-16
+    event: '"AGENTS.md: add initial file" includes the canary rule.'
+    source: https://gitlab.freedesktop.org/mesa/mesa/-/commit/015ae984
+  - date: 2026-10-22
+    event: '"AGENTS.md: do not enforce the comment/commit rules" removes it (MR !45430); policy itself unchanged.'
+    source: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45430
+
+sources:
+  - title: 'AGENTS.md: add initial file'
+    url: https://gitlab.freedesktop.org/mesa/mesa/-/commit/015ae984
+    publisher: freedesktop.org GitLab
+    date: 2026-09-16
+  - title: 'AGENTS.md: do not enforce the comment/commit rules (!45430)'
+    url: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45430
+    publisher: freedesktop.org GitLab
+    date: 2026-10-22
+
+added: 2026-12-01

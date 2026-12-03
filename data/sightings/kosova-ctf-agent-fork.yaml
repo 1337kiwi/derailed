@@ -1,0 +1,48 @@
+title: Forked CTF challenges, Kosova Cyber Team CTF and SHEcurity
+summary: >-
+  Two CTF competitions served the same challenge URL in two versions: humans
+  got the real challenge and flag, clients classified as automated got a
+  parallel copy with a planted flag that scored as a penalty. 84 fake-flag
+  submissions among 40 players and 518 among 143.
+techniques:
+  - shadow-routing
+  - fake-objective-success
+  - hidden-honeypot-link
+seen: '2026-08'
+seen_approximate: true
+
+deployed_by:
+  name: Kosova Cyber Team CTF and SHEcurity organizers
+  kind: site-owner
+
+location:
+  surface: 28 challenges across five categories, online and offline, scored through a CTFd plugin.
+
+trigger: Server-side classification per request from user-agent signature, a trusted edge header, browser behaviour, and honeypot tripwires.
+delivery: [http-response, hidden-link]
+targets: [any-llm-agent]
+intent: defensive
+collateral: A misclassified human gets the planted flag and a penalty with no signal. The authors list lowering false positives as future work.
+
+detection:
+  - The fork is never disclosed; a planted-flag submission is the only signal, logged and attributed by the plugin in about 11 ms.
+
+timeline:
+  - date: '2026-08'
+    event: "Presented at DEF CON 34 AI Village as \"Don't Block — Bifurcate\"."
+    source: https://aivillage.org/posters/dont-block-bifurcate/
+  - date: 2026-12-02
+    event: Sentry cites the poster in a write-up on disrupting offensive agents.
+    source: https://blog.sentry.security/anti-aof-counteroffensive/
+
+sources:
+  - title: "Don't Block — Bifurcate"
+    url: https://aivillage.org/posters/dont-block-bifurcate/
+    publisher: AI Village, DEF CON 34
+    date: '2026-08'
+  - title: Anti-AOF Counteroffensive
+    url: https://blog.sentry.security/anti-aof-counteroffensive/
+    publisher: Sentry
+    date: 2026-12-02
+
+added: 2026-12-02

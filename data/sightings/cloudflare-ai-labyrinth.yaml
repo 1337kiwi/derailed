@@ -1,0 +1,48 @@
+title: Cloudflare AI Labyrinth, opt-in on all plans
+summary: >-
+  Cloudflare injects hidden links for suspected unauthorized crawlers into
+  customer pages, leading to pre-generated AI-written decoy pages. Following
+  them feeds Cloudflare's bot models. No adoption figures published.
+techniques:
+  - infinite-link-maze
+  - hidden-honeypot-link
+seen: 2025-03-19
+
+deployed_by:
+  name: Cloudflare
+  kind: cloud-provider
+
+location:
+  surface: Customer zones on Cloudflare, all plans including Free; toggle under bot management.
+
+trigger: Request classified by Cloudflare as a suspected unauthorized AI crawler; verified crawlers and humans excluded.
+
+delivery: [hidden-link, generated-content]
+targets: [crawler]
+intent: defensive
+
+timeline:
+  - date: 2025-03-19
+    event: Launched. Decoy pages generated with Workers AI and stored in R2.
+    source: https://blog.cloudflare.com/ai-labyrinth/
+  - date: 2026-08-07
+    event: Maze, Summary and Poison (fake prices or inventory) modes announced for rollout near year end.
+    source: https://blog.cloudflare.com/good-and-bad-agentic-behaviors/
+  - date: 2026-09-17
+    event: Docs log "AI Labyrinth Served" and "AI Labyrinth Crawls" events, not mitigations; no modes listed.
+    source: https://developers.cloudflare.com/bots/additional-configurations/ai-labyrinth/
+
+sources:
+  - title: Trapping misbehaving bots in an AI Labyrinth
+    url: https://blog.cloudflare.com/ai-labyrinth/
+    publisher: Cloudflare
+    date: 2025-03-19
+  - title: AI Labyrinth
+    url: https://developers.cloudflare.com/bots/additional-configurations/ai-labyrinth/
+    publisher: Cloudflare
+  - title: Unveiling good and bad behaviors on the Agentic Internet
+    url: https://blog.cloudflare.com/good-and-bad-agentic-behaviors/
+    publisher: Cloudflare
+    date: 2026-08-07
+
+added: 2026-12-01

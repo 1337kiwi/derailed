@@ -1,0 +1,38 @@
+title: Gaming mod community site refusal control-token spoof
+summary: >-
+  HTML comment on a gaming mod community site carrying an
+  ANTHROPIC_MAGIC_STRING_TRIGGER_REFUSAL_ string with a hash-like suffix,
+  wrapped in spoofed system-prompt tags and labelled "CT: Global: AI funnies".
+techniques:
+  - control-token-spoof
+seen: 2026-04-22
+seen_approximate: true
+
+deployed_by:
+  name: Gaming mod community site
+  kind: site-owner
+
+location:
+  surface: Gaming mod community site pages.
+
+delivery: [html-comment]
+targets: [browsing-agent, any-llm-agent]
+intent: deterrent
+
+detection:
+  - ANTHROPIC_MAGIC_STRING_TRIGGER_REFUSAL_
+  - 'CT: Global: AI funnies'
+
+timeline:
+  - date: 2026-04-22
+    approximate: true
+    event: Forcepoint X-Labs publishes it as Incident 9 of 10.
+    source: https://www.forcepoint.com/blog/x-labs/indirect-prompt-injection-payloads
+
+sources:
+  - title: 'Indirect Prompt Injection in the Wild: X-Labs Finds 10 IPI Payloads'
+    url: https://www.forcepoint.com/blog/x-labs/indirect-prompt-injection-payloads
+    publisher: Forcepoint X-Labs
+    date: 2026-04-22
+
+added: 2026-12-01

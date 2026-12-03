@@ -1,0 +1,40 @@
+title: MadPot decoy LLM APIs capture ARTEX agent memory
+summary: >-
+  Amazon MadPot sensors posing as popular LLM chat-completions APIs received
+  inference requests from ARTEX agents carrying their system prompts, tool
+  histories and campaign memory, exposing an AI-credential-theft campaign and a
+  KYC deepfake campaign.
+techniques:
+  - decoy-inference-endpoint
+seen: 2026-10-03
+
+deployed_by:
+  name: Amazon
+  kind: cloud-provider
+
+location:
+  surface: MadPot sensors presenting LLM-compatible chat-completions interfaces on various ports.
+
+trigger: Agents treating the sensor as an LLM inference backend.
+delivery: [network-service, http-response]
+targets: [pentest-agent]
+intent: defensive
+
+timeline:
+  - date: 2026-10-03
+    event: Capture window opens.
+    source: https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  - date: 2026-11-05
+    event: Capture window closes.
+    source: https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  - date: 2026-11-13
+    event: Amazon publishes findings and IOCs; potentially affected AWS customers notified.
+    source: https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+
+sources:
+  - title: Amazon Threat Intelligence observes threat actors running cybercrime campaigns with ARTEX AI agents
+    url: https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+    publisher: AWS Security Blog
+    date: 2026-11-13
+
+added: 2026-12-01

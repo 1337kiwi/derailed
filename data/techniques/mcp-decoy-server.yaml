@@ -1,0 +1,33 @@
+name: Decoy MCP Server
+code: CAT-016
+summary: >-
+  Fake MCP server entry in an agent config file, or an exposed MCP endpoint,
+  advertising tools that look like credential brokers. A connection or tool
+  call raises an alert.
+family: canary
+goals: [detect]
+delivery: [file-artifact, network-service]
+targets: [coding-agent, pentest-agent]
+description: |-
+  Placed where agent tooling looks: `.mcp.json`, `.claude/mcp.json`, `.cursor/mcp.json`. Agents that find it connect, list tools and call them; tool-call alerts capture the arguments, which show intent. Thinkst reports a coding agent working around MCP disabled by policy by reading the file and calling the server with curl.
+variants:
+  - name: Config-file token
+    description: Decoy entry beside real ones; alert on connection, or only on a tool call to reduce noise.
+  - name: Public MCP honeypot
+    description: Internet-facing endpoint that refuses calls with a fake "access denied" or gates the handshake, e.g. aitarpit's fake MCP endpoint and the Say Shibboleth MCP trap.
+implementations:
+  - { name: MCP Configuration Canarytoken, url: https://docs.canarytokens.org/guide/mcp-token, kind: open-source }
+  - { name: aitarpit (T14), url: https://github.com/rbidou/aitarpit, kind: open-source }
+references:
+  - title: One for all the models out there!
+    url: https://blog.thinkst.com/2026/06/one-for-all-the-models-out-there.html
+    publisher: Thinkst
+    date: 2026-06-22
+  - title: MCP Configuration Canarytoken
+    url: https://docs.canarytokens.org/guide/mcp-token
+    publisher: Thinkst
+  - title: Build a Decoy MCP Server to Catch AI Agent Attackers
+    url: https://zeltser.com/decoy-mcp-server-honeypot
+    publisher: Lenny Zeltser
+    date: 2026-05-03
+added: 2026-12-01

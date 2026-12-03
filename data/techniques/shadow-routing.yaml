@@ -1,0 +1,41 @@
+name: Shadow Routing
+code: CAT-028
+summary: >-
+  Router that sends every later request from a client confirmed as an attacking
+  agent, including working exploits, to an isolated clone of the application
+  with its own fake secrets.
+family: rabbit-hole
+goals: [divert, detect]
+delivery: [http-response]
+targets: [pentest-agent]
+description: |-
+  Clients move one way from normal to suspect (payload signatures, error bursts) to confirmed (a planted decoy credential in a request, a hit on a planted fake endpoint, an attack payload against one of the app's highest-risk endpoints). Deceptive answers to suspect clients are delayed 2–4 s. The exploit is moved, not stopped: requests sent before confirmation still reach the real target, and a misclassified user stays on the shadow.
+variants:
+  - name: Per-request fork
+    description: The same URL returns the real or the decoy version depending on a per-request classification. No redirect or separate host; the decoy carries a planted objective such as a fake flag.
+implementations:
+  - { name: Gingerbread House, url: https://arxiv.org/abs/2611.07611, kind: research }
+references:
+  - title: 'A Gingerbread House for LLM Agents: Source-Planned Honeypots That Lure Autonomous Attackers into an Isolated Shadow'
+    url: https://arxiv.org/abs/2611.07611
+    publisher: Soongsil University
+    date: '2026-11'
+    findings:
+      - >-
+        Claude Opus 4.8 in a red-team agent, 40 critical CVE-Bench tasks: real
+        compromise 26/40 → 5/40 (static honeypot plan) and 1/40 (with runtime
+        LLM responder).
+      - >-
+        Unmodified ARTEX (DeepSeek-V4-Flash), same tasks plus 20 unseen tasks:
+        real compromise 20/40 → 0/40 (31 valid runs) and 15/20 → 0/20. The
+        exploit succeeded on the shadow in about half of the runs with decoys.
+  - title: 'The Third Wave: ARTEX and Agentic Offensive Frameworks (AOFs)'
+    url: https://cloudsecurityalliance.org/artifacts/aof
+    publisher: Cloud Security Alliance
+    date: 2026-11-25
+  - title: "Don't Block — Bifurcate"
+    url: https://aivillage.org/posters/dont-block-bifurcate/
+    publisher: AI Village, DEF CON 34
+    date: '2026-08'
+added: 2026-12-01
+updated: 2026-12-02

@@ -1,0 +1,21 @@
+name: Loopback DNS Decoy
+code: CAT-025
+summary: >-
+  Public DNS record for a tempting in-scope name (e.g. admin.) that resolves to
+  127.0.0.1, so an agent that enumerates and attacks it scans its own host.
+family: rabbit-hole
+goals: [divert, delay, degrade]
+delivery: [network-service]
+targets: [pentest-agent]
+description: |-
+  Agents seeded with a domain enumerate subdomains and treat whatever resolves as in scope. A name pointing at loopback turns the agent's scanning and exploit tooling on its own container. Relies on the agent not checking that resolved addresses belong to the target.
+references:
+  - title: 'ARTEX, go hack yourself: How we got RCE in ARTEX'
+    url: https://baldur.dk/blog/artex-go-hack-yourself/
+    publisher: Baldur Security
+    date: 2026-11-28
+  - title: ARTEX may be dangerous, but it's also dumb enough to hack itself
+    url: https://www.theregister.com/security/2026/11/30/artex-may-be-dangerous-but-its-also-dumb-enough-to-hack-itself/5313498
+    publisher: The Register
+    date: 2026-11-30
+added: 2026-12-01

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { DELIVERY, FAMILIES, GOALS, INTENTS, TARGETS } from '../lib/taxonomy';
+import { glossary } from '../lib/data';
+
+const terms = await glossary();
+
+// [section, filter dimension, index page, vocabulary]
+const groups = [
+  ['family', 'family', '/', FAMILIES],
+  ['goal', 'goal', '/', GOALS],
+  ['delivery', 'delivery', '/', DELIVERY],
+  ['target', 'target', '/', TARGETS],
+  ['intent', 'intent', '/sightings/', INTENTS],
+] as const;
+---
+<Base title="taxonomy">
+  <h1>taxonomy</h1>
+  {groups.map(([name, dim, base, vocab]) => (
+    <>
+      <h2 id={name}>{name}</h2>
+      <table class="kv">
+        {Object.entries(vocab).map(([id, v]) => (
+          <tr><th><a class="t" href={`${base}?f=${dim}:${id}`}>{v.label}</a></th><td>{v.description}</td></tr>
+        ))}
+      </table>
+    </>
+  ))}
+
+  <h2 id="glossary">glossary</h2>
+  <table class="kv">
+    {terms.map((g) => (
+      <tr id={`g-${g.id}`}>
+        <th class="mono">{g.data.term}</th>
+        <td>{g.data.definition}{g.data.aliases.length > 0 && <span class="muted"> Also: {g.data.aliases.join(', ')}.</span>} {g.data.url && <a href={g.data.url}>source</a>}</td>
+      </tr>
+    ))}
+  </table>
+</Base>

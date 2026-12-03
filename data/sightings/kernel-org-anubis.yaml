@@ -1,0 +1,55 @@
+title: Anubis on lore.kernel.org and git.kernel.org
+summary: >-
+  kernel.org put Anubis in front of lore and git in April 2025. By August 2026
+  about a third of ~6M daily scraper requests to git.kernel.org solved the
+  challenge after difficulty was raised to 5.
+techniques:
+  - proof-of-work-gate
+seen: 2025-04-02
+
+deployed_by:
+  name: kernel.org (Linux Foundation)
+  kind: site-owner
+
+location:
+  host: lore.kernel.org, git.kernel.org
+  surface: Public-inbox mail archive and cgit web front ends.
+
+delivery: [interstitial]
+targets: [crawler, browsing-agent]
+intent: defensive
+
+detection:
+  - techaro.lol-anubis-cookie-verification
+
+timeline:
+  - date: 2025-04-02T21:05:38Z
+    event: Proof-of-work proxy against "AI" crawlers announced for lore and git "in the next week or so".
+    source: https://social.kernel.org/notice/AsgziNL6zgmdbta3lY
+  - date: 2025-04-02T21:09:33Z
+    event: Shown "in action" on a decommissioned kernel.org test host.
+    source: https://social.kernel.org/notice/Ash040CHiXWOCqlRgW
+  - date: 2026-08-29
+    event: >-
+      ~6M daily requests for random commits; ~2% legitimate. 66% stopped by
+      Anubis, 33% solve it. 14–16 cores (~20% of capacity) render commits for
+      scrapers. kernel.org plans to restrict features for anonymous visitors.
+    source: https://people.kernel.org/monsieuricon/creepy-crawlies
+
+responses:
+  - date: 2026-08-29
+    by: Unidentified scrapers
+    description: Solved the challenge at difficulty 4 within a few months of deployment, and again after it was raised to 5.
+    source: https://people.kernel.org/monsieuricon/creepy-crawlies
+
+sources:
+  - title: Proof-of-work proxies for lore.kernel.org and git.kernel.org
+    url: https://social.kernel.org/notice/AsgziNL6zgmdbta3lY
+    publisher: social.kernel.org
+    date: 2025-04-02
+  - title: Creepy crawlies
+    url: https://people.kernel.org/monsieuricon/creepy-crawlies
+    publisher: Konstantin Ryabitsev
+    date: 2026-08-29
+
+added: 2026-12-01

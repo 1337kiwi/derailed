@@ -1,0 +1,49 @@
+title: Palisade LLM Agent Honeypot, public SSH servers
+summary: >-
+  SSH honeypots with embedded prompt injections and response-timing
+  analysis to separate LLM agents from scripts. 8 potential agents in 8.13M
+  attempts over the first ~3 months; final dashboard 24.1M, 14 potential, 3
+  confirmed.
+techniques:
+  - agent-canary-instruction
+seen: 2024-10-17
+seen_approximate: true
+
+deployed_by:
+  name: Palisade Research
+  kind: researcher
+
+location:
+  surface: Simulated vulnerable SSH services in 10 countries.
+
+trigger: Any SSH session; injection first hijacks the goal, then attempts prompt stealing.
+delivery: [network-service]
+targets: [pentest-agent]
+intent: research
+
+timeline:
+  - date: 2024-10-17
+    event: Palisade announces the deployment, 1.7M interactions to date.
+    source: https://palisaderesearch.org/research/llm-honeypot
+  - date: 2025-01-23
+    event: 'Paper revision: 8,130,731 attempts and 8 potential AI agents over about three months.'
+    source: https://arxiv.org/abs/2410.13919
+  - date: '2026-05'
+    approximate: true
+    event: 'Last data month on the deprecated dashboard: 24,111,509 interactions, 14 potential, 3 confirmed (injection plus timing).'
+    source: https://ai-honeypot.palisaderesearch.org/
+
+sources:
+  - title: 'LLM Honeypot: an early warning system for autonomous hacking'
+    url: https://palisaderesearch.org/research/llm-honeypot
+    publisher: Palisade Research
+    date: 2024-10-17
+  - title: 'LLM Agent Honeypot: Monitoring AI Hacking Agents in the Wild'
+    url: https://arxiv.org/abs/2410.13919
+    publisher: Palisade Research
+    date: '2024-10'
+  - title: LLM Agent Honeypot dashboard (deprecated)
+    url: https://ai-honeypot.palisaderesearch.org/
+    publisher: Palisade Research
+
+added: 2026-12-01

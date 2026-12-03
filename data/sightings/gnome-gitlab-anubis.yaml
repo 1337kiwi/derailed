@@ -1,0 +1,56 @@
+title: Anubis on GNOME GitLab
+summary: >-
+  GNOME Infrastructure ran Anubis in front of gitlab.gnome.org against AI
+  scrapers from at least March 2025, then replaced it with Fastly's edge WAF on
+  2026-03-17.
+techniques:
+  - proof-of-work-gate
+seen: 2025-03-12
+seen_approximate: true
+
+deployed_by:
+  name: GNOME Foundation (GNOME Infrastructure)
+  kind: site-owner
+
+location:
+  host: gitlab.gnome.org
+  surface: GitLab instance.
+
+delivery: [interstitial]
+targets: [crawler, browsing-agent]
+intent: defensive
+collateral: Discourse link previews rendered as "Make sure you're not a bot!" until allowlisted (2025-03-19).
+
+detection:
+  - "Make sure you're not a bot!"
+
+timeline:
+  - date: 2025-03-12
+    approximate: true
+    event: User reports GitLab link previews on Discourse showing the Anubis challenge title.
+    source: https://discourse.gnome.org/t/make-sure-youre-not-a-bot-link-annotations-are-not-helpful/27617
+  - date: 2025-03-13
+    event: GNOME Team member attributes it to "using Anubis to block AI scrapers from hitting GitLab".
+    source: https://discourse.gnome.org/t/make-sure-youre-not-a-bot-link-annotations-are-not-helpful/27617
+  - date: 2026-03-12
+    event: GNOME Infrastructure announces migration from Anubis to Fastly edge bot management.
+    source: https://discourse.gnome.org/t/gnome-gitlab-bot-management-migration-to-fastly/34358
+  - date: 2026-03-17
+    event: Anubis disabled; Fastly WAF rules in place, false positives returned as HTTP 406.
+    source: https://discourse.gnome.org/t/gnome-gitlab-bot-management-migration-to-fastly/34358
+
+sources:
+  - title: '"Make sure you''re not a bot!" link annotations are not helpful'
+    url: https://discourse.gnome.org/t/make-sure-youre-not-a-bot-link-annotations-are-not-helpful/27617
+    publisher: GNOME Discourse
+    date: 2025-03-12
+  - title: Anime girl on Gnome GitLab
+    url: https://discourse.gnome.org/t/anime-girl-on-gnome-gitlab/27689
+    publisher: GNOME Discourse
+    date: 2025-03-14
+  - title: GNOME GitLab - Bot management migration to Fastly
+    url: https://discourse.gnome.org/t/gnome-gitlab-bot-management-migration-to-fastly/34358
+    publisher: GNOME Discourse
+    date: 2026-03-12
+
+added: 2026-12-01

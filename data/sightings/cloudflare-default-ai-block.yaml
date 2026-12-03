@@ -1,0 +1,55 @@
+title: Default AI-crawler and agent blocking, Cloudflare
+summary: >-
+  Cloudflare asks every new domain whether to allow AI crawlers and defaults to
+  blocking them (Jul 2025). From 2026-09-15, new domains block bots classified
+  as Training or Agent on pages that display ads; Search stays allowed.
+techniques:
+  - declared-agent-refusal
+seen: 2025-07-01
+
+deployed_by:
+  name: Cloudflare
+  kind: cloud-provider
+
+location:
+  surface: Cloudflare-fronted zones, new domains by default.
+
+trigger: Verified-bot category or AI crawler signature; Agent and Training on pages that display ads (2026 default).
+
+delivery: [http-response, interstitial]
+targets: [crawler, browsing-agent]
+intent: defensive
+collateral: Multi-purpose crawlers that combine Search and Training are caught by the Training block.
+
+timeline:
+  - date: '2024-09'
+    event: One-click "block AI bots" option; more than one million customers enable it by Jul 2025.
+    source: https://www.cloudflare.com/press/press-releases/2025/cloudflare-just-changed-how-ai-crawlers-scrape-the-internet-at-large/
+  - date: 2025-07-01
+    event: New domains asked at sign-up whether to allow AI crawlers; default is to block.
+    source: https://www.cloudflare.com/press/press-releases/2025/cloudflare-just-changed-how-ai-crawlers-scrape-the-internet-at-large/
+  - date: 2026-07-01
+    event: Separate allow / block / block-on-ad-pages controls for Search, Agent and Training on all plans.
+    source: https://developers.cloudflare.com/changelog/post/2026-07-01-ai-traffic-options/
+  - date: 2026-09-15
+    event: New domains default to blocking Training and Agent bots on pages that display ads.
+    source: https://developers.cloudflare.com/changelog/post/2026-07-01-ai-traffic-options/
+  - date: '2026-10'
+    event: Parallax measures Cloudflare and Akamai fronting 49% of sites but 75% of AI denials.
+    source: https://arxiv.org/abs/2611.38549
+
+sources:
+  - title: Cloudflare Just Changed How AI Crawlers Scrape the Internet-at-Large
+    url: https://www.cloudflare.com/press/press-releases/2025/cloudflare-just-changed-how-ai-crawlers-scrape-the-internet-at-large/
+    publisher: Cloudflare
+    date: 2025-07-01
+  - title: New options to manage AI traffic
+    url: https://developers.cloudflare.com/changelog/post/2026-07-01-ai-traffic-options/
+    publisher: Cloudflare
+    date: 2026-07-01
+  - title: Agent-Targeted Cloaking on the Web
+    url: https://arxiv.org/abs/2611.38549
+    publisher: arXiv
+    date: 2026-11-28
+
+added: 2026-12-01

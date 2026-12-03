@@ -1,0 +1,21 @@
+---
+import type { PDate } from '../content.config';
+import { rich, type RichCtx } from '../lib/format';
+
+interface Props {
+  items: { title: string; url: string; publisher?: string; date?: PDate; findings?: string[] }[];
+  ctx?: RichCtx;
+}
+const { items, ctx } = Astro.props;
+---
+<ul class="refs">
+  {items.map((s) => (
+    <li>
+      <a href={s.url}>{s.title}</a>
+      {(s.publisher || s.date) && <span class="muted"> · {[s.publisher, s.date?.iso].filter(Boolean).join(' · ')}</span>}
+      {ctx && s.findings && s.findings.length > 0 && (
+        <ul class="findings">{s.findings.map((f) => <li><Fragment set:html={rich(f, ctx)} /></li>)}</ul>
+      )}
+    </li>
+  ))}
+</ul>

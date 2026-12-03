@@ -1,0 +1,60 @@
+title: Gzip bomb for abusive bots, Ibrahim Diallo's blog
+summary: >-
+  A personal blog serves a 10 MB gzip that inflates to 10 GB to blacklisted or
+  malicious clients. By April 2026 bots retried after failure instead of
+  stopping, and serving the bomb exhausted the 1 GB host.
+techniques:
+  - decompression-bomb-response
+seen: 2025-04-17
+seen_approximate: true
+
+deployed_by:
+  name: Ibrahim Diallo
+  kind: site-owner
+
+location:
+  host: idiallo.com
+  surface: Blog on a single small VPS; a server-side check returns the bomb as the response body.
+
+trigger: IP on the deployer's blacklist, or request patterns flagged as scanning or spam.
+delivery: [http-response]
+targets: [crawler]
+intent: defensive
+collateral: >-
+  The deployer's own server. Each bomb served cost ~1.5 GB of RAM across the
+  worker pool on a 1 GB host, and bot swarms forced restarts.
+
+timeline:
+  - date: 2025-04-17
+    event: Deployment described. A 1 MB or 10 MB gzip (1 GB or 10 GB inflated) goes to blacklisted IPs and clients flagged as malicious.
+    source: https://idiallo.com/blog/zipbomb-protection
+  - date: 2025-05-01
+    event: Deployer turns the bomb off while the post draws visitors who trigger it on purpose.
+    source: https://idiallo.com/blog/zipbomb-protection
+  - date: 2025-11-25
+    event: Deployer says most bots now go to a honeypot and only clients that truly abuse the server get the bomb.
+    source: https://idiallo.com/blog/zipbomb-protection
+  - date: 2026-04-03
+    event: >-
+      Deployer reports the bomb no longer stops bots that retry after failure;
+      serving it pushed memory to ~1.5 GB and took the host down during swarms.
+      Says it is turned off ("is what I tell people").
+    source: https://idiallo.com/blog/zip-bombs-are-not-as-effective-as-they-used-to-be
+
+responses:
+  - date: 2026-04-03
+    by: Unidentified bots (called AI-driven by the deployer)
+    description: Ingested the bomb without crashing, detected it and kept requesting.
+    source: https://idiallo.com/blog/zip-bombs-are-not-as-effective-as-they-used-to-be
+
+sources:
+  - title: I use Zip Bombs to Protect my Server
+    url: https://idiallo.com/blog/zipbomb-protection
+    publisher: Ibrahim Diallo
+    date: 2025-04-17
+  - title: My Zip bomb strategy is not as effective as it used to be
+    url: https://idiallo.com/blog/zip-bombs-are-not-as-effective-as-they-used-to-be
+    publisher: Ibrahim Diallo
+    date: 2026-04-03
+
+added: 2026-12-03

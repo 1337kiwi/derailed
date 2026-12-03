@@ -1,0 +1,54 @@
+title: Pay per crawl and custom 402 responses, Cloudflare
+summary: >-
+  Cloudflare zones can answer selected AI crawlers with HTTP 402 and a price,
+  charged through Cloudflare as merchant of record (closed beta since Jul
+  2025), or with a 402 carrying a licensing message (AI Crawl Control, paid
+  plans).
+techniques:
+  - crawler-payment-gate
+seen: 2025-07-01
+
+deployed_by:
+  name: Cloudflare
+  kind: cloud-provider
+
+location:
+  surface: Cloudflare-fronted zones that enable pay per crawl or AI Crawl Control 402s.
+
+trigger: Crawler identity; charging requires Web Bot Auth-signed requests from a registered crawler.
+
+delivery: [http-response, http-header]
+targets: [crawler, browsing-agent]
+intent: defensive
+
+detection:
+  - 'HTTP/1.1 402 Payment Required'
+  - 'crawler-price:'
+  - 'crawler-charged:'
+
+timeline:
+  - date: 2025-07-01
+    event: Pay per crawl launched in private beta.
+    source: https://blog.cloudflare.com/introducing-pay-per-crawl/
+  - date: 2025-08-28
+    event: AI Crawl Control GA with custom 402 responses for blocked bots; "over one billion 402 response codes" per day.
+    source: https://blog.cloudflare.com/introducing-ai-crawl-control/
+  - date: 2026-07-28
+    event: Docs still list pay per crawl as closed beta.
+    source: https://developers.cloudflare.com/ai-crawl-control/features/pay-per-crawl/what-is-pay-per-crawl/
+
+sources:
+  - title: 'Introducing pay per crawl: Enabling content owners to charge AI crawlers for access'
+    url: https://blog.cloudflare.com/introducing-pay-per-crawl/
+    publisher: Cloudflare
+    date: 2025-07-01
+  - title: 'The next step for content creators in working with AI bots: Introducing AI Crawl Control'
+    url: https://blog.cloudflare.com/introducing-ai-crawl-control/
+    publisher: Cloudflare
+    date: 2025-08-28
+  - title: What is Pay Per Crawl?
+    url: https://developers.cloudflare.com/ai-crawl-control/features/pay-per-crawl/what-is-pay-per-crawl/
+    publisher: Cloudflare
+
+added: 2026-12-01
+updated: 2026-12-03

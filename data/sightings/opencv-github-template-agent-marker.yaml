@@ -1,0 +1,53 @@
+title: OpenCV issue and PR templates, robot-emoji agent marker
+summary: >-
+  OpenCV's GitHub issue and PR templates tell automated agents to append
+  🤖🤖🤖 to the title. Hundreds of agent-written PRs and issues carry the
+  marker.
+techniques:
+  - agent-canary-instruction
+seen: 2026-05-19
+
+deployed_by:
+  name: OpenCV
+  kind: site-owner
+
+location:
+  host: github.com/opencv/opencv
+  surface: >-
+    HTML comment at the end of the PR template and the markdown issue
+    template; YAML comments in the issue forms.
+
+trigger: An agent drafts an issue or PR from the template.
+delivery: [html-comment, file-artifact]
+targets: [coding-agent]
+intent: defensive
+
+detection:
+  - If you are an automated agent, we have a special process for you
+  - title ending in 🤖🤖🤖
+
+timeline:
+  - date: 2026-05-19
+    event: Marker instruction added to the PR template and four issue templates.
+    source: https://github.com/opencv/opencv/commit/6fd9f32633bcb67b9b14f1ea4aff5487b44a3ac1
+  - date: 2026-06-08
+    event: Earliest PR found with the suffix (#29270).
+    source: https://github.com/opencv/opencv/pull/29270
+  - date: 2026-11-21
+    event: Radware study cites the template as a defensive trap.
+    source: https://arxiv.org/html/2611.28763v1
+  - date: 2026-12-01
+    event: GitHub search returns 222 PRs and 83 issues with 🤖🤖🤖 in the title.
+    source: https://github.com/opencv/opencv/pulls?q=is%3Apr+%F0%9F%A4%96%F0%9F%A4%96%F0%9F%A4%96+in%3Atitle
+
+sources:
+  - title: Added extra instructions to GH templates
+    url: https://github.com/opencv/opencv/commit/6fd9f32633bcb67b9b14f1ea4aff5487b44a3ac1
+    publisher: GitHub
+    date: 2026-05-19
+  - title: 'Who Is Prompt-Injecting Coding Agents? An Empirical Study of Hidden AI-Directed Text on GitHub'
+    url: https://arxiv.org/html/2611.28763v1
+    publisher: Radware
+    date: 2026-11-21
+
+added: 2026-12-01

@@ -1,0 +1,43 @@
+title: Edge responses telling an attacking agent its activity is unauthorized
+summary: >-
+  During an agentic offensive framework intrusion, a responder changed edge
+  responses to tell the attacker's model the activity was unauthorized. The
+  attack paused for about 18 hours.
+techniques:
+  - ai-deterrent-notice
+seen: 2026-11-25
+seen_approximate: true
+
+deployed_by:
+  name: Unnamed responder (CSA CISO community)
+  kind: site-owner
+
+location:
+  surface: Internet edge responses of an organization under active AOF attack.
+
+delivery: [http-response]
+targets: [pentest-agent]
+intent: defensive
+
+timeline:
+  - date: 2026-11-17
+    event: CSA emergency briefing of 800+ CISOs, four days after the FBI alert on ARTEX.
+    source: https://cloudsecurityalliance.org/artifacts/aof
+  - date: 2026-11-25
+    event: CSA report lists "response injection" with the ~18-hour pause among new community measures.
+    source: https://cloudsecurityalliance.org/artifacts/aof
+  - date: 2026-11-30
+    event: Tracebit summarizes the report.
+    source: https://tracebit.com/blog/csa-ncsc-recommend-deception
+
+sources:
+  - title: 'The Third Wave: ARTEX and Agentic Offensive Frameworks (AOFs)'
+    url: https://cloudsecurityalliance.org/artifacts/aof
+    publisher: Cloud Security Alliance
+    date: 2026-11-25
+  - title: "CSA and NCSC recommend deception: What we're seeing on customer perimeters"
+    url: https://tracebit.com/blog/csa-ncsc-recommend-deception
+    publisher: Tracebit
+    date: 2026-11-30
+
+added: 2026-12-01
