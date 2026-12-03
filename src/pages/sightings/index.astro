@@ -22,6 +22,9 @@ const rowTags = (d: (typeof seen)[number]['data']) =>
   ].join(' ');
 ---
 <Base title="sightings">
+  <h1>Sightings</h1>
+  <p>Each sighting links an observed deployment to the techniques it used. “Seen” is the earliest date a source shows the deployment was live.</p>
+
   <Filter table="sightings" chips={chips} defaultSort="-seen" />
   <table id="sightings">
     <thead>

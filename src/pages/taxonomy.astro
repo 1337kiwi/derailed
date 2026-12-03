@@ -7,7 +7,7 @@ const terms = await glossary();
 
 // The dimension is both the fragment and the filter key. Values link by ID, not label.
 const groups = [
-  ['family', 'How the technique works.', '/', FAMILIES],
+  ['family', 'Each technique belongs to one of these families based on how it works.', '/', FAMILIES],
   ['goal', 'The effect the technique is meant to have.', '/', GOALS],
   ['delivery', 'Where the agent encounters the technique.', '/', DELIVERY],
   ['target', 'The kind of agent the technique is aimed at.', '/', TARGETS],
@@ -17,7 +17,7 @@ const groups = [
 <Base title="taxonomy">
   <div class="taxonomy">
     <h1>taxonomy</h1>
-    <p class="lead">Browse techniques by family, goal, delivery or target, and sightings by intent. Choose a label to see matching entries, or look up a term in the <a href="#glossary">glossary</a>.</p>
+    <p class="lead">These categories show what the catalog covers, not which techniques have been seen in use. Choose a family, goal, delivery or target to see matching techniques, or an intent to see recorded deployments (sightings). Other terms are defined in the <a href="#glossary">glossary</a>.</p>
 
     {groups.map(([dim, summary, base, vocab]) => (
       <section aria-labelledby={dim}>
@@ -39,7 +39,7 @@ const groups = [
     <section aria-labelledby="glossary">
       <div class="group-heading">
         <h2 id="glossary">glossary</h2>
-        <p>Terms used in entries. These are definitions, not filters.</p>
+        <p>Definitions of terms used in entries. Links here lead to sources rather than filtered lists.</p>
       </div>
       <dl>
         {terms.map((g) => (
