@@ -25,6 +25,18 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Google tag (G-K3KGK8CYR9). Loads only on the production host, so dev and preview visits are not counted. -->
+    <script is:inline>
+      if (location.hostname === 'derailed.ai' || location.hostname === 'www.derailed.ai') {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments);};
+        gtag('js', new Date());
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=G-K3KGK8CYR9';
+        document.head.appendChild(s);
+      }
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#000000" />
