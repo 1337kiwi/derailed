@@ -13,11 +13,26 @@ interface Props {
 const { table, chips, defaultSort } = Astro.props;
 ---
 <div class="filter" data-filter-for={table} data-default-sort={defaultSort}>
-  <input type="search" placeholder="filter" aria-label="Filter rows" />
+  <input type="search" placeholder={`Filter ${table}`} aria-label={`Filter ${table}`} />
   {chips.map((c) => <a class="t" href={`?f=${c.f}`} data-f={c.f} title={c.title}>{c.label}</a>)}
   <span class="active" data-active></span>
   <span class="muted mono" data-count></span>
 </div>
+<p class="scroll-hint">Scroll for more columns →</p>
+<div class="table-scroll" role="region" aria-label={`${table} table`} tabindex="0">
+  <slot />
+</div>
+
+<style>
+  .scroll-hint { display: none; }
+  .table-scroll { overflow-x: auto; }
+  .table-scroll:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; }
+  @media (max-width: 760px) {
+    .filter { margin-bottom: 8px; }
+    .scroll-hint { display: block; margin: 0 0 6px; font: 12px var(--mono); color: var(--muted); }
+    .table-scroll :global(table[id]) { display: table; }
+  }
+</style>
 
 <script>
   for (const box of document.querySelectorAll<HTMLElement>('[data-filter-for]')) {
