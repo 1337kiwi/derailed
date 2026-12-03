@@ -28,6 +28,10 @@ pnpm check      # type-check + build
 - `/api/techniques.json`, `/api/sightings.json`: the full dataset
 - `/techniques/<id>.yaml`, `/sightings/<id>.yaml`: source entries
 
+## Deploy
+
+`.github/workflows/deploy.yml` runs `pnpm check` on every push and pull request, then deploys `dist/` to Cloudflare Pages (project `derailed`) with Wrangler: `main` to production at https://derailed.ai, pull requests to a preview URL. It needs the repo secrets `CLOUDFLARE_API_TOKEN` (Account → Cloudflare Pages → Edit) and `CLOUDFLARE_ACCOUNT_ID`.
+
 ## Local previews
 
 To preview through a tunnel, create a gitignored `.env.local`:
