@@ -1,0 +1,26 @@
+/* On phones each dated observation reads top to bottom; desktop keeps the comparison table. */
+.evidence .field-label { display: none; }
+
+@media (max-width: 760px) {
+  .evidence thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .evidence tbody { display: block; }
+  .evidence tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  table.evidence:not(.kv) td { padding: 0; border: 0; overflow-wrap: anywhere; }
+  .evidence td.date { white-space: normal; }
+  .evidence .field-label { display: inline; color: var(--muted); }
+  .evidence .entry-name { font-size: 16px; font-weight: 500; }
+  .evidence .n:empty { display: none; }
+  .evidence a.source { display: inline-flex; align-items: center; min-height: 28px; }
+}

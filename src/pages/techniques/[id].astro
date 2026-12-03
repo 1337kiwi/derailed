@@ -5,6 +5,7 @@ import Refs from '../../components/Sources.astro';
 import Tag from '../../components/Tag.astro';
 import { pageCtx, sightingsForTechnique, techniques } from '../../lib/data';
 import { fmtDate, prose, rich } from '../../lib/format';
+import '../../styles/evidence.css';
 
 export const getStaticPaths = (async () => {
   const techs = await techniques();
@@ -34,17 +35,17 @@ const ctx = await pageCtx();
   <h2>mechanism</h2>
   <Fragment set:html={prose(d.description, ctx)} />
 
-  <h2>sightings <span class="n">{seen.length}</span></h2>
+  <h2 id="sightings">sightings <span class="n">{seen.length}</span></h2>
   {seen.length === 0 ? <p class="muted mono">none</p> : (
-    <table>
+    <table class="evidence" aria-labelledby="sightings">
       <thead><tr><th>seen</th><th>sighting</th><th>deployed by</th><th>intent</th></tr></thead>
       <tbody>
         {seen.map((s) => (
           <tr>
             <td class="date">{fmtDate(s.data.seen, s.data.seen_approximate)}</td>
-            <td><a href={`/sightings/${s.id}/`}>{s.data.title}</a></td>
-            <td>{s.data.deployed_by.name}</td>
-            <td><Tag dim="intent" value={s.data.intent} /></td>
+            <td class="entry-name"><a href={`/sightings/${s.id}/`}>{s.data.title}</a></td>
+            <td><span class="field-label" aria-hidden="true">Deployed by: </span>{s.data.deployed_by.name}</td>
+            <td><span class="field-label" aria-hidden="true">Intent: </span><Tag dim="intent" value={s.data.intent} /></td>
           </tr>
         ))}
       </tbody>

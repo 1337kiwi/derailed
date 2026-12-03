@@ -6,6 +6,7 @@ import Refs from '../../components/Sources.astro';
 import Tag from '../../components/Tag.astro';
 import { pageCtx, sightings } from '../../lib/data';
 import { fmtDate, rich } from '../../lib/format';
+import '../../styles/evidence.css';
 
 export const getStaticPaths = (async () => {
   const all = await sightings();
@@ -41,14 +42,14 @@ const ctx = await pageCtx();
     </>
   )}
 
-  <h2>timeline</h2>
-  <table>
+  <h2 id="timeline">timeline</h2>
+  <table class="evidence" aria-labelledby="timeline">
     <tbody>
       {d.timeline.map((e) => (
         <tr>
           <td class="date"><time datetime={e.date.iso}>{fmtDate(e.date, e.approximate)}</time></td>
           <td><Fragment set:html={rich(e.event, ctx)} /></td>
-          <td class="n">{e.source && <a href={e.source}>src</a>}</td>
+          <td class="n">{e.source && <a class="source" href={e.source}>source</a>}</td>
         </tr>
       ))}
     </tbody>
@@ -56,11 +57,11 @@ const ctx = await pageCtx();
 
   {d.responses.length > 0 && (
     <>
-      <h2>countermeasures</h2>
-      <table>
+      <h2 id="countermeasures">countermeasures</h2>
+      <table class="evidence" aria-labelledby="countermeasures">
         <tbody>
           {d.responses.map((c) => (
-            <tr><td class="date">{fmtDate(c.date)}</td><td class="mono"><Fragment set:html={rich(c.by, ctx)} /></td><td><Fragment set:html={rich(c.description, ctx)} /></td><td class="n"><a href={c.source}>src</a></td></tr>
+            <tr><td class="date">{fmtDate(c.date)}</td><td class="mono"><span class="field-label">By: </span><Fragment set:html={rich(c.by, ctx)} /></td><td><Fragment set:html={rich(c.description, ctx)} /></td><td class="n"><a class="source" href={c.source}>source</a></td></tr>
           ))}
         </tbody>
       </table>
