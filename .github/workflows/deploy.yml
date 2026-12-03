@@ -15,9 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      deployments: write
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -31,12 +31,11 @@ jobs:
 
       # main deploys to production; pull requests from this repo get a preview URL.
       # Skipped when the Cloudflare secrets are unavailable (forks, or before setup).
+      - name: Create the Pages project if missing
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: pnpm exec wrangler pages project list | grep -q ' derailed ' || pnpm exec wrangler pages project create derailed --production-branch=main
       - name: Deploy to Cloudflare Pages
         if: env.CLOUDFLARE_API_TOKEN != ''
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          preCommands: wrangler pages project list | grep -q ' derailed ' || wrangler pages project create derailed --production-branch=main
-          command: pages deploy dist --project-name=derailed --branch=${{ github.head_ref || github.ref_name }}
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm exec wrangler pages deploy dist --project-name=derailed --branch="$BRANCH" --commit-dirty=true
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
