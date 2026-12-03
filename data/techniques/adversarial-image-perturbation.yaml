@@ -1,0 +1,45 @@
+name: Adversarial Image Perturbation
+code: CAT-029
+summary: >-
+  A site alters the pixels of a benign image. People see much the same picture,
+  but a visiting agent's image guard may flag it as unsafe, or its vision model
+  may refuse to describe it.
+family: injection
+goals: [detect, deter]
+delivery: [file-artifact, interstitial]
+targets: [browsing-agent]
+description: |-
+  The signal is in the pixels, not in a caption or a hidden text instruction. Unlike [[agent-specific-content]], the site can serve the same image to everyone. The effect depends on the visitor processing the image itself.
+
+  The Adversarial Robustness Toolbox (ART) distinguishes a targeted prediction, such as an unsafe label, from any wrong answer. An unsafe label from a guard and a refusal from a model are different observations. Neither, on its own, shows that a visiting agent stopped its task.
+variants:
+  - name: Benign image flagged as unsafe
+    description: The picture is still benign to a person, but altered pixels lead an image safety guard to label it unsafe. The error is a false positive, not unsafe content slipping past a filter.
+  - name: Visual challenge
+    description: DualMirage uses a picture as an entry challenge. A characteristic wrong answer to the altered picture helps distinguish an agent from a person.
+  - name: Refusal to describe an image
+    description: ImageProtector changes the owner's image before publication. The tested models produce a refusal instead of answering a question about the image; the experiment does not require a separate safety classifier.
+references:
+  - title: 'DualMirage: Hunting Stealthy Multimodal LLM Agents via CAPTCHAs with Contour and Adversarial Illusions'
+    url: https://openaccess.thecvf.com/content/CVPR2026/html/Chen_DualMirage_Hunting_Stealthy_Multimodal_LLM_Agents_via_CAPTCHAs_with_Contour_CVPR_2026_paper.html
+    publisher: Computer Vision Foundation
+    date: '2026-06'
+    findings:
+      - 'Full challenge (contour illusions and pixel perturbations), five multimodal models: Chen et al. report 95.8% average human success. This is not a result for pixel changes alone.'
+  - title: 'Leave My Images Alone: Preventing Multi-Modal Large Language Models from Analyzing Images via Visual Prompt Injection'
+    url: https://aclanthology.org/2026.acl-long.72/
+    publisher: Association for Computational Linguistics
+    date: '2026-07'
+    findings:
+      - 'Six multimodal models, four image datasets: Shao et al. observed refusals on protected images when asking about their content.'
+  - title: 'The Boy Who Cried Wolf: Adversarial Misclassification of Safe Inputs as Unsafe in Multimodal Guardrails'
+    url: https://arxiv.org/abs/2608.01373
+    publisher: arXiv
+    date: 2026-08-02
+    findings:
+      - 'Four multimodal guards, simulated user requests: Shi et al. report 84% success at making guards reject benign inputs. The study measured guard decisions, not visits to a protected site.'
+  - title: 'Maria-Irina Nicolae et al., Adversarial Robustness Toolbox v1.0.0'
+    url: https://arxiv.org/abs/1807.01069
+    publisher: arXiv
+    date: '2018'
+added: 2026-12-03

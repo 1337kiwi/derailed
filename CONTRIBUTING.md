@@ -16,6 +16,12 @@ One file per entry. The filename is the ID: lowercase, hyphenated. Run `pnpm che
 | **Sighting** | A real deployment observed outside a lab. Dated. At least one source. |
 | **Out of scope** | Attacks on users through their agents, jailbreaks, and attacks on models. |
 
+## Using robustness research as evidence
+
+A benchmark can support a technique without being a sighting. Name what the site serves and what a visiting agent encounters before adding an entry. Use the toolkit as a methodology reference, not as the deployer.
+
+For images, compare the original and altered image on the same model and task, following [Nicolae et al., *Adversarial Robustness Toolbox v1.0.0*](https://arxiv.org/abs/1807.01069). Name the [evasion method](https://adversarial-robustness-toolbox.readthedocs.io/en/latest/modules/attacks/evasion.html), how much the pixels could change, and whether success meant a particular label or any wrong answer. An unsafe label, a refusal to describe an image and a stopped agent run are different outcomes; report only the one the source observed.
+
 ## Ground rules
 
 1. **Every claim has a source.** What a deployment did to its visitors goes in the sighting's `timeline`. A test, survey or vendor claim goes in `findings` on the reference that reports it: the subject, then the result, attributed to the vendor where it is the vendor's own claim. There is no score.

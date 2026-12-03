@@ -1,5 +1,18 @@
 # Named projects, papers and terms used in entries. Any occurrence of a term
 # (or alias) on a technique or sighting page links here automatically.
+- id: adversarial-robustness-toolbox
+  term: Adversarial Robustness Toolbox
+  aliases: [ART]
+  definition: Python library for evaluating machine-learning defenses, including how a model's predictions change on perturbed inputs.
+  url: https://arxiv.org/abs/1807.01069
+- id: dualmirage
+  term: DualMirage
+  definition: Research image challenge that uses differences between human and model perception to distinguish visiting agents.
+  url: https://openaccess.thecvf.com/content/CVPR2026/html/Chen_DualMirage_Hunting_Stealthy_Multimodal_LLM_Agents_via_CAPTCHAs_with_Contour_CVPR_2026_paper.html
+- id: imageprotector
+  term: ImageProtector
+  definition: Research method for altering an image before publication so that a vision-language model refuses questions about it.
+  url: https://aclanthology.org/2026.acl-long.72/
 - id: artex
   term: ARTEX
   definition: Open-source autonomous AI penetration-testing framework, released July 2026. Forks remain in circulation after the original repository went private.
