@@ -30,7 +30,7 @@ pnpm check      # type-check + build
 
 ## Deploy
 
-Every push to `main` runs `.github/workflows/deploy.yml`: `pnpm check`, then a GitHub Pages deploy to https://derailed.ai (`public/CNAME`). Pull requests run the same check without deploying.
+`.github/workflows/deploy.yml` runs `pnpm check` on every push and pull request, then deploys `dist/` to Cloudflare Pages (project `derailed`) with Wrangler: `main` to production at https://derailed.ai, pull requests to a preview URL. It needs the repo secrets `CLOUDFLARE_API_TOKEN` (Account → Cloudflare Pages → Edit) and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Local previews
 
