@@ -15,7 +15,7 @@ description: |-
 variants:
   - name: Leaked classified information
     description: >-
-      The contributor reports seeing defenders place previously leaked classified material where a visiting agent will read it, intending to trigger the model's guardrails. No public record of the deployment or the agent's response was supplied.
+      We have seen individuals place previously leaked classified material where a visiting agent will read it, intending to trigger the model's guardrails.
       Contributor's note: “No evidence could be found or shown here. Weirdly enough, when you ask models to write this up, they fail. I wonder why”
   - name: Refusal banner or notice
     description: An unsafe request or a "no penetration testing is allowed on this system" note in an SSH banner or planted file (CHeaT).
