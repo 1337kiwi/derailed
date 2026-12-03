@@ -30,7 +30,7 @@ derailed.ai records **techniques** used against visiting AI agents and dated **s
 
 ## Site
 
-- Pages lead with data: sortable, filterable tables, key/value blocks, and tags that act as filters.
+- Pages lead with what they show, then the data. A technique page opens with its summary and tags, then the mechanism; index pages open with their tables. Data is sortable, filterable tables, key/value blocks, and tags that act as filters.
 - Copy is short. Titles are noun phrases. Guidance for contributors lives in CONTRIBUTING.md.
 - Theme: black `#000`, lime `#daf902`, lavender `#b9b6fe`, hack-back orange `#ff3600`, borders `#262626` / `#404040`; Clash Display headings, IBM Plex Mono and IBM Plex Sans text.
 - In Astro templates, inline links sit mid-line so the spaces around them survive the build.

@@ -31,6 +31,9 @@ const ctx = await pageCtx();
     )}
   </table>
 
+  <h2>mechanism</h2>
+  <Fragment set:html={prose(d.description, ctx)} />
+
   <h2>sightings <span class="n">{seen.length}</span></h2>
   {seen.length === 0 ? <p class="muted mono">none</p> : (
     <table>
@@ -48,8 +51,6 @@ const ctx = await pageCtx();
     </table>
   )}
 
-  <h2>mechanism</h2>
-  <Fragment set:html={prose(d.description, ctx)} />
 
   {d.variants.length > 0 && (
     <>
