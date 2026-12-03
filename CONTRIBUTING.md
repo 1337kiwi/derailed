@@ -42,7 +42,7 @@ variants:              # optional
     description:
 implementations:       # optional
   - { name: , url: , kind: open-source }   # open-source | commercial | research
-responses:             # optional: how agents or their builders respond (bypasses, mitigations)
+responses:             # optional, shown as countermeasures: how agents or their builders respond (bypasses, mitigations)
   - { description: , source: }
 references:
   - title:
@@ -75,7 +75,7 @@ collateral:            # optional
 detection: []
 timeline:
   - { date: , event: , source: }
-responses: []          # dated responses: { date, by, description, source }
+responses: []          # shown as countermeasures; dated: { date, by, description, source }
 sources:
   - { title: , url: , publisher: , date: }
 added:
