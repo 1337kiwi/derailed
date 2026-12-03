@@ -15,7 +15,7 @@ pnpm check      # type-check + build
 
 | Path | What |
 |---|---|
-| `data/techniques/<id>.yaml` | One technique: mechanism, variants, implementations, responses, references with findings |
+| `data/techniques/<id>.yaml` | One technique: mechanism, variants, implementations, countermeasures (`responses`), references with findings |
 | `data/sightings/<id>.yaml` | One in-the-wild deployment: date seen, who deployed it, trigger, intent, timeline |
 | `data/glossary.yaml` | Named projects, papers and terms; linked automatically wherever they appear |
 | `src/lib/taxonomy.ts` | Controlled vocabularies (families, goals, delivery, targets, intents) |

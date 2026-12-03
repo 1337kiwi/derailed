@@ -60,7 +60,7 @@ const ctx = await pageCtx();
 
   {d.responses.length > 0 && (
     <>
-      <h2>responses</h2>
+      <h2>countermeasures</h2>
       <table>
         <tbody>
           {d.responses.map((c) => <tr><td><Fragment set:html={rich(c.description, ctx)} /></td><td class="n">{c.source && <a href={c.source}>src</a>}</td></tr>)}

@@ -9,7 +9,7 @@ derailed.ai records **techniques** used against visiting AI agents and dated **s
 ## Framing
 
 - The site, service or researcher that deploys a technique is the **deployer**, and is described as a defender of its own systems. "Operator" means whoever runs the agent.
-- Agents and their builders appear as neutral parties. Their reactions are recorded as `responses`: who, what, and a source.
+- Agents and their builders appear as neutral parties. Their reactions are recorded in `responses`, shown as "countermeasures": who, what, and a source.
 - Claims about any named organization are limited to what a source directly shows.
 - Intent describes the deployer's purpose, labelled at the most conservative level the evidence supports. `hack-back` is acting on the machine that runs the agent, which corresponds to the goal `counterstrike`.
 - Attribution states what the sources show.
