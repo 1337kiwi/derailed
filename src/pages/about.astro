@@ -1,10 +1,80 @@
 ---
 import Base from '../layouts/Base.astro';
+import { sightings, techniques } from '../lib/data';
+import { REPO_URL } from '../lib/site';
+
+const ts = await techniques();
+const ss = await sightings();
+const deployers = new Set(ss.map((s) => s.data.deployed_by.name)).size;
 ---
 <Base title="about">
-  <h1>about</h1>
-  <p>
-    derailed.ai documents techniques that sites, services and defenders use against AI agents (crawlers, browsing
-    agents, coding agents and autonomous pentest tools) and records dated sightings of them in the wild.
-  </p>
+  <div class="about">
+    <h1>about</h1>
+    <p class="lede">
+      derailed.ai is an open catalog of techniques that sites, services and defenders use against visiting AI agents,
+      with dated, sourced sightings of them deployed in the wild.
+    </p>
+
+    <section aria-labelledby="what">
+      <h2 id="what">what's in it</h2>
+      <ul>
+        <li><a href="/">{ts.length} techniques</a>: tarpits, decoys, canaries, booby-trapped files and instructions planted for agents to read. Each page has the mechanism, its variants, known countermeasures and the research behind it.</li>
+        <li><a href="/sightings/">{ss.length} sightings</a> from {deployers} deployers: who put a technique where, when, why, and what happened to the agents that met it.</li>
+        <li>A <a href="/taxonomy/">taxonomy</a> for filtering techniques and sightings by how a technique works, what it is for and which agents it targets.</li>
+        <li>The full dataset as <a href="/api/">JSON and YAML</a>.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="who-for">
+      <h2 id="who-for">who it's for</h2>
+      <ul>
+        <li><strong>Agent builders.</strong> Crawlers, browsing agents, coding agents and pentest agents already meet these techniques on real sites. The catalog shows what they will run into and how others have handled it.</li>
+        <li><strong>Site owners and defenders.</strong> What has been deployed against agents, by whom, and with what effect, so a choice can rest on evidence.</li>
+        <li><strong>Researchers.</strong> A sourced record of deployments to cite and build on.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sourcing">
+      <h2 id="sourcing">how entries are sourced</h2>
+      <p>
+        Every claim links to a public source, and every sighting is a real deployment with a date. Entries describe what
+        the deployer did and what the sources show. Nothing is scored or ranked. Each technique has a
+        permanent <span class="mono">CAT-###</span> number for citing.
+      </p>
+    </section>
+
+    <section aria-labelledby="maintainers">
+      <h2 id="maintainers">who maintains it</h2>
+      <p>
+        derailed.ai is built and maintained by <a href="https://www.runsybil.com/">RunSybil</a>, the AI-powered offensive
+        security platform. RunSybil builds pentest agents, so it has a direct interest in knowing what agents meet in the
+        wild.
+      </p>
+      <ul>
+        <li><a href="https://github.com/dariushoule">Darius Houle</a></li>
+        <li><a href="https://github.com/1337kiwi">Kiwi</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="contributing">
+      <h2 id="contributing">contributing</h2>
+      <p>
+        The catalog is open source and takes contributions. Each entry is a YAML file, checked against a schema when the
+        site builds. To add a technique or a sighting, or to correct one, read the
+        <a href="/contribute/">contributing guide</a> and open a pull request{REPO_URL && <> on <a href={REPO_URL}>GitHub</a></>}.
+      </p>
+      <p>
+        Code is MIT licensed. The dataset is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: reuse
+        it freely with credit to derailed.ai.
+      </p>
+    </section>
+  </div>
 </Base>
+
+<style>
+  .about { max-width: 80ch; }
+  .lede { font-size: 17px; color: var(--fg); }
+  .about ul { padding-left: 20px; color: var(--body); }
+  .about li { margin: 6px 0; }
+  .about strong { color: var(--fg); }
+</style>
