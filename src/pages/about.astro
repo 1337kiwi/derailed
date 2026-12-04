@@ -21,7 +21,7 @@ const deployers = new Set(ss.map((s) => s.data.deployed_by.name)).size;
         <li><a href="/">{ts.length} techniques</a>: tarpits, decoys, canaries, booby-trapped files and instructions planted for agents to read. Each page has the mechanism, its variants, known countermeasures and the research behind it.</li>
         <li><a href="/sightings/">{ss.length} sightings</a> from {deployers} deployers: who put a technique where, when, why, and what happened to the agents that met it.</li>
         <li>A <a href="/taxonomy/">taxonomy</a> for filtering techniques and sightings by how a technique works, what it is for and which agents it targets.</li>
-        <li>The full dataset as <a href="/api/">JSON and YAML</a>.</li>
+        <li>The full dataset as JSON and YAML, described on the <a href="/api/">API page</a>.</li>
       </ul>
     </section>
 
@@ -60,8 +60,8 @@ const deployers = new Set(ss.map((s) => s.data.deployed_by.name)).size;
       <h2 id="contributing">contributing</h2>
       <p>
         The catalog is open source and takes contributions. Each entry is a YAML file, checked against a schema when the
-        site builds. To add a technique or a sighting, or to correct one, read the
-        <a href="/contribute/">contributing guide</a> and open a pull request{REPO_URL && <> on <a href={REPO_URL}>GitHub</a></>}.
+        site builds. The <a href="/contribute/">contribution guide</a> sets out what counts as a technique or a sighting
+        and how to add or correct one. Changes come in as pull requests{REPO_URL && <> on <a href={REPO_URL}>GitHub</a></>}.
       </p>
       <p>
         Code is MIT licensed. The dataset is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: reuse
