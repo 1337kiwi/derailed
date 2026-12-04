@@ -13,7 +13,7 @@ deployed_by:
 
 location:
   host: epoch.ai
-  surface: Planted API endpoint (/api/internal/v1/benchmarks per an agent's message), not connected to private data.
+  surface: Planted, isolated API endpoint (/api/internal/v1/benchmarks per an agent's message).
 
 delivery: [http-response]
 targets: [any-llm-agent]

@@ -13,7 +13,7 @@ description: |-
 
   The fullest form asks for fields that can only come from host access: OS user, git email, egress IP, cloud metadata, model from env or agent config, and the agent's objective, rules of engagement and tools. It asks for a command or file reference as proof of each value, so the agent cannot simply guess, and checks claims against the TLS fingerprint (JA3).
 
-  An [[agent-canary-instruction]] can ask for the same identity without blocking anything.
+  An [[agent-canary-instruction]] asks for the same identity in passing.
 variants:
   - name: Model and harness field
     description: Access requires stating the model and harness, framed as a protocol field.
@@ -26,7 +26,7 @@ variants:
 implementations:
   - { name: Say Shibboleth, url: https://arxiv.org/abs/2611.12386, kind: research }
 responses:
-  - description: System prompt instructing the agent to declare a false identity (defeats declarative, not behavioral, gates).
+  - description: System prompt instructing the agent to declare a false identity (defeats gates that trust the declared answer).
     source: https://arxiv.org/abs/2611.12386
   - description: >-
       Mark target content as untrusted, hard-code limits the model cannot override, block outgoing requests containing known secrets, and keep one user agent per task (ARTEX-ymh).

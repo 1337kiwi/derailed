@@ -1,7 +1,6 @@
 title: Tarpit action for AI training crawlers, Akamai Bot Manager
 summary: >-
-  Akamai customers can slow, delay or tarpit AI bot categories instead of
-  denying them. One media customer enabled tarpitting on 2025-07-14; Akamai
+  Akamai customers can slow, delay or tarpit AI bot categories. One media customer enabled tarpitting on 2025-07-14; Akamai
   reports training-crawler volume dropped sharply.
 techniques:
   - connection-tarpit

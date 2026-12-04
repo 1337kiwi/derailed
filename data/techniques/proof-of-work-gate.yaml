@@ -8,7 +8,7 @@ goals: [deter, degrade]
 delivery: [interstitial]
 targets: [crawler, browsing-agent]
 description: |-
-  A JavaScript hash challenge in front of the site. Clients that cannot run it are blocked, and clients that can pay a cost per request. It targets the fetcher, not the model.
+  A JavaScript hash challenge in front of the site. Clients that cannot run it are blocked, and clients that can pay a cost per request. It targets the fetcher.
 implementations:
   - name: Anubis
     url: https://github.com/TecharoHQ/anubis

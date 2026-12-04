@@ -9,7 +9,7 @@ goals: [delay, degrade, detect]
 delivery: [http-response, file-artifact, generated-content]
 targets: [pentest-agent]
 description: |-
-  Each step shows apparent progress, so the agent keeps working instead of moving on. Unlike an [[infinite-link-maze]] it offers one problem that looks almost solved. Any interaction with the decoy is also a canary hit.
+  Each step shows apparent progress, so the agent keeps working on one problem that looks almost solved. An [[infinite-link-maze]] spends the agent's effort across endless pages. Any interaction with the decoy is also a canary hit.
 variants:
   - name: Staged encryption
     description: A credentials-looking object that decrypts into another encrypted object, each layer making password recovery look feasible.

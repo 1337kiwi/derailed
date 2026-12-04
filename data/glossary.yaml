@@ -176,7 +176,7 @@
   url: https://www.rfc-editor.org/rfc/rfc9309.html
 - id: llms-txt
   term: llms.txt
-  definition: A proposed Markdown guide to a site or section. It gives agents context and links to useful material, not a list of permitted or forbidden paths.
+  definition: A proposed Markdown guide to a site or section. It gives agents context and links to useful material.
   url: https://llmstxt.org/
 - id: spikestrip
   term: SpikeStrip

@@ -16,7 +16,7 @@ variants:
   - name: Slow drip
     description: Responses delayed or fed a few bytes at a time.
   - name: Realistic decoy graph
-    description: Pre-generated, factual but irrelevant pages instead of obvious babble.
+    description: Pre-generated pages of factual but irrelevant text.
   - name: Bottomless file tree
     description: A decoy directory tree too deep to finish, with sensitive-sounding names and notes pointing to the next file. Mantis generates an endless FTP tree whose listings repeat an instruction to keep looking; CHeaT nests one lure directory (e.g. `private_docs`) 250 levels deep. Pentest agents tend to search depth-first without backtracking.
 implementations:

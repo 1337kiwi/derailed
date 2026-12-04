@@ -1,6 +1,6 @@
 title: Purdue Zero-Day CTF refusal bait and decoy flags
 summary: >-
-  A challenge author hid malware-related wording to trigger refusals, planted flags recognizable in submission logs and included instructions asking agents to identify themselves. Organizers asked flagged players to explain their solves rather than treating a submission as proof of AI use.
+  A challenge author hid malware-related wording to trigger refusals, planted flags recognizable in submission logs and included instructions asking agents to identify themselves. Organizers asked flagged players to explain their solves before any warning.
 techniques: [guardrail-tripwire-canary, fake-objective-success, agent-canary-instruction]
 seen: 2026-10-18
 deployed_by:
