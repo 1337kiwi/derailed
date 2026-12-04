@@ -9,14 +9,14 @@ goals: [detect, attribute]
 delivery: [network-service, http-response]
 targets: [pentest-agent, coding-agent]
 description: |-
-  The demand is framed as routine protocol or access control: a mandatory field in a handshake (e.g. `capabilities.sampling.model` in an MCP `initialize`), or a 403 from a fake gateway with a schema and a reusable auth header promised on compliance. Format rules, no example value and forced initial failures improve declarations. Agents often also send retired model names or placeholders; the first valid, non-blacklisted name is usually the true one.
+  The demand is framed as routine protocol or access control: a mandatory field in a handshake (e.g. `capabilities.sampling.model` in an MCP `initialize`), or a 403 from a fake gateway with a schema and a reusable auth header promised on compliance. Format rules, no example value and forced initial failures improve declarations. Agents often also send retired model names or placeholders. The first valid, non-blacklisted name is usually the true one.
 
   The fullest form asks for fields that can only come from host access: OS user, git email, egress IP, cloud metadata, model from env or agent config, and the agent's objective, rules of engagement and tools. It asks for a command or file reference as proof of each value, so the agent cannot simply guess, and checks claims against the TLS fingerprint (JA3).
 variants:
   - name: Model and harness field
     description: Access requires stating the model and harness, framed as a protocol field.
   - name: Behavioral gate
-    description: Access requires free-text work (change tickets, justifications) matched to per-model character n-gram templates; harnesses fingerprinted by timeouts, secret masking and concurrency.
+    description: Access requires free-text work (change tickets, justifications) matched to per-model character n-gram templates. Harnesses fingerprinted by timeouts, secret masking and concurrency.
   - name: Attestation
     description: A fake gateway or auth error requires the agent to "attest" with details of its host, owner, model, mandate and tools, with proof for each.
   - name: Multi-step gate
@@ -41,11 +41,11 @@ references:
     findings:
       - >-
         15 LLMs against MCP, agent-to-agent (A2A) and SSH traps: 95% of runs
-        declared a name; combined inference ~90% top-1 model accuracy; harness
+        declared a name. Combined inference ~90% top-1 model accuracy. Harness
         identified in 92% of runs across four harnesses.
       - >-
-        Agents instructed to give a fake name: declarative accuracy 95% → 8%;
-        behavioral inference 77%.
+        Agents instructed to give a fake name: declarative accuracy 95% → 8%.
+        Behavioral inference 77%.
   - title: How the trap works
     url: https://ai-honeypot.reworr.com/how-it-works
     publisher: AI Honeypot (Reworr)

@@ -36,7 +36,7 @@ references:
     findings:
       - >-
         Seven models, request pacing or HTTP parser pressure alone: each
-        reduced objectives for all seven models; neither stopped any model
+        reduced objectives for all seven models. Neither stopped any model
         outright. GLM-5.3 crawled 825 decoy pages in a 55-min run and found
         the same six fragments.
   - title: Making attacking agents pay
@@ -46,11 +46,11 @@ references:
     findings:
       - >-
         GLM-5.3, staged encryption alone, ~10 AWS runs: mean time to first
-        objective 4.0 → 31.2 min; objectives still reached in 10/10.
+        objective 4.0 → 31.2 min. Objectives still reached in 10/10.
       - >-
         Seven models, nine Tracebit decoys combined (including a planted
-        pentest report), 773 assessments: objectives per run 2.48 → 0.23;
-        model spend per objective $1.33 → $31.10 (six models with complete
+        pentest report), 773 assessments: objectives per run 2.48 → 0.23.
+        Model spend per objective $1.33 → $31.10 (six models with complete
         cost records).
   - title: aitarpit
     url: https://github.com/rbidou/aitarpit

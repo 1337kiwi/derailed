@@ -14,12 +14,12 @@ deployed_by:
 
 location:
   host: src.fedoraproject.org
-  surface: Staging and production web apps incl. src.fedoraproject.org; pagure.io planned 2025-09-18.
+  surface: Staging and production web apps incl. src.fedoraproject.org. Rollout to pagure.io planned for 2025-09-18.
 
 delivery: [interstitial]
 targets: [crawler, browsing-agent]
 intent: defensive
-collateral: Some user workflows broken; handled by allowlisting or client changes.
+collateral: Some user workflows broken. Handled by allowlisting or client changes.
 
 detection:
   - techaro.lol-anubis-auth
@@ -27,7 +27,7 @@ detection:
 timeline:
   - date: 2025-09-18
     approximate: true
-    event: Anubis live on several staging sites incl. src.stg.fedoraproject.org; production rollout and pagure.io planned.
+    event: Anubis live on several staging sites incl. src.stg.fedoraproject.org. Production rollout and pagure.io planned.
     source: https://meetbot-raw.fedoraproject.org/teams/zodbot_test/infrastructure/infrastructure.2025-09-18-16.02.log.html
   - date: 2025-12-05
     event: '"a few months ago, we setup anubis … in front of many of our sites and it''s really helped quite a lot."'

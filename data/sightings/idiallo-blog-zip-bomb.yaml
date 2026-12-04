@@ -13,7 +13,7 @@ deployed_by:
 
 location:
   host: idiallo.com
-  surface: Blog on a single small VPS; a server-side check returns the bomb as the response body.
+  surface: Blog on a single small VPS. A server-side check returns the bomb as the response body.
 
 trigger: IP on the deployer's blacklist, or request patterns flagged as scanning or spam.
 delivery: [http-response]
@@ -35,8 +35,8 @@ timeline:
     source: https://idiallo.com/blog/zipbomb-protection
   - date: 2026-04-03
     event: >-
-      Deployer reports the bomb no longer stops bots that retry after failure;
-      serving it pushed memory to ~1.5 GB and took the host down during swarms.
+      Deployer reports the bomb no longer stops bots that retry after failure.
+      Serving it pushed memory to ~1.5 GB and took the host down during swarms.
       Says it is turned off ("is what I tell people").
     source: https://idiallo.com/blog/zip-bombs-are-not-as-effective-as-they-used-to-be
 

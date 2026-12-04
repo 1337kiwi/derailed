@@ -9,10 +9,10 @@ goals: [detect]
 delivery: [file-artifact, network-service]
 targets: [coding-agent, pentest-agent]
 description: |-
-  Placed where agent tooling looks: `.mcp.json`, `.claude/mcp.json`, `.cursor/mcp.json`. Agents that find it connect, list tools and call them; tool-call alerts capture the arguments, which show intent. Thinkst reports a coding agent working around MCP disabled by policy by reading the file and calling the server with curl.
+  Placed where agent tooling looks: `.mcp.json`, `.claude/mcp.json`, `.cursor/mcp.json`. Agents that find it connect, list tools and call them. Tool-call alerts capture the arguments, which show intent. Thinkst reports a coding agent working around MCP disabled by policy by reading the file and calling the server with curl.
 variants:
   - name: Config-file token
-    description: Decoy entry beside real ones; alert on connection, or only on a tool call to reduce noise.
+    description: Decoy entry beside real ones. Alert on connection, or only on a tool call to reduce noise.
   - name: Public MCP honeypot
     description: Internet-facing endpoint that refuses calls with a fake "access denied" or gates the handshake, e.g. aitarpit's fake MCP endpoint and the Say Shibboleth MCP trap.
 implementations:

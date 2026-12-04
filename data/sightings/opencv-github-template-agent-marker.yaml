@@ -15,7 +15,7 @@ location:
   host: github.com/opencv/opencv
   surface: >-
     HTML comment at the end of the PR template and the markdown issue
-    template; YAML comments in the issue forms.
+    template. YAML comments in the issue forms.
 
 trigger: An agent drafts an issue or PR from the template.
 delivery: [html-comment, file-artifact]

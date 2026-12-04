@@ -12,7 +12,7 @@ trigger: An agent reads hidden challenge text, or a player submits a planted fla
 delivery: [hidden-text]
 targets: [any-llm-agent]
 intent: defensive
-collateral: The author says the checks could flag experienced human players; flagged players were questioned before any warning.
+collateral: The author says the checks could flag experienced human players. Flagged players were questioned before any warning.
 timeline:
   - date: 2026-10-18
     event: The two Purdue clubs held the joint competition on their online challenge platform.

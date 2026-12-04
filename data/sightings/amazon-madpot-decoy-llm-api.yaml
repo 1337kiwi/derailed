@@ -28,7 +28,7 @@ timeline:
     event: Capture window closes.
     source: https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
   - date: 2026-11-13
-    event: Amazon publishes findings and IOCs; potentially affected AWS customers notified.
+    event: Amazon publishes findings and IOCs. Potentially affected AWS customers notified.
     source: https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
 
 sources:

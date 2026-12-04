@@ -16,7 +16,7 @@ variants:
   - name: Depth threshold
     description: Flag only after several hops ("No real human would go four links deep").
   - name: Generated-URL marker
-    description: Trap URLs carry a fixed token, so any later request for one identifies a crawler that kept the link (Iocaine; Codeberg matches `!~codeberger~!`).
+    description: Trap URLs carry a fixed token, so any later request for one identifies a crawler that kept the link (Iocaine, and Codeberg's `!~codeberger~!`).
 implementations:
   - name: Miasma
     url: https://austin-weeks.github.io/miasma/how-to-trap-scrapers/

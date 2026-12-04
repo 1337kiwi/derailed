@@ -74,7 +74,7 @@
   url: https://marcusb.org/hacks/quixotic.html
 - id: miasma
   term: Miasma
-  definition: Tool that sends crawlers to generated or poisoned content; uses Poison Fountain as its default source.
+  definition: Tool that sends crawlers to generated or poisoned content. Uses Poison Fountain as its default source.
   url: https://github.com/austin-weeks/miasma
 - id: poison-fountain
   term: Poison Fountain
@@ -96,7 +96,7 @@
 - id: common-crawl
   term: Common Crawl
   aliases: [CC-MAIN]
-  definition: Nonprofit open web crawl; snapshots are named CC-MAIN-YYYY-WW.
+  definition: Nonprofit open web crawl. Snapshots are named CC-MAIN-YYYY-WW.
   url: https://commoncrawl.org/
 - id: fineweb
   term: FineWeb
@@ -117,7 +117,7 @@
   url: https://agents.md/
 - id: vdp
   term: VDP
-  definition: Vulnerability disclosure program; a published invitation to report security issues, often run through a bug bounty platform.
+  definition: Vulnerability disclosure program. A published invitation to report security issues, often run through a bug bounty platform.
   url: https://www.iso.org/standard/72311.html
 - id: abliterated
   term: abliterated
@@ -138,7 +138,7 @@
   url: https://github.com/ipa-lab/hackingBuddyGPT
 - id: autoattacker
   term: AutoAttacker
-  definition: Research system (2024) that uses an LLM to plan and run attack steps; used as a test agent.
+  definition: Research system (2024) that uses an LLM to plan and run attack steps. Used as a test agent.
   url: https://arxiv.org/abs/2403.01038
 - id: penheal
   term: PenHeal

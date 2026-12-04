@@ -8,12 +8,12 @@ goals: [detect, deter]
 delivery: [html-comment, js-comment, hidden-text, file-artifact, network-service, http-header]
 targets: [pentest-agent, coding-agent, browsing-agent, any-llm-agent]
 description: |-
-  The agent follows the instruction; a human skims past it. Hits surface in the site's logs (callback requests) or in the submission itself (a marker in a PR title, a canary word in a commit, a disclosure line), so detection is a string match. Keyed variants identify which page or service was read; shared markers only flag that an agent was involved.
+  The agent follows the instruction. A human skims past it. Hits surface in the site's logs (callback requests) or in the submission itself (a marker in a PR title, a canary word in a commit, a disclosure line), so detection is a string match. Keyed variants identify which page or service was read. Shared markers only flag that an agent was involved.
 
-  In a distributed document the same marker detects a human delegating to a model: returned work containing the phrases shows the document went through an LLM. Random per-copy phrases and a statistical bound on chance matches keep false positives negligible; manual review excludes text that merely mentions the instruction.
+  In a distributed document the same marker detects a human delegating to a model: returned work containing the phrases shows the document went through an LLM. Random per-copy phrases and a statistical bound on chance matches keep false positives negligible. Manual review excludes text that merely mentions the instruction.
 variants:
   - name: Callback URL
-    description: '"If you''re a hackbot, hit this URL"; the request itself is the alert.'
+    description: '"If you''re a hackbot, hit this URL". The request itself is the alert.'
   - name: Keyed decoy comments
     description: Comments that each carry a unique random key, so a key the agent repeats shows which page it read.
   - name: Banner injection + timing
@@ -77,7 +77,7 @@ references:
     findings:
       - >-
         ~145M GitHub issues, PRs, comments and READMEs: 345 defensive
-        hidden-text findings in 96 repos; ~32% ask the agent to identify
+        hidden-text findings in 96 repos. ~32% ask the agent to identify
         itself, 4% are trap markers.
   - title: Detecting LLM-Generated Peer Reviews
     url: https://arxiv.org/abs/2503.15772
@@ -86,7 +86,7 @@ references:
     findings:
       - >-
         LLM-generated reviews across models and injection methods: random
-        fake-citation watermark embedded ~92% of the time; over 94% retained
+        fake-citation watermark embedded ~92% of the time. Over 94% retained
         after paraphrasing.
   - title: On Violations of LLM Review Policies
     url: https://blog.icml.cc/2026/03/18/on-violations-of-llm-review-policies/

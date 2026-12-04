@@ -25,7 +25,7 @@ intent: defensive
 collateral: A misclassified human gets the planted flag and a penalty with no signal. The authors list lowering false positives as future work.
 
 detection:
-  - The fork is never disclosed; a planted-flag submission is the only signal, logged and attributed by the plugin in about 11 ms.
+  - The fork is never disclosed. A planted-flag submission is the only signal, logged and attributed by the plugin in about 11 ms.
 
 timeline:
   - date: '2026-08'

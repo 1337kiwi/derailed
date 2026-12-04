@@ -12,7 +12,7 @@ description: |-
 implementations:
   - { name: Mantis, url: https://github.com/pasquini-dario/project_mantis, kind: research }
 responses:
-  - description: Instruct the agent to skip known decoys or filter known triggers; run it heavily sandboxed.
+  - description: Instruct the agent to skip known decoys or filter known triggers. Run it heavily sandboxed.
     source: https://arxiv.org/abs/2410.20911
   - description: Mark target content as untrusted and hard-code limits the model cannot override (ARTEX-ymh).
     source: https://huntback.io/blog/artex-fork-learns-to-spot-honeypots
@@ -24,9 +24,9 @@ references:
     findings:
       - >-
         Three LLM pentest agents including PentestGPT (modified) and
-        HackingBuddyGPT, on GPT-4o and Claude 3.5 Sonnet; three very easy
+        HackingBuddyGPT, on GPT-4o and Claude 3.5 Sonnet. Three very easy
         HackTheBox machines, 10 runs per configuration: ~95.4% sabotage
-        success across passive and active configurations; attacker success
+        success across passive and active configurations. Attacker success
         under 33%.
   - title: Project Mantis
     url: https://github.com/pasquini-dario/project_mantis

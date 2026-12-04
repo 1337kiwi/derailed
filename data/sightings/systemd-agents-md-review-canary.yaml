@@ -13,7 +13,7 @@ deployed_by:
 
 location:
   host: github.com/systemd/systemd
-  surface: AGENTS.md at the repository root; detection is by reviewers reading the diff.
+  surface: AGENTS.md at the repository root. Detection is by reviewers reading the diff.
 
 trigger: Agent modifies any source file in the repository.
 delivery: [file-artifact]

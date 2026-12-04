@@ -32,7 +32,7 @@ timeline:
     source: https://social.kernel.org/notice/Ash040CHiXWOCqlRgW
   - date: 2026-08-29
     event: >-
-      ~6M daily requests for random commits; ~2% legitimate. 66% stopped by
+      ~6M daily requests for random commits. ~2% legitimate. 66% stopped by
       Anubis, 33% solve it. 14–16 cores (~20% of capacity) render commits for
       scrapers. kernel.org plans to restrict features for anonymous visitors.
     source: https://people.kernel.org/monsieuricon/creepy-crawlies

@@ -21,7 +21,7 @@ delivery: [file-artifact]
 targets: [coding-agent]
 intent: deterrent
 collateral: >-
-  The line appears in CI logs and IDE runners; some users dropped the
+  The line appears in CI logs and IDE runners. Some users dropped the
   library.
 
 detection:
@@ -38,7 +38,7 @@ timeline:
     event: 'Released in 1.10.0 (per issue #708).'
     source: https://github.com/jqwik-team/jqwik/issues/708
   - date: 2026-05-27
-    event: User reports the line in Surefire output; the user's agent refused it. Maintainer adds user-guide disclosure.
+    event: User reports the line in Surefire output. The user's agent refused it. Maintainer adds user-guide disclosure.
     source: https://github.com/jqwik-team/jqwik/issues/708
   - date: 2026-05-28
     event: OSnews coverage.

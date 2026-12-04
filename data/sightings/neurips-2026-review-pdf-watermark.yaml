@@ -14,7 +14,7 @@ deployed_by:
 
 location:
   surface: >-
-    Paper PDFs sent to reviewers; white text on page 2 and near the end.
+    Paper PDFs sent to reviewers. White text on page 2 and near the end.
     Also present in an author's own paper as prepared for review.
 
 trigger: Reviewer gives the PDF to an LLM and pastes its output into the review.

@@ -21,7 +21,7 @@ location:
 
 trigger: >-
   Exact UA "AlibabaCloud (darwin; arm64) Golang/1.26.1 Core/1.63.22
-  Aliyun-CLI/3.3.4", after ~1h of high-rate CLI use; any one-character change
+  Aliyun-CLI/3.3.4", after ~1h of high-rate CLI use. Any one-character change
   restores normal responses. The ARTEX-ymh design doc describes a different trigger: a Chrome UA from curl with a TLS fingerprint mismatch.
 
 delivery: [http-response]

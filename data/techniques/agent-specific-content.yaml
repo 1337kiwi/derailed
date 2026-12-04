@@ -31,7 +31,7 @@ variants:
   - name: Hosted poison feed
     description: >-
       Poison Fountain serves code with subtle logic bugs and text with false
-      facts over HTTP and .onion. Sites proxy it; generator updates apply
+      facts over HTTP and .onion. Sites proxy it. Generator updates apply
       without site changes. Miasma uses it as its default source.
 implementations:
   - name: Akamai edge content rewriting (Fermyon Wasm proxy)
@@ -81,7 +81,7 @@ references:
       - >-
         Tool output run through public pretraining-curation pipelines: Poison
         Fountain 66.5% of code samples defective, 93.6% pass StarCoder2
-        curation; text survives FineWeb 13.0%, C4 50.8%, DCLM 0.1%. Iocaine
+        curation. Text survives FineWeb 13.0%, C4 50.8%, DCLM 0.1%. Iocaine
         0.0% under FineWeb. Rebuilt tarpit 16.4% FineWeb survival, 91.9% once
         each paragraph ends with a period.
   - title: Thwarting AI Bots with Edge Content Rewriting

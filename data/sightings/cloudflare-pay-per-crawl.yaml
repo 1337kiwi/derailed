@@ -15,7 +15,7 @@ deployed_by:
 location:
   surface: Cloudflare-fronted zones that enable pay per crawl or AI Crawl Control 402s.
 
-trigger: Crawler identity; charging requires Web Bot Auth-signed requests from a registered crawler.
+trigger: Crawler identity. Charging requires Web Bot Auth-signed requests from a registered crawler.
 
 delivery: [http-response, http-header]
 targets: [crawler, browsing-agent]
@@ -31,7 +31,7 @@ timeline:
     event: Pay per crawl launched in private beta.
     source: https://blog.cloudflare.com/introducing-pay-per-crawl/
   - date: 2025-08-28
-    event: AI Crawl Control GA with custom 402 responses for blocked bots; "over one billion 402 response codes" per day.
+    event: AI Crawl Control GA with custom 402 responses for blocked bots. Cloudflare reports "over one billion 402 response codes" per day.
     source: https://blog.cloudflare.com/introducing-ai-crawl-control/
   - date: 2026-07-28
     event: Docs still list pay per crawl as closed beta.

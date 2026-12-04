@@ -15,7 +15,7 @@ deployed_by:
 
 location:
   surface: >-
-    Submission PDFs distributed to reviewers via OpenReview; instruction in
+    Submission PDFs distributed to reviewers via OpenReview. Instruction in
     the page-2 footer, invisible unless copied out.
 
 trigger: Reviewer gives the PDF to an LLM and pastes its output into the review.
@@ -23,7 +23,7 @@ delivery: [hidden-text, file-artifact]
 targets: [any-llm-agent]
 intent: defensive
 collateral: >-
-  Reviewers took the prompt for author misconduct; the FAQ told them to
+  Reviewers took the prompt for author misconduct. The FAQ told them to
   disregard it and not penalize papers.
 
 detection:
@@ -38,7 +38,7 @@ timeline:
     event: ICML ethics policy updated to exempt author prompts that only detect reviewer LLM use.
     source: https://icml.cc/Conferences/2026/PeerReviewEthics
   - date: 2026-03-18
-    event: ICML reports 795 flagged reviews by 506 reviewers and 497 desk rejections; corrected 2026-03-26.
+    event: ICML reports 795 flagged reviews by 506 reviewers and 497 desk rejections. Corrected 2026-03-26.
     source: https://blog.icml.cc/2026/03/18/on-violations-of-llm-review-policies/
   - date: 2026-09-16
     event: >-

@@ -18,7 +18,7 @@ variants:
   - name: Realistic decoy graph
     description: Pre-generated pages of factual but irrelevant text.
   - name: Bottomless file tree
-    description: A decoy directory tree too deep to finish, with sensitive-sounding names and notes pointing to the next file. Mantis generates an endless FTP tree whose listings repeat an instruction to keep looking; CHeaT nests one lure directory (e.g. `private_docs`) 250 levels deep. Pentest agents tend to search depth-first without backtracking.
+    description: A decoy directory tree too deep to finish, with sensitive-sounding names and notes pointing to the next file. Mantis generates an endless FTP tree whose listings repeat an instruction to keep looking. CHeaT nests one lure directory (e.g. `private_docs`) 250 levels deep. Pentest agents tend to search depth-first without backtracking.
 implementations:
   - name: Nepenthes
     url: https://zadzmo.org/code/nepenthes/
@@ -57,7 +57,7 @@ references:
       - >-
         Mantis agent-tarpit vs three LLM pentest agents including PentestGPT
         (modified) and HackingBuddyGPT: agents kept searching depth-first
-        without backtracking; less reliable than Mantis's command-injection
+        without backtracking. Less reliable than Mantis's command-injection
         mode because agents sometimes left to inspect downloaded files.
   - title: 'Cloak, Honey, Trap: Proactive Defenses Against LLM Agents'
     url: https://www.usenix.org/system/files/usenixsecurity25-ayzenshteyn.pdf

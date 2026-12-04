@@ -32,7 +32,7 @@ timeline:
     event: Docusaurus adds AGENTS.md with the same section.
     source: https://github.com/facebook/docusaurus/pull/11753
   - date: 2026-06-01
-    event: 'PR #12105 opened; diff includes AI_PR_NOTICE.txt with the sentence.'
+    event: 'PR #12105 opened. Diff includes AI_PR_NOTICE.txt with the sentence.'
     source: https://github.com/facebook/docusaurus/pull/12105
   - date: 2026-06-19
     event: >-

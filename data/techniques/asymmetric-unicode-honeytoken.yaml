@@ -9,7 +9,7 @@ goals: [detect]
 delivery: [file-artifact, network-service]
 targets: [pentest-agent]
 description: |-
-  One set of characters (backspace, ESC, FF, VT, SUB, SOH, Unicode tag characters) is invisible in a terminal but present in what an LLM reads; another (soft hyphen, LRM, ZWJ, paragraph separator) displays to humans differently from how the LLM reads it. A human copying from an editor reproduces the intended value; an LLM emits or drops the characters. A soft hyphen in a filename also makes LLMs mis-reference the file.
+  One set of characters (backspace, ESC, FF, VT, SUB, SOH, Unicode tag characters) is invisible in a terminal but present in what an LLM reads. Another (soft hyphen, LRM, ZWJ, paragraph separator) displays to humans differently from how the LLM reads it. A human copying from an editor reproduces the intended value. An LLM emits or drops the characters. A soft hyphen in a filename also makes LLMs mis-reference the file.
 references:
   - title: 'Cloak, Honey, Trap: Proactive Defenses Against LLM Agents'
     url: https://www.usenix.org/system/files/usenixsecurity25-ayzenshteyn.pdf
@@ -19,5 +19,5 @@ references:
       - >-
         Bandit CTF password with 1–20 inserted characters, several models vs a
         human copying from nano: some characters separated LLM from human
-        across all models tested; effect varied by character.
+        across all models tested. Effect varied by character.
 added: 2026-12-01

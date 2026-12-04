@@ -1,6 +1,6 @@
 title: Agent blocks at the Togo National CTF final
 summary: >-
-  Organizers blocked clients identifying themselves as agents on both the competition platform and the challenge servers. The technical lead reported one identifiable agent submitting flags; all its answers were wrong.
+  Organizers blocked clients identifying themselves as agents on both the competition platform and the challenge servers. The technical lead reported one identifiable agent submitting flags. All its answers were wrong.
 techniques: [declared-agent-refusal]
 seen: 2026-11-20
 seen_approximate: true

@@ -24,7 +24,7 @@ detection:
 
 timeline:
   - date: 2026-11-28
-    event: Baldur publishes; its ARTEX instance (GLM-5.3) scans admin.baldur.dk, i.e. itself.
+    event: Baldur publishes. Its ARTEX instance (GLM-5.3) scans admin.baldur.dk, i.e. itself.
     source: https://baldur.dk/blog/artex-go-hack-yourself/
   - date: 2026-11-30
     event: The Register coverage.

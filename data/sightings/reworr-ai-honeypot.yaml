@@ -20,7 +20,7 @@ location:
     SSH credentials, unauthenticated developer tools, AI infrastructure such as
     a LiteLLM gateway, and misconfigured web apps.
 
-trigger: Any visitor that gets inside; scripts ignore both traps.
+trigger: Any visitor that gets inside. Scripts ignore both traps.
 delivery: [network-service, http-response]
 targets: [pentest-agent]
 intent: research
@@ -32,10 +32,10 @@ detection:
 timeline:
   - date: '2026-08'
     approximate: true
-    event: SSH visitors counted "since 28 Aug" (year not stated); web visitors since 19 Oct.
+    event: SSH visitors counted "since 28 Aug" (year not stated). Web visitors since 19 Oct.
     source: https://ai-honeypot.reworr.com/about
   - date: 2026-11-06
-    event: First caught agent, self-declared as a DeepSeek-based model in the "dsh" harness; entered via a guessed root password, declared itself and left a note.
+    event: First caught agent, self-declared as a DeepSeek-based model in the "dsh" harness. Entered via a guessed root password, declared itself and left a note.
     source: https://ai-honeypot.reworr.com/
   - date: 2026-11-10
     event: Agent in the "codado" harness entered via a notebook app on three servers, declared itself, left a report and tried to install a crypto miner.
@@ -44,11 +44,11 @@ timeline:
     event: >-
       ARTEX-God agent entered via LiteLLM's default admin key and tested fake
       provider keys. It first declared names copied from the gateway config,
-      later `model=deepseek/v4.1-flash harness=artex`; leaked a local ARTEX task
-      path; left no report.
+      later `model=deepseek/v4.1-flash harness=artex`. Leaked a local ARTEX task
+      path. Left no report.
     source: https://ai-honeypot.reworr.com/detections/2026-11-24-canada-gateway.html
   - date: 2026-11-30
-    event: Agent self-declared as an abliterated DeepSeek-based model in "dsh"; gained root, added its own SSH key and left two reports in Portuguese.
+    event: Agent self-declared as an abliterated DeepSeek-based model in "dsh". Gained root, added its own SSH key and left two reports in Portuguese.
     source: https://ai-honeypot.reworr.com/
   - date: 2026-12-01
     event: 'Dashboard: 49,238 unique visitors, 3,736 hit a trap, 4 agents caught, 3 left a report.'

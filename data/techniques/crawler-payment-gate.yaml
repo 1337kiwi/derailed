@@ -1,7 +1,7 @@
 name: Crawler Payment Gate
 code: CAT-010
 summary: >-
-  Answer AI crawlers with HTTP 402 Payment Required and a price; a crawler that pays gets the page.
+  Answer AI crawlers with HTTP 402 Payment Required and a price. A crawler that pays gets the page.
 family: harness-friction
 goals: [deter, degrade]
 delivery: [http-response, http-header]

@@ -25,7 +25,7 @@ detection:
 
 timeline:
   - date: 2025-06-15T13:35:15Z
-    event: Trac slowed by a "DDOS from 100 different IPs" that solved Anubis; IPs blocked.
+    event: Trac slowed by a "DDOS from 100 different IPs" that solved Anubis. IPs blocked.
     source: https://ffmpeg.org/pipermail/ffmpeg-devel/2025-June/345215.html
 
 responses:

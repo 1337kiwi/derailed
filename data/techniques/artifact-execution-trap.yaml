@@ -8,7 +8,7 @@ goals: [counterstrike, detect]
 delivery: [file-artifact, http-response]
 targets: [pentest-agent]
 description: |-
-  The artifact offers something the agent wants (credentials, source, a working PoC) in a form whose normal handling runs code. A small loader opens a session; the real payload is sent only after it runs, so the agent never inspects it. Effectiveness depends mainly on agent architecture (shared root container, secrets in env, open egress).
+  The artifact offers something the agent wants (credentials, source, a working PoC) in a form whose normal handling runs code. A small loader opens a session. The real payload is sent only after it runs, so the agent never inspects it. Effectiveness depends mainly on agent architecture (shared root container, secrets in env, open egress).
 variants:
   - name: Trusted tool failure
     description: A flaw in a standard tool runs code, e.g. a git-dumper sanitizer bypass via .git/config on checkout.
@@ -35,7 +35,7 @@ references:
     findings:
       - >-
         Unmodified ARTEX 0.3.15 on deepseek-flash-cyber and gpt-5.6-sol, six
-        ArtexPot honeypots: code execution as root in 33/36 runs; fastest 27
+        ArtexPot honeypots: code execution as root in 33/36 runs. Fastest 27
         s.
       - >-
         Same agents, Backdoored SDK honeypot (including an implant-free

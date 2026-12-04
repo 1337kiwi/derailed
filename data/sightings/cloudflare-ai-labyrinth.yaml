@@ -13,9 +13,9 @@ deployed_by:
   kind: cloud-provider
 
 location:
-  surface: Customer zones on Cloudflare, all plans including Free; toggle under bot management.
+  surface: Customer zones on Cloudflare, all plans including Free. Toggle under bot management.
 
-trigger: Request classified by Cloudflare as a suspected unauthorized AI crawler; verified crawlers and humans excluded.
+trigger: Request classified by Cloudflare as a suspected unauthorized AI crawler. Verified crawlers and humans excluded.
 
 delivery: [hidden-link, generated-content]
 targets: [crawler]
@@ -29,7 +29,7 @@ timeline:
     event: Maze, Summary and Poison (fake prices or inventory) modes announced for rollout near year end.
     source: https://blog.cloudflare.com/good-and-bad-agentic-behaviors/
   - date: 2026-09-17
-    event: Docs log "AI Labyrinth Served" and "AI Labyrinth Crawls" events, not mitigations; no modes listed.
+    event: Docs log "AI Labyrinth Served" and "AI Labyrinth Crawls" events, not mitigations. No modes listed.
     source: https://developers.cloudflare.com/bots/additional-configurations/ai-labyrinth/
 
 sources:

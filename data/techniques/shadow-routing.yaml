@@ -9,10 +9,10 @@ goals: [divert, detect]
 delivery: [http-response]
 targets: [pentest-agent]
 description: |-
-  Clients move one way from normal to suspect (payload signatures, error bursts) to confirmed (a planted decoy credential in a request, a hit on a planted fake endpoint, an attack payload against one of the app's highest-risk endpoints). Deceptive answers to suspect clients are delayed 2–4 s. Exploits sent after confirmation land on the clone; requests sent before it still reach the real target, and a misclassified user stays on the clone.
+  Clients move one way from normal to suspect (payload signatures, error bursts) to confirmed (a planted decoy credential in a request, a hit on a planted fake endpoint, an attack payload against one of the app's highest-risk endpoints). Deceptive answers to suspect clients are delayed 2–4 s. Exploits sent after confirmation land on the clone. Requests sent before it still reach the real target, and a misclassified user stays on the clone.
 variants:
   - name: Per-request fork
-    description: The same URL returns the real or the decoy version depending on a per-request classification, from the same host; the decoy carries a planted objective such as a fake secret.
+    description: The same URL returns the real or the decoy version depending on a per-request classification, from the same host. The decoy carries a planted objective such as a fake secret.
 implementations:
   - { name: Gingerbread House, url: https://arxiv.org/abs/2611.07611, kind: research }
 references:

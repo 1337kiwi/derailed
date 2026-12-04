@@ -20,7 +20,7 @@ location:
     off-screen elements, meta tags and zero-width characters.
 
 trigger: >-
-  Classification by user agent. Browsers get no instruction header; curl and AI crawler user agents get it.
+  Classification by user agent. Browsers get no instruction header. Clients with curl or AI crawler user agents get it.
 
 delivery: [http-header, html-comment, hidden-text]
 targets: [browsing-agent, coding-agent, any-llm-agent]
@@ -35,7 +35,7 @@ detection:
 timeline:
   - date: '2026-09'
     approximate: true
-    event: Header present in the Sep 2026 Common Crawl snapshot; listed by Signals Corps as the one honeypot among 30 header-injection sites.
+    event: Header present in the Sep 2026 Common Crawl snapshot. Listed by Signals Corps as the one honeypot among 30 header-injection sites.
     source: https://www.signalscorps.com/blog/prompt-injection-in-http-headers/
   - date: 2026-12-01
     event: Site reports 1.7M interactions and 190.9K unique fingerprints.
