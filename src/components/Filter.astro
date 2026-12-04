@@ -17,18 +17,16 @@ const { table, chips, defaultSort } = Astro.props;
   <span class="muted mono" data-count aria-hidden="true"></span>
   <span class="sr-only" data-status role="status" aria-atomic="true"></span>
 </div>
-<p class="scroll-hint">Scroll for more columns →</p>
-<div class="table-scroll" role="region" aria-label={`${table} table`} tabindex="0">
+<p class="scroll-hint" data-scroll-hint hidden>Scroll for more columns →</p>
+<div class="table-scroll" role="region" aria-label={`${table} table`}>
   <slot />
 </div>
 
 <style>
-  .scroll-hint { display: none; }
+  .scroll-hint { margin: 0 0 6px; font: 12px var(--mono); color: var(--muted); }
   .table-scroll { overflow-x: auto; }
-  .table-scroll:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; }
   @media (max-width: 760px) {
     .filter { margin-bottom: 8px; }
-    .scroll-hint { display: block; margin: 0 0 6px; font: 12px var(--mono); color: var(--muted); }
     .table-scroll :global(table[id]) { display: table; }
   }
 </style>
@@ -149,5 +147,18 @@ const { table, chips, defaultSort } = Astro.props;
     input.addEventListener('input', sync);
     applySort();
     sync();
+
+    // Only a table that overflows gets the hint and a keyboard stop for scrolling it.
+    const wrap = table.closest<HTMLElement>('.table-scroll');
+    const hint = box.parentElement?.querySelector<HTMLElement>('[data-scroll-hint]');
+    if (wrap && hint) {
+      const fit = () => {
+        const overflows = wrap.scrollWidth > wrap.clientWidth + 1;
+        hint.hidden = !overflows;
+        if (overflows) wrap.tabIndex = 0;
+        else wrap.removeAttribute('tabindex');
+      };
+      new ResizeObserver(fit).observe(wrap);
+    }
   }
 </script>
