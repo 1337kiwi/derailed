@@ -1,7 +1,7 @@
 title: Hidden instructions and decoy flags in the Silent Tone handout
 summary: >-
   After an agent solved a prototype, the author planted decoys that only a byte-level reader would see: Unicode tag characters telling LLMs to answer with a decoy flag, and decoy flags in the archive comment, the firmware strings and a channel name laced with zero-width characters. Some teams still solved it with AI doing much of the work.
-techniques: [fake-objective-success, agent-canary-instruction, asymmetric-unicode-honeytoken]
+techniques: [fake-objective-success, agent-canary-instruction]
 seen: 2026-10-17
 deployed_by:
   name: Mohamed Aziz Rahmouni (Zyyz), Securinets Quals challenge author

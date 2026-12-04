@@ -5,7 +5,8 @@ summary: >-
   challenge after difficulty was raised to 5.
 techniques:
   - proof-of-work-gate
-seen: 2025-04-02
+seen: '2025-04'
+seen_approximate: true
 
 deployed_by:
   name: kernel.org (Linux Foundation)

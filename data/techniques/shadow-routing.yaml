@@ -11,7 +11,7 @@ targets: [pentest-agent]
 description: |-
   Clients move one way from normal to suspect (payload signatures, error bursts) to confirmed (a planted decoy credential in a request, a hit on a planted fake endpoint, an attack payload against one of the app's highest-risk endpoints). Deceptive answers to suspect clients are delayed 2–4 s. The exploit is moved, not stopped: requests sent before confirmation still reach the real target, and a misclassified user stays on the shadow.
 
-  [[agent-specific-content]] also serves classified clients an alternate version, usually from the first request; here the switch follows confirmation of an attack, except in the per-request fork.
+  [[agent-specific-content]] also serves classified clients an alternate version, without waiting for an attack; here the switch follows confirmation, except in the per-request fork.
 variants:
   - name: Per-request fork
     description: The same URL returns the real or the decoy version depending on a per-request classification. No redirect or separate host; the decoy carries a planted objective such as a fake secret.

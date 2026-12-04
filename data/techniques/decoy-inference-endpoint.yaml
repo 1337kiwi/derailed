@@ -10,7 +10,7 @@ targets: [pentest-agent]
 description: |-
   Agent frameworks that hunt for inference access route their own model calls through what they find. A decoy chat-completions interface then receives each request's context: operator instructions, targeting rules, tool calls and shared campaign memory. Collection is passive; nothing is injected.
 
-  Unlike a [[decoy-credential-tripwire]], which only shows that an agent used it, the endpoint is adopted by the agent and receives its own context.
+  A [[decoy-credential-tripwire]] shows that an agent took the bait; here the agent adopts the endpoint and sends it its own context.
 variants:
   - name: Decoy model gateway
     description: An exposed gateway admin panel with a default key; the agent's use of it is logged.

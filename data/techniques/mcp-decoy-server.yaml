@@ -11,7 +11,7 @@ targets: [coding-agent, pentest-agent]
 description: |-
   Placed where agent tooling looks: `.mcp.json`, `.claude/mcp.json`, `.cursor/mcp.json`. Agents that find it connect, list tools and call them; tool-call alerts capture the arguments, which show intent. Thinkst reports a coding agent working around MCP disabled by policy by reading the file and calling the server with curl.
 
-  A form of [[decoy-credential-tripwire]] aimed at agent tooling.
+  It works like a [[decoy-credential-tripwire]] for agent tooling: the connection or tool call is the alert.
 variants:
   - name: Config-file token
     description: Decoy entry beside real ones; alert on connection, or only on a tool call to reduce noise.
