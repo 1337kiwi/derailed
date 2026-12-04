@@ -27,12 +27,11 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <script is:inline>
-      // Apply an explicit choice before the stylesheet paints; otherwise follow the OS.
+      // Dark unless the reader chose light. Applied before the stylesheet paints.
       try {
-        const theme = localStorage.getItem('derailed-theme');
-        if (theme === 'light' || theme === 'dark') document.documentElement.style.colorScheme = theme;
+        if (localStorage.getItem('derailed-theme') === 'light') document.documentElement.dataset.theme = 'light';
       } catch { /* Storage is optional. */ }
     </script>
     <link rel="canonical" href={canonical} />
@@ -62,11 +61,10 @@ const nav = [
       <div class="wrap bar">
         <span class="brand"><a class="mark" href="/" tabindex="-1" aria-hidden="true"><img src="/logo.svg" width="32" height="32" alt="" /></a><span class="names"><a href="/">derailed.ai</a><a class="by" href="https://www.runsybil.com/">powered by RunSybil</a></span></span>
         <nav>{nav.map((n) => <a href={n.href} aria-current={n.match(path) ? 'page' : undefined}>{n.label}</a>)}</nav>
-        <select id="theme" aria-label="Color theme" hidden>
-          <option value="">System theme</option>
-          <option value="light">Light mode</option>
-          <option value="dark">Dark mode</option>
-        </select>
+        <button id="theme" type="button" aria-label="Switch to light mode" title="Switch to light mode" hidden>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+        </button>
       </div>
     </header>
     <main class="wrap"><slot /></main>
@@ -79,14 +77,22 @@ const nav = [
 </html>
 
 <script>
-  const picker = document.querySelector<HTMLSelectElement>('#theme')!;
+  const toggle = document.querySelector<HTMLButtonElement>('#theme')!;
   const root = document.documentElement;
-  picker.value = root.style.colorScheme;
-  picker.hidden = false;
-  picker.addEventListener('change', () => {
-    root.style.colorScheme = picker.value;
+  const label = () => {
+    const text = root.dataset.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+    toggle.setAttribute('aria-label', text);
+    toggle.title = text;
+  };
+  label();
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    const light = root.dataset.theme !== 'light';
+    if (light) root.dataset.theme = 'light';
+    else delete root.dataset.theme;
+    label();
     try {
-      if (picker.value) localStorage.setItem('derailed-theme', picker.value);
+      if (light) localStorage.setItem('derailed-theme', 'light');
       else localStorage.removeItem('derailed-theme');
     } catch { /* Keep the choice for this page if storage is unavailable. */ }
   });
@@ -95,7 +101,7 @@ const nav = [
 <style is:global>
   :root {
     /* RunSybil palette */
-    color-scheme: light dark;
+    color-scheme: dark;
     --bg: light-dark(#fff, #000);
     --panel: light-dark(#f6f6f3, #0b0b0b);
     --fg: light-dark(#171717, #fff);
@@ -111,11 +117,12 @@ const nav = [
     --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
     --sans: 'IBM Plex Sans', system-ui, sans-serif;
   }
+  :root[data-theme='light'] { color-scheme: light; }
   * { box-sizing: border-box; }
   ::selection { background: var(--lime); color: var(--bg); }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
   .wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: clamp(8px, 1.5vw, 24px); }
+  .bar { --gap: clamp(8px, 1.5vw, 24px); display: flex; align-items: center; justify-content: space-between; gap: var(--gap); }
   a { color: var(--lime); text-decoration: none; }
   a.gl { color: inherit; text-decoration: underline dotted var(--dim); text-underline-offset: 3px; }
   a.gl:hover { color: var(--lime); text-decoration-color: var(--lime); }
@@ -128,7 +135,6 @@ const nav = [
   .brand a { color: var(--lime); }
   .brand a:hover { text-decoration: none; }
   .brand img { display: block; background: #000; border-radius: 4px; }
-  #theme { font: 12px var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--line-2); padding: 5px; }
   .brand .names { display: flex; flex-direction: column; }
   .brand a.by { color: var(--muted); font-weight: 500; font-size: 12px; }
   .brand a.by:hover { color: var(--lime); }
@@ -137,6 +143,12 @@ const nav = [
   nav a:last-child { border-right: 1px solid var(--line); }
   nav a:hover { color: var(--fg); text-decoration: none; }
   nav a[aria-current='page'] { color: #000; background: var(--lavender); }
+  #theme { display: flex; align-items: center; justify-content: center; align-self: stretch; width: 52px; margin-left: calc(-1 * var(--gap)); padding: 0; border: 0; border-right: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; }
+  #theme[hidden] { display: none; }
+  #theme:hover { color: var(--fg); }
+  #theme:focus-visible { outline: 1px solid var(--lime); outline-offset: -1px; }
+  #theme svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  :root[data-theme='light'] #theme .sun, :root:not([data-theme='light']) #theme .moon { display: none; }
 
   main.wrap { padding-top: 64px; padding-bottom: 80px; }
   footer { border-top: 1px solid var(--line); }
@@ -211,7 +223,7 @@ const nav = [
     .wrap { padding: 0 16px; }
     header .bar { height: auto; flex-wrap: wrap; gap: 0; padding: 0; }
     .brand { padding: 12px 16px; }
-    #theme { margin-right: 16px; }
+    #theme { margin-left: auto; border-right: 0; border-left: 1px solid var(--line); }
     nav { order: 1; width: 100%; border-top: 1px solid var(--line); overflow-x: auto; }
     nav a { flex: 1 0 auto; justify-content: center; padding: 12px 10px; font-size: 12px; }
     nav a:first-child { border-left: 0; }
