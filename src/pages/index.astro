@@ -31,23 +31,25 @@ const rowTags = (d: (typeof techs)[number]['data']) =>
     </div>
   </div>
 
-  <Filter table="techniques" chips={chips} defaultSort="technique" />
-  <table id="techniques">
-    <thead>
-      <tr><th data-key="id">id</th><th data-key="technique">technique</th><th data-key="family">family</th><th>goals</th><th>delivery</th><th>targets</th><th data-key="sightings" data-type="num">sightings</th></tr>
-    </thead>
-    <tbody>
-      {techs.map((t) => (
-        <tr data-tags={rowTags(t.data)}>
-          <td class="n">{t.data.code}</td>
-          <td class="name"><a href={`/techniques/${t.id}/`}>{t.data.name}</a></td>
-          <td><Tag dim="family" value={t.data.family} /></td>
-          <td>{t.data.goals.map((g) => <Tag dim="goal" value={g} />)}</td>
-          <td>{t.data.delivery.map((d) => <Tag dim="delivery" value={d} />)}</td>
-          <td>{t.data.targets.map((x) => <Tag dim="target" value={x} />)}</td>
-          <td class="n" data-v={nSightings(t.id)}>{nSightings(t.id) || '·'}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+  <Filter table="techniques" chips={chips} defaultSort="technique">
+    <table id="techniques">
+      <thead>
+        <tr><th data-key="id">id</th><th data-key="technique">technique</th><th data-key="family">family</th><th>goals</th><th>delivery</th><th>targets</th><th data-key="sightings" data-type="num">sightings</th></tr>
+      </thead>
+      <tbody>
+        {techs.map((t) => (
+          <tr data-tags={rowTags(t.data)}>
+            <td class="n">{t.data.code}</td>
+            <td class="name"><a href={`/techniques/${t.id}/`}>{t.data.name}</a></td>
+            <td><Tag dim="family" value={t.data.family} /></td>
+            <td>{t.data.goals.map((g) => <Tag dim="goal" value={g} />)}</td>
+            <td>{t.data.delivery.map((d) => <Tag dim="delivery" value={d} />)}</td>
+            <td>{t.data.targets.map((x) => <Tag dim="target" value={x} />)}</td>
+            <td class="n" data-v={nSightings(t.id)}>{nSightings(t.id) || '·'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </Filter>
 </Base>
+

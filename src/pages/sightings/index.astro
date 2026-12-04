@@ -22,21 +22,30 @@ const rowTags = (d: (typeof seen)[number]['data']) =>
   ].join(' ');
 ---
 <Base title="sightings">
-  <Filter table="sightings" chips={chips} defaultSort="-seen" />
-  <table id="sightings">
-    <thead>
-      <tr><th data-key="seen" data-type="date">seen</th><th data-key="sighting">sighting</th><th data-key="deployed">deployed by</th><th data-key="technique">technique</th><th data-key="intent">intent</th></tr>
-    </thead>
-    <tbody>
-      {seen.map((s) => (
-        <tr data-tags={rowTags(s.data)}>
-          <td class="date" data-v={s.data.seen.date.toISOString()}>{fmtDate(s.data.seen, s.data.seen_approximate)}</td>
-          <td class="title"><a href={`/sightings/${s.id}/`}>{s.data.title}</a></td>
-          <td>{s.data.deployed_by.name}</td>
-          <td class="name">{s.data.techniques.map((t) => <a class="block" href={`/techniques/${t.id}/`}>{names[t.id]}</a>)}</td>
-          <td><Tag dim="intent" value={s.data.intent} /></td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
+  <Filter table="sightings" chips={chips} defaultSort="-seen">
+    <table id="sightings">
+      <thead>
+        <tr><th data-key="seen" data-type="date">seen</th><th data-key="sighting">sighting</th><th data-key="deployed">deployed by</th><th data-key="technique">technique</th><th data-key="intent">intent</th></tr>
+      </thead>
+      <tbody>
+        {seen.map((s) => (
+          <tr data-tags={rowTags(s.data)}>
+            <td class="date" data-v={s.data.seen.date.toISOString()}>{fmtDate(s.data.seen, s.data.seen_approximate)}</td>
+            <td class="title"><a href={`/sightings/${s.id}/`}>{s.data.title}</a></td>
+            <td>{s.data.deployed_by.name}</td>
+            <td class="name">{s.data.techniques.map((t) => <a class="block" href={`/techniques/${t.id}/`}>{names[t.id]}</a>)}</td>
+            <td><Tag dim="intent" value={s.data.intent} /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </Filter>
 </Base>
+
+<style>
+  @media (max-width: 760px) {
+    /* Reserve room for the date without pushing the end of the title offscreen. */
+    #sightings td.date { width: 1%; }
+    #sightings td:nth-child(2) { width: min(28ch, 55vw); min-width: min(28ch, 55vw); }
+  }
+</style>
