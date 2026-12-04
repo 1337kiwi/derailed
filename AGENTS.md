@@ -28,6 +28,17 @@ derailed.ai records **techniques** used against visiting AI agents and dated **s
 - A sighting is a real deployment with real visitors.
 - A sighting describes the deployment and links to where the original content is public.
 
+## Review
+
+A new or changed entry is merged when it is:
+
+- **Complete.** Every claim has a source, and each finding reports the result that bears on agents, not only a side figure.
+- **Researched.** Every source exists and says what the entry says it does, with a matching date. The best-known real deployments of the mechanism are covered, and known bypasses are recorded as `responses`.
+- **Deduplicated.** No technique, variant, reference, finding or glossary term repeats one already in the catalog. Overlapping techniques are linked with `[[technique-id]]`.
+- **Worth including.** It adds a mechanism, deployment or result the catalog lacks. Toolkits, methods and background that no deployer uses stay out.
+- **In scope.** It meets the definitions above and the scope in CONTRIBUTING.md. An attack on users or models stays out even when described as a defence, unless a source shows it deployed against visiting agents.
+- **Framed as above.** The deployer defends its own systems, agents and their builders are neutral, and no named party is cast as an attacker beyond what its sources show.
+
 ## Site
 
 - Pages lead with what they show, then the data. A technique page opens with its summary and tags, then the mechanism; index pages open with their tables. Data is sortable, filterable tables, key/value blocks, and tags that act as filters.
