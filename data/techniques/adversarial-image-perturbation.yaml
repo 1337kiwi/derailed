@@ -1,45 +1,65 @@
 name: Adversarial Image Perturbation
 code: CAT-029
 summary: >-
-  A site alters the pixels of a benign image. People see much the same picture,
-  but a visiting agent's image guard may flag it as unsafe, or its vision model
-  may refuse to describe it.
+  A site serves images with pixel changes people barely notice. A visiting
+  agent's vision model misreads them: it fails a challenge, refuses to
+  describe the image, or learns the wrong thing from it in training.
 family: injection
-goals: [detect, deter]
-delivery: [file-artifact, interstitial]
-targets: [browsing-agent]
+goals: [detect, deter, degrade]
+delivery: [interstitial, file-artifact]
+targets: [browsing-agent, crawler]
 description: |-
-  The signal is in the pixels, not in a caption or a hidden text instruction. Unlike [[agent-specific-content]], the site can serve the same image to everyone. The effect depends on the visitor processing the image itself.
+  The signal is in the pixels rather than in alt text, captions or hidden instructions, so every visitor can get the same image. [[agent-specific-content]] serves bots a different image; this technique serves everyone the same altered one. It affects only visitors that pass the image through a vision model.
 
-  The Adversarial Robustness Toolbox (ART) distinguishes a targeted prediction, such as an unsafe label, from any wrong answer. An unsafe label from a guard and a refusal from a model are different observations. Neither, on its own, shows that a visiting agent stopped its task.
+  As a challenge it is a picture-based [[llm-reasoning-gate]]. As a refusal trigger it works like [[control-token-spoof]] and [[guardrail-tripwire-canary]], with the trigger in the image instead of the text.
 variants:
-  - name: Benign image flagged as unsafe
-    description: The picture is still benign to a person, but altered pixels lead an image safety guard to label it unsafe. The error is a false positive, not unsafe content slipping past a filter.
   - name: Visual challenge
-    description: DualMirage uses a picture as an entry challenge. A characteristic wrong answer to the altered picture helps distinguish an agent from a person.
-  - name: Refusal to describe an image
-    description: ImageProtector changes the owner's image before publication. The tested models produce a refusal instead of answering a question about the image; the experiment does not require a separate safety classifier.
+    description: A CAPTCHA built from contour illusions and perturbed images. People solve it; agents answer wrongly in ways characteristic of their model (DualMirage).
+  - name: Refusal cloak
+    description: The owner perturbs an image before publishing it, so a multimodal model asked about it replies with a refusal (ImageProtector).
+  - name: Training cloak
+    description: Artists perturb artwork before posting so models trained on scraped copies cannot copy the style (Glaze) or learn the wrong concept (Nightshade).
+implementations:
+  - name: Glaze
+    url: https://glaze.cs.uchicago.edu/
+    kind: research
+  - name: Nightshade
+    url: https://nightshade.cs.uchicago.edu/
+    kind: research
+responses:
+  - description: Upscaling and other off-the-shelf preprocessing bypassed every style protection tested, Glaze included, in a user study.
+    source: https://arxiv.org/abs/2406.12027
+  - description: Gaussian noise, DiffPure and adversarial training partly undo ImageProtector, at a cost to model accuracy or speed.
+    source: https://aclanthology.org/2026.acl-long.72/
 references:
   - title: 'DualMirage: Hunting Stealthy Multimodal LLM Agents via CAPTCHAs with Contour and Adversarial Illusions'
     url: https://openaccess.thecvf.com/content/CVPR2026/html/Chen_DualMirage_Hunting_Stealthy_Multimodal_LLM_Agents_via_CAPTCHAs_with_Contour_CVPR_2026_paper.html
     publisher: Computer Vision Foundation
     date: '2026-06'
     findings:
-      - 'Full challenge (contour illusions and pixel perturbations), five multimodal models: Chen et al. report 95.8% average human success. This is not a result for pixel changes alone.'
+      - 'Five multimodal models: 95.8% average human success; up to 100% of agents blocked; models revealed their identity in 58.8% (white-box) and 21.9% (black-box) of attempts.'
   - title: 'Leave My Images Alone: Preventing Multi-Modal Large Language Models from Analyzing Images via Visual Prompt Injection'
     url: https://aclanthology.org/2026.acl-long.72/
     publisher: Association for Computational Linguistics
     date: '2026-07'
     findings:
-      - 'Six multimodal models, four image datasets: Shao et al. observed refusals on protected images when asking about their content.'
-  - title: 'The Boy Who Cried Wolf: Adversarial Misclassification of Safe Inputs as Unsafe in Multimodal Guardrails'
-    url: https://arxiv.org/abs/2608.01373
+      - 'Six multimodal models, four image datasets: models asked about protected images replied with refusals.'
+  - title: 'Glaze: Protecting Artists from Style Mimicry by Text-to-Image Models'
+    url: https://arxiv.org/abs/2302.04222
     publisher: arXiv
-    date: 2026-08-02
+    date: 2023-02-08
     findings:
-      - 'Four multimodal guards, simulated user requests: Shi et al. report 84% success at making guards reject benign inputs. The study measured guard decisions, not visits to a protected site.'
-  - title: 'Maria-Irina Nicolae et al., Adversarial Robustness Toolbox v1.0.0'
-    url: https://arxiv.org/abs/1807.01069
+      - 'Survey of over 1,000 artists plus CLIP-based scores: mimicry disrupted in over 92% of cases normally and over 85% against adaptive countermeasures.'
+  - title: 'Nightshade: Prompt-Specific Poisoning Attacks on Text-to-Image Generative Models'
+    url: https://arxiv.org/abs/2310.13828
     publisher: arXiv
-    date: '2018'
+    date: 2023-10-20
+    findings:
+      - 'Stable Diffusion SDXL: fewer than 100 poisoned training samples control the output for a targeted prompt.'
+  - title: 'AI poisoning tool Nightshade received 250,000 downloads in 5 days'
+    url: https://venturebeat.com/ai/ai-poisoning-tool-nightshade-received-250000-downloads-in-5-days-beyond-anything-we-imagined
+    publisher: VentureBeat
+    date: 2024-01-29
+    findings:
+      - 'Glaze Project (the developers): Nightshade downloaded 250,000 times in its first five days; Glaze 2.2 million times since release.'
 added: 2026-12-03

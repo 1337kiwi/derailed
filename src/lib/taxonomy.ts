@@ -9,7 +9,7 @@ export const FAMILIES = {
   'rabbit-hole': { label: 'rabbit-hole', description: 'Misleads the agent: false leads, false content, false success.' },
   'harness-friction': { label: 'harness-friction', description: 'Targets fetchers, parsers, sessions and tool loops.' },
   canary: { label: 'canary', description: 'Makes the agent reveal itself, its model or who runs it.' },
-  injection: { label: 'injection', description: 'Inputs that steer model responses through instructions, spoofed control tokens or altered image pixels.' },
+  injection: { label: 'injection', description: 'Instructions, spoofed control tokens or perturbations aimed at the model.' },
   'booby-trap': { label: 'booby-trap', description: 'Artifacts whose normal handling executes code in the agent’s environment.' },
 } satisfies Vocab;
 

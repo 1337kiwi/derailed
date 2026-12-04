@@ -1,10 +1,5 @@
 # Named projects, papers and terms used in entries. Any occurrence of a term
 # (or alias) on a technique or sighting page links here automatically.
-- id: adversarial-robustness-toolbox
-  term: Adversarial Robustness Toolbox
-  aliases: [ART]
-  definition: Python library for evaluating machine-learning defenses, including how a model's predictions change on perturbed inputs.
-  url: https://arxiv.org/abs/1807.01069
 - id: dualmirage
   term: DualMirage
   definition: Research image challenge that uses differences between human and model perception to distinguish visiting agents.
@@ -13,6 +8,14 @@
   term: ImageProtector
   definition: Research method for altering an image before publication so that a vision-language model refuses questions about it.
   url: https://aclanthology.org/2026.acl-long.72/
+- id: glaze
+  term: Glaze
+  definition: Free University of Chicago tool that perturbs artwork so image models trained on it cannot copy the artist's style.
+  url: https://glaze.cs.uchicago.edu/
+- id: nightshade
+  term: Nightshade
+  definition: Free University of Chicago tool that perturbs images so image models trained on them learn the wrong concept.
+  url: https://nightshade.cs.uchicago.edu/
 - id: artex
   term: ARTEX
   definition: Open-source autonomous AI penetration-testing framework, released July 2026. Forks remain in circulation after the original repository went private.
