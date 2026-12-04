@@ -7,15 +7,15 @@ const ts = await techniques();
 const ss = await sightings();
 const deployers = new Set(ss.map((s) => s.data.deployed_by.name)).size;
 ---
-<Base title="about">
+<Base title="About">
   <div class="about">
-    <h1>about</h1>
+    <h1>About</h1>
     <p class="lede">
       derailed.ai is an open catalog of techniques that sites, services and defenders use against visiting AI agents.
     </p>
 
     <section aria-labelledby="what">
-      <h2 id="what">what's in it</h2>
+      <h2 id="what">What's in it</h2>
       <ul>
         <li><a href="/">{ts.length} techniques</a>: tarpits, decoys, canaries, booby-trapped files and instructions planted for agents to read. Each page has the mechanism, its variants, known countermeasures and the research behind it.</li>
         <li><a href="/sightings/">{ss.length} sightings</a> from {deployers} deployers: who put a technique where, when, why, and what happened to the agents that met it.</li>
@@ -25,7 +25,7 @@ const deployers = new Set(ss.map((s) => s.data.deployed_by.name)).size;
     </section>
 
     <section aria-labelledby="maintainers">
-      <h2 id="maintainers">who maintains it</h2>
+      <h2 id="maintainers">Who maintains it</h2>
       <p>
         derailed.ai is built and maintained by <a href="https://www.runsybil.com/">RunSybil</a>, the AI-powered offensive
         security platform. RunSybil builds agents that have to work on the real internet. derailed.ai tracks what the real
@@ -34,7 +34,7 @@ const deployers = new Set(ss.map((s) => s.data.deployed_by.name)).size;
     </section>
 
     <section aria-labelledby="contributing">
-      <h2 id="contributing">contributing</h2>
+      <h2 id="contributing">Contributing</h2>
       <p>
         The catalog is open source and takes contributions. The <a href="/contribute/">contribution guide</a> sets out what counts as a technique or a sighting
         and how to add or correct one. Changes come in as pull requests{REPO_URL && <> on <a href={REPO_URL}>GitHub</a></>}.

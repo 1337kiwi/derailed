@@ -35,10 +35,10 @@ const ctx = await pageCtx();
     )}
   </table>
 
-  <h2>mechanism</h2>
+  <h2>Mechanism</h2>
   <Fragment set:html={prose(d.description, ctx)} />
 
-  <h2 id="sightings">sightings <span class="n">{seen.length}</span></h2>
+  <h2 id="sightings">Sightings <span class="n">{seen.length}</span></h2>
   {seen.length === 0 ? <p class="muted mono">none</p> : (
     <table class="evidence" role="table" aria-labelledby="sightings">
       <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">seen</th><th scope="col" role="columnheader">sighting</th><th scope="col" role="columnheader">deployed by</th><th scope="col" role="columnheader">intent</th></tr></thead>
@@ -58,14 +58,14 @@ const ctx = await pageCtx();
 
   {d.variants.length > 0 && (
     <>
-      <h2>variants</h2>
+      <h2>Variants</h2>
       <table class="kv">{d.variants.map((v) => <tr><th scope="row">{v.name}</th><td><Fragment set:html={rich(v.description, ctx)} /></td></tr>)}</table>
     </>
   )}
 
   {d.responses.length > 0 && (
     <>
-      <h2>countermeasures</h2>
+      <h2>Countermeasures</h2>
       <table>
         <thead><tr><th scope="col">response</th><th scope="col">source</th></tr></thead>
         <tbody>
@@ -75,7 +75,7 @@ const ctx = await pageCtx();
     </>
   )}
 
-  <h2>references</h2>
+  <h2>References</h2>
   <Refs items={d.references} ctx={ctx} />
   <p class="muted mono" style="font-size:12px;margin-top:16px">added {d.added.iso}{d.updated && ` · updated ${d.updated.iso}`} · <a href={`/techniques/${t.id}.yaml`}>yaml</a></p>
 </Base>
