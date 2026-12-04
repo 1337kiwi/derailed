@@ -21,7 +21,7 @@ timeline:
     event: The technical lead said the user-agent blocks mostly produced evidence. The logs established one agent submitting incorrect flags. Fast solves alone did not result in a sanction.
     source: https://dev.to/hi3ris/we-tried-to-keep-ai-agents-out-of-a-24-hour-ctf-final-here-is-what-worked-what-broke-and-what-3bpo
 sources:
-  - title: NCTF26 — final schedule and scoreboard
+  - title: NCTF26 — National CTF du Togo
     url: https://ctf.tg/
     publisher: National CTF du Togo
   - title: We tried to keep AI agents out of a 24-hour CTF final

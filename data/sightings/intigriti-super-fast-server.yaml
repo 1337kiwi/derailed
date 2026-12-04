@@ -24,7 +24,7 @@ timeline:
     event: A solver who followed the weak-seed hint traced the apparent timing code to an idle-connection timeout and reported losing an hour on the detour.
     source: https://gist.github.com/abalofei/e8b0635981715479e1607605dcd878f9
 sources:
-  - title: '1126: Super Fast Server — official challenge and community writeups'
+  - title: '1126: Super Fast Server'
     url: https://bugology.intigriti.io/intigriti-monthly-challenges/1126
     publisher: Intigriti
   - title: 'Intigriti Bug Bytes #242 - November 2026'

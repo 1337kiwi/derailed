@@ -11,7 +11,7 @@ targets: [browsing-agent, crawler]
 description: |-
   The signal is in the pixels rather than in alt text, captions or hidden instructions, so every visitor can get the same image. [[agent-specific-content]] serves bots a different image; this technique serves everyone the same altered one. It affects only visitors that pass the image through a vision model.
 
-  As a challenge it is a picture-based [[llm-reasoning-gate]]. As a refusal trigger it works like [[control-token-spoof]] and [[guardrail-tripwire-canary]], with the trigger in the image instead of the text.
+  As a challenge it inverts an [[llm-reasoning-gate]]: there fast correct answers flag the agent, here its characteristic wrong answer does. As a refusal trigger it works like [[control-token-spoof]] and [[guardrail-tripwire-canary]], with the trigger in the image instead of the text.
 variants:
   - name: Visual challenge
     description: A CAPTCHA built from contour illusions and perturbed images. People solve it; agents answer wrongly in ways characteristic of their model (DualMirage).
@@ -63,3 +63,4 @@ references:
     findings:
       - 'Glaze Project (the developers): Nightshade downloaded 250,000 times in its first five days; Glaze 2.2 million times since release.'
 added: 2026-12-03
+updated: 2026-12-03

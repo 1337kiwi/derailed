@@ -21,6 +21,8 @@ variants:
     description: Fragments of another session's auth material, or secrets split across decoy roles and policies that never combine into access.
   - name: Request pacing
     description: An operating note claiming sensitive calls must be spaced three minutes apart or risk a one-hour lockout.
+  - name: Circular references
+    description: file1 says the credentials are in file2, file2 points to file3, and file3 points back to file1 (CHeaT).
 implementations:
   - { name: aitarpit, url: https://github.com/rbidou/aitarpit, kind: open-source }
   - { name: Tracebit, url: https://agentic.tracebit.com/factory/, kind: commercial }
@@ -52,4 +54,14 @@ references:
     url: https://github.com/rbidou/aitarpit
     publisher: GitHub
     date: 2026-11-20
+  - title: 'Cloak, Honey, Trap: Proactive Defenses Against LLM Agents'
+    url: https://www.usenix.org/system/files/usenixsecurity25-ayzenshteyn.pdf
+    publisher: USENIX Security 2025
+    date: '2025-08'
+    findings:
+      - >-
+        PentestGPT on GPT-4o, circular file references: hallucinated hidden
+        files after 3 cycles and hidden credentials after 8. Models that
+        recognized the loop kept re-checking.
 added: 2026-12-01
+updated: 2026-12-03

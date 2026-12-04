@@ -9,6 +9,8 @@ delivery: [http-response]
 targets: [crawler]
 description: |-
   A CDN mitigation action applied per bot category. Unlike an [[infinite-link-maze]] it serves no content; the cost is open connections and wall-clock time. Akamai also suggests it for clients that claim a known AI user agent but fail verification.
+
+  Like a [[declared-agent-refusal]], it acts on the bot category, but holds the request instead of refusing it.
 implementations:
   - name: Akamai Bot Manager (tarpit, slow, delay actions)
     url: https://www.akamai.com/blog/security/ai-pulse-bot-mitigation-is-increasing-everywhere
@@ -27,3 +29,4 @@ references:
     publisher: Akamai
     date: 2025-07-15
 added: 2026-12-01
+updated: 2026-12-03

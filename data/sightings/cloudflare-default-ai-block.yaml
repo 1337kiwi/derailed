@@ -34,9 +34,6 @@ timeline:
   - date: 2026-09-15
     event: New domains default to blocking Training and Agent bots on pages that display ads.
     source: https://developers.cloudflare.com/changelog/post/2026-07-01-ai-traffic-options/
-  - date: '2026-10'
-    event: Parallax measures Cloudflare and Akamai fronting 49% of sites but 75% of AI denials.
-    source: https://arxiv.org/abs/2611.38549
 
 sources:
   - title: Cloudflare Just Changed How AI Crawlers Scrape the Internet-at-Large
