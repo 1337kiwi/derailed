@@ -144,7 +144,7 @@ const nav = [
   a { color: var(--lime); text-decoration: none; }
   :where(main, footer) a:where(:not(.t)) { text-decoration: underline; text-underline-offset: 3px; }
   /* Cells that hold only a link need no underline: there is no surrounding text to tell it apart from. */
-  :is(td.name, td.n, td.title) a:not(:hover, :focus-visible) { text-decoration: none; }
+  :is(td.name, td.n, td.title, td.entry-name) a:not(:hover, :focus-visible) { text-decoration: none; }
   .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   a.gl { color: inherit; text-decoration: underline dotted var(--dim); text-underline-offset: 3px; }
   a.gl:hover { color: var(--lime); text-decoration-color: var(--lime); }
@@ -245,6 +245,32 @@ const nav = [
   ul.refs ul.findings li { padding: 2px 0; border: 0; font-size: 14px; }
   ul.refs ul.findings li::before { content: '· '; }
 
+  /* On phones each dated record in a detail-page table reads top to bottom; desktop keeps the table. */
+  .evidence .field-label { display: none; }
+
+  @media (max-width: 760px) {
+    .evidence thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .evidence tbody { display: block; }
+    .evidence tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    table.evidence:not(.kv) td { padding: 0; border: 0; overflow-wrap: anywhere; }
+    .evidence td.date { white-space: normal; }
+    .evidence .field-label { display: inline; color: var(--muted); }
+    .evidence .entry-name { font-size: 16px; font-weight: 500; }
+    .evidence .n:empty { display: none; }
+    .evidence a.source { display: inline-flex; align-items: center; min-height: 28px; }
+  }
   @media (forced-colors: active) {
     :focus-visible { outline-color: Highlight; }
     button.t[aria-pressed='true'] { border-style: double; }

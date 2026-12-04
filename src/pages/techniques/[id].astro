@@ -34,17 +34,17 @@ const ctx = await pageCtx();
   <h2>mechanism</h2>
   <Fragment set:html={prose(d.description, ctx)} />
 
-  <h2>sightings <span class="n">{seen.length}</span></h2>
+  <h2 id="sightings">sightings <span class="n">{seen.length}</span></h2>
   {seen.length === 0 ? <p class="muted mono">none</p> : (
-    <table>
-      <thead><tr><th>seen</th><th>sighting</th><th>deployed by</th><th>intent</th></tr></thead>
-      <tbody>
+    <table class="evidence" role="table" aria-labelledby="sightings">
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">seen</th><th scope="col" role="columnheader">sighting</th><th scope="col" role="columnheader">deployed by</th><th scope="col" role="columnheader">intent</th></tr></thead>
+      <tbody role="rowgroup">
         {seen.map((s) => (
-          <tr>
-            <td class="date">{fmtDate(s.data.seen, s.data.seen_approximate)}</td>
-            <td><a href={`/sightings/${s.id}/`}>{s.data.title}</a></td>
-            <td>{s.data.deployed_by.name}</td>
-            <td><Tag dim="intent" value={s.data.intent} /></td>
+          <tr role="row">
+            <td role="cell" class="date">{fmtDate(s.data.seen, s.data.seen_approximate)}</td>
+            <td role="cell" class="entry-name"><a href={`/sightings/${s.id}/`}>{s.data.title}</a></td>
+            <td role="cell"><span class="field-label" aria-hidden="true">Deployed by: </span>{s.data.deployed_by.name}</td>
+            <td role="cell"><span class="field-label" aria-hidden="true">Intent: </span><Tag dim="intent" value={s.data.intent} /></td>
           </tr>
         ))}
       </tbody>

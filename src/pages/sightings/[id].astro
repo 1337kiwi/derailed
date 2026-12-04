@@ -41,15 +41,15 @@ const ctx = await pageCtx();
     </>
   )}
 
-  <h2>timeline</h2>
-  <table>
-    <thead><tr><th scope="col">date</th><th scope="col">event</th><th scope="col">source</th></tr></thead>
-    <tbody>
+  <h2 id="timeline">timeline</h2>
+  <table class="evidence" role="table" aria-labelledby="timeline">
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">date</th><th scope="col" role="columnheader">event</th><th scope="col" role="columnheader">source</th></tr></thead>
+    <tbody role="rowgroup">
       {d.timeline.map((e, i) => (
-        <tr>
-          <td class="date"><time datetime={e.date.iso}>{fmtDate(e.date, e.approximate)}</time></td>
-          <td id={`event-${i}`}><Fragment set:html={rich(e.event, ctx)} /></td>
-          <td class="n">{e.source && <a href={e.source} aria-describedby={`event-${i}`}>src</a>}</td>
+        <tr role="row">
+          <td role="cell" class="date"><time datetime={e.date.iso}>{fmtDate(e.date, e.approximate)}</time></td>
+          <td role="cell" id={`event-${i}`}><Fragment set:html={rich(e.event, ctx)} /></td>
+          <td role="cell" class="n">{e.source && <a class="source" href={e.source} aria-describedby={`event-${i}`}>src</a>}</td>
         </tr>
       ))}
     </tbody>
@@ -57,12 +57,12 @@ const ctx = await pageCtx();
 
   {d.responses.length > 0 && (
     <>
-      <h2>countermeasures</h2>
-      <table>
-        <thead><tr><th scope="col">date</th><th scope="col">by</th><th scope="col">response</th><th scope="col">source</th></tr></thead>
-        <tbody>
+      <h2 id="countermeasures">countermeasures</h2>
+      <table class="evidence" role="table" aria-labelledby="countermeasures">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">date</th><th scope="col" role="columnheader">by</th><th scope="col" role="columnheader">response</th><th scope="col" role="columnheader">source</th></tr></thead>
+        <tbody role="rowgroup">
           {d.responses.map((c, i) => (
-            <tr><td class="date">{fmtDate(c.date)}</td><td class="mono"><Fragment set:html={rich(c.by, ctx)} /></td><td id={`response-${i}`}><Fragment set:html={rich(c.description, ctx)} /></td><td class="n"><a href={c.source} aria-describedby={`response-${i}`}>src</a></td></tr>
+            <tr role="row"><td role="cell" class="date">{fmtDate(c.date)}</td><td role="cell" class="mono"><span class="field-label" aria-hidden="true">By: </span><Fragment set:html={rich(c.by, ctx)} /></td><td role="cell" id={`response-${i}`}><Fragment set:html={rich(c.description, ctx)} /></td><td role="cell" class="n"><a class="source" href={c.source} aria-describedby={`response-${i}`}>src</a></td></tr>
           ))}
         </tbody>
       </table>
