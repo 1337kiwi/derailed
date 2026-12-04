@@ -20,6 +20,10 @@
   term: ARTEX
   definition: Open-source autonomous AI penetration-testing framework, released July 2026. Forks remain in circulation after the original repository went private.
   url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+- id: artex-cc
+  term: ARTEX-CC
+  definition: An ARTEX fork whose maintainers documented changes to how the agent handles files from a target.
+  url: https://artex-cc.com/blog/when-the-target-fights-back/
 - id: artex-ymh
   term: ARTEX-ymh
   definition: A fork of ARTEX with honeypot-detection code, recovered from an open directory and analyzed by huntback.
