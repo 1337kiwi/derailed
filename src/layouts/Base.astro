@@ -1,7 +1,7 @@
 ---
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { REPO_URL } from '../lib/site';
+import { REPO_URL, SUBSCRIBE_TRAP, SUBSCRIBE_URL } from '../lib/site';
 
 interface Props {
   title?: string;
@@ -84,15 +84,54 @@ const nav = [
     </header>
     <main class="wrap" id="main" tabindex="-1"><slot /></main>
     <footer>
+      <div class="wrap">
+        <form id="subscribe" action={SUBSCRIBE_URL} method="post" target="_blank">
+          <label for="subscribe-email">Get new CATs and RunSybil research by email</label>
+          <input type="email" name="EMAIL" id="subscribe-email" required placeholder="you@company.com" autocomplete="email" />
+          <div class="hp" aria-hidden="true"><input type="text" name={SUBSCRIBE_TRAP} tabindex="-1" value="" autocomplete="off" /></div>
+          <button type="submit">Subscribe</button>
+          <p class="status" role="status"></p>
+        </form>
+      </div>
       <div class="wrap credit">
-        <p><a href="/site-index/">Site index</a></p>
         <p>derailed.ai is built and maintained by <a href="https://www.runsybil.com/">RunSybil</a>, the AI-powered offensive security platform.</p>
+        <p><a href="/site-index/">Site index</a> · <a href="https://www.runsybil.com/docs/privacy-policy">Privacy</a></p>
       </div>
     </footer>
   </body>
 </html>
 
 <script>
+  // Without JavaScript the form posts to Mailchimp in a new tab. With it, the
+  // result shows inline, through Mailchimp's JSONP endpoint.
+  const form = document.querySelector<HTMLFormElement>('#subscribe');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const submit = form.querySelector<HTMLButtonElement>('button')!;
+    const show = (text: string, kind: 'ok' | 'err' | '') => { status.textContent = text; status.className = `status ${kind}`; };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const url = new URL(form.action.replace('/subscribe/post', '/subscribe/post-json'));
+      for (const [k, v] of new FormData(form)) url.searchParams.set(k, String(v));
+      const cb = `mc${Date.now()}`;
+      url.searchParams.set('c', cb);
+      const script = document.createElement('script');
+      const done = () => { script.remove(); delete (window as any)[cb]; submit.disabled = false; };
+      (window as any)[cb] = (r: { result: string; msg: string }) => {
+        done();
+        // Mailchimp messages can hold HTML and a "0 - " field prefix; show plain text.
+        const msg = (new DOMParser().parseFromString(r.msg, 'text/html').body.textContent ?? '').replace(/^\d+ - /, '');
+        if (r.result === 'success') { form.reset(); show(msg || 'Subscribed.', 'ok'); }
+        else show(msg || 'That did not work. Try again.', 'err');
+      };
+      script.onerror = () => { done(); show('Could not reach the signup service. Try again later.', 'err'); };
+      script.src = url.href;
+      submit.disabled = true;
+      show('', '');
+      document.head.append(script);
+    });
+  }
+
   const toggle = document.querySelector<HTMLButtonElement>('#theme')!;
   const root = document.documentElement;
   const label = () => {
@@ -190,7 +229,22 @@ const nav = [
 
   main.wrap { padding-top: 64px; padding-bottom: 80px; }
   footer { border-top: 1px solid var(--line); }
-  footer .credit { padding-top: 24px; padding-bottom: 24px; }
+  #subscribe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 20px 0 0; }
+  #subscribe label { font: 13px var(--mono); color: var(--muted); }
+  #subscribe input[type='email'] { width: 16rem; max-width: 100%; padding: 6px 10px; font: 13px var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--line-2); border-radius: 0; }
+  #subscribe input[type='email']::placeholder { color: var(--dim); }
+  #subscribe input[type='email'] { border-color: var(--line-2); }
+  #subscribe input[type='email']:focus { outline: none; border-color: var(--lime); }
+  #subscribe button { padding: 6px 12px; font: 500 13px var(--mono); color: var(--lime); background: transparent; border: 1px solid var(--line-2); cursor: pointer; }
+  #subscribe button:hover { border-color: var(--lime); }
+  #subscribe button:focus-visible { outline: 1px solid var(--lime); outline-offset: 2px; }
+  #subscribe button:disabled { opacity: 0.6; cursor: progress; }
+  #subscribe .hp { position: absolute; left: -5000px; }
+  #subscribe .status { flex-basis: 100%; margin: 0; font: 13px var(--mono); color: var(--muted); }
+  #subscribe .status:empty { display: none; }
+  #subscribe .status.ok { color: var(--lime); }
+  #subscribe .status.err { color: var(--hack); }
+  footer .credit { padding-top: 16px; padding-bottom: 24px; }
   footer .credit p { margin: 0; font: 14px var(--sans); color: var(--muted); }
   footer .credit p + p { margin-top: 8px; }
   footer .credit p a { color: var(--fg); }
@@ -272,6 +326,8 @@ const nav = [
   .evidence .field-label { display: none; }
 
   @media (max-width: 760px) {
+    #subscribe label { flex-basis: 100%; }
+    #subscribe input[type='email'] { flex: 1; width: auto; min-width: 0; font-size: 16px; }
     .evidence thead {
       position: absolute;
       width: 1px;
