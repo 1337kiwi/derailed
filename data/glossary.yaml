@@ -1,5 +1,21 @@
 # Named projects, papers and terms used in entries. Any occurrence of a term
 # (or alias) on a technique or sighting page links here automatically.
+- id: dualmirage
+  term: DualMirage
+  definition: Research image challenge that uses differences between human and model perception to distinguish visiting agents.
+  url: https://openaccess.thecvf.com/content/CVPR2026/html/Chen_DualMirage_Hunting_Stealthy_Multimodal_LLM_Agents_via_CAPTCHAs_with_Contour_CVPR_2026_paper.html
+- id: imageprotector
+  term: ImageProtector
+  definition: Research method for altering an image before publication so that a vision-language model refuses questions about it.
+  url: https://aclanthology.org/2026.acl-long.72/
+- id: glaze
+  term: Glaze
+  definition: Free University of Chicago tool that perturbs artwork so image models trained on it cannot copy the artist's style.
+  url: https://glaze.cs.uchicago.edu/
+- id: nightshade
+  term: Nightshade
+  definition: Free University of Chicago tool that perturbs images so image models trained on them learn the wrong concept.
+  url: https://nightshade.cs.uchicago.edu/
 - id: artex
   term: ARTEX
   definition: Open-source autonomous AI penetration-testing framework, released July 2026. Forks remain in circulation after the original repository went private.
@@ -142,10 +158,22 @@
   aliases: [AOFs, agentic offensive framework]
   definition: Agentic offensive framework. An autonomous LLM-driven attack tool such as ARTEX.
   url: https://cloudsecurityalliance.org/artifacts/aof
+- id: ctf
+  term: CTF
+  definition: Capture the flag, a security competition in which players solve challenges to recover secret strings (flags).
+  url: https://ctftime.org/ctf-wtf/
 - id: ctfd
   term: CTFd
   definition: Open-source platform for running capture-the-flag competitions.
   url: https://github.com/CTFd/CTFd
+- id: robots-txt
+  term: robots.txt
+  definition: A file at the site root that tells matching crawlers which paths to fetch or skip.
+  url: https://www.rfc-editor.org/rfc/rfc9309.html
+- id: llms-txt
+  term: llms.txt
+  definition: A proposed Markdown guide to a site or section. It gives agents context and links to useful material, not a list of permitted or forbidden paths.
+  url: https://llmstxt.org/
 - id: spikestrip
   term: SpikeStrip
   definition: Open-source toolkit that generates decoy content for websites aimed at AI pentest agents.

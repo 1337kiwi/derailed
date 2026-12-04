@@ -31,8 +31,6 @@ const rowTags = (d: (typeof techs)[number]['data']) =>
     </div>
   </div>
 
-  <p>Each row lists one technique. The sightings count shows how many recorded deployments used it.</p>
-
   <Filter table="techniques" chips={chips} defaultSort="technique">
     <table id="techniques">
       <thead>
@@ -55,15 +53,3 @@ const rowTags = (d: (typeof techs)[number]['data']) =>
   </Filter>
 </Base>
 
-<style>
-  @media (max-width: 760px) {
-    .hero { display: block; margin-bottom: 16px; }
-    .hero h1 { margin-bottom: 8px; }
-    .hero-cat { float: right; width: 48px; margin: 0 0 6px 12px; }
-
-    /* Show ID + wrapped name first; keep each taxonomy group on one line when panning. */
-    #techniques td.n:first-child { width: 1%; }
-    #techniques td.name { width: min(32ch, 64vw); min-width: min(32ch, 64vw); }
-    #techniques :is(th, td):nth-child(n+3):nth-child(-n+6) { display: table-cell; white-space: nowrap; }
-  }
-</style>

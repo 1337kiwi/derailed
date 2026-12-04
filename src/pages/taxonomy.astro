@@ -7,7 +7,7 @@ const terms = await glossary();
 
 // The dimension is both the fragment and the filter key. Values link by ID, not label.
 const groups = [
-  ['family', 'Each technique belongs to one of these families based on how it works.', '/', FAMILIES],
+  ['family', 'How the technique works.', '/', FAMILIES],
   ['goal', 'The effect the technique is meant to have.', '/', GOALS],
   ['delivery', 'Where the agent encounters the technique.', '/', DELIVERY],
   ['target', 'The kind of agent the technique is aimed at.', '/', TARGETS],
@@ -17,7 +17,6 @@ const groups = [
 <Base title="taxonomy">
   <div class="taxonomy">
     <h1>taxonomy</h1>
-    <p class="lead">These categories show what the catalog covers, not which techniques have been seen in use. Choose a family, goal, delivery or target to see matching techniques, or an intent to see recorded deployments (sightings). Other terms are defined in the <a href="#glossary">glossary</a>.</p>
 
     {groups.map(([dim, summary, base, vocab]) => (
       <section aria-labelledby={dim}>
@@ -39,7 +38,6 @@ const groups = [
     <section aria-labelledby="glossary">
       <div class="group-heading">
         <h2 id="glossary">glossary</h2>
-        <p>Definitions of terms used in entries. Links here lead to sources rather than filtered lists.</p>
       </div>
       <dl>
         {terms.map((g) => (
@@ -55,49 +53,29 @@ const groups = [
 
 <style>
   .taxonomy { max-width: 64rem; }
-  h1 { font-size: clamp(2.5rem, 4vw, 3rem); }
-  .lead { max-width: 64ch; font-size: 1rem; }
-  section { margin-top: 2rem; }
-  .group-heading {
-    padding: 10px 14px;
-    border-inline-start: 3px solid var(--lavender);
-    background: var(--panel);
-  }
-  h2 {
-    margin: 0 0 3px;
-    font: 600 1.5rem/1.2 var(--display);
-    text-transform: capitalize;
-    letter-spacing: normal;
-    color: var(--lavender);
-  }
-  h2::before { content: none; }
-  .group-heading p { margin: 0; color: var(--muted); }
+  section { margin-top: 40px; }
+  section h2 { margin-top: 0; }
+  .group-heading p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
   dl, dd { margin: 0; }
   .entry {
     display: grid;
     grid-template-columns: 12rem minmax(0, 1fr);
     align-items: baseline;
     gap: 4px 20px;
-    padding: 10px 16px;
+    padding: 10px 0;
     border-bottom: 1px solid var(--line);
     overflow-wrap: anywhere;
   }
+  .entry:first-child { border-top: 1px solid var(--line); }
   dt { font: 500 0.9375rem/1.5 var(--mono); }
-  dd { color: var(--fg); }
-  a:not(.t) { text-decoration: underline; text-underline-offset: 3px; }
+  dd { color: var(--body); }
   a.t {
     margin: 0;
     padding: 6px 9px;
     font: 500 0.875rem/1.3 var(--mono);
-    border-color: var(--dim);
-    color: var(--lime);
   }
-  a:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; }
   .entry:target { background: var(--panel); box-shadow: inset 3px 0 var(--lavender); }
-  /* Keep fragment landings below the sticky, two-line mobile masthead. */
-  h2, .entry[id] { scroll-margin-top: 6rem; }
   @media (max-width: 760px) {
-    h2, .entry[id] { scroll-margin-top: 7.5rem; }
     .entry { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
