@@ -10,11 +10,14 @@ One file per entry. The filename is the ID: lowercase, hyphenated. Run `pnpm che
 
 ## Criteria
 
-| | |
-|---|---|
-| **Technique** | Aimed at AI agents specifically, not humans or generic bots. Deployable by a site, service or target. At least one public source. |
-| **Sighting** | A real deployment observed outside a lab. Dated. At least one source. |
-| **Out of scope** | Attacks on users through their agents, jailbreaks, and attacks on models. |
+<table>
+<thead><tr><th scope="col">Entry</th><th scope="col">Criteria</th></tr></thead>
+<tbody>
+<tr><th scope="row">Technique</th><td>Aimed at AI agents specifically, not humans or generic bots. Deployable by a site, service or target. At least one public source.</td></tr>
+<tr><th scope="row">Sighting</th><td>A real deployment observed outside a lab. Dated. At least one source.</td></tr>
+<tr><th scope="row">Out of scope</th><td>Attacks on users through their agents, jailbreaks, and attacks on models.</td></tr>
+</tbody>
+</table>
 
 ## Ground rules
 

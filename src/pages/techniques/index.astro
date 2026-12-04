@@ -1,0 +1,16 @@
+---
+// Static hosts serve HTML for this legacy URL. Redirect immediately, with a
+// named, keyboard-accessible fallback for browsers that disable auto-refresh.
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content="0;url=/" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL('/', Astro.site)} />
+    <title>Redirecting to Counter-Agent Techniques · derailed.ai</title>
+  </head>
+  <body><main><a href="/">Continue to Counter-Agent Techniques</a></main></body>
+</html>

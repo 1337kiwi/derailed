@@ -1,10 +1,7 @@
 ---
-// Filter and sort for a data table.
-// Filter: rows carry namespaced tags in data-tags ("family:tarpit goal:detect").
-// Any <a data-f> in the filter bar or table toggles that tag; tags AND together.
-// Sort: <th data-key="x" data-type="text|num|date"> headers are clickable; a
-// cell's data-v overrides its text as the sort value. `defaultSort` names the
-// server-rendered order ("-seen" = descending). State syncs to ?f=…&sort=….
+// Rows carry namespaced tags ("family:tarpit goal:detect"). defaultSort names
+// the server-rendered order. Progressively enhance only this index's controls;
+// tags elsewhere remain links to the filtered index.
 interface Props {
   table: string;
   chips: { f: string; label: string; title?: string }[];
@@ -13,10 +10,11 @@ interface Props {
 const { table, chips, defaultSort } = Astro.props;
 ---
 <div class="filter" data-filter-for={table} data-default-sort={defaultSort}>
-  <input type="search" placeholder="filter" aria-label="Filter rows" />
+  <label for={`filter-${table}`}>Filter {table}</label>
+  <input id={`filter-${table}`} type="search" />
   {chips.map((c) => <a class="t" href={`?f=${c.f}`} data-f={c.f} title={c.title}>{c.label}</a>)}
   <span class="active" data-active></span>
-  <span class="muted mono" data-count></span>
+  <span class="muted mono" data-count role="status" aria-atomic="true"></span>
 </div>
 
 <script>
@@ -33,20 +31,40 @@ const { table, chips, defaultSort } = Astro.props;
     const active = new Set((params.get('f') ?? '').split(',').filter(Boolean));
     const defaultSort = box.dataset.defaultSort ?? '';
     let sort = params.get('sort') ?? defaultSort;
-    const labelFor = (f: string) =>
-      document.querySelector<HTMLElement>(`a[data-f="${CSS.escape(f)}"]`)?.textContent ?? f.split(':')[1];
+    if (!heads.some(h => h.dataset.key === sort.replace(/^-/, ''))) sort = defaultSort;
+
+    function button(text: string) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = text;
+      return b;
+    }
+    const labels = new Map<string, string>();
+    const toggles = [box, table].flatMap(root => [...root.querySelectorAll<HTMLAnchorElement>('a[data-f]')]).map(a => {
+      const f = a.dataset.f!;
+      const label = a.textContent!;
+      labels.set(f, label);
+      const b = button(label);
+      b.className = a.className;
+      b.title = a.title;
+      b.dataset.f = f;
+      a.replaceWith(b);
+      b.addEventListener('click', () => {
+        active.has(f) ? active.delete(f) : active.add(f);
+        sync();
+      });
+      return b;
+    });
 
     const valueOf = (r: HTMLTableRowElement, th: HTMLTableCellElement) => {
       const cell = r.cells[th.cellIndex];
       return cell?.dataset.v ?? cell?.textContent?.trim() ?? '';
     };
 
-    const applySort = () => {
-      const key = sort.replace(/^-/, '');
+    function applySort() {
+      const th = heads.find(h => h.dataset.key === sort.replace(/^-/, ''))!;
       const desc = sort.startsWith('-');
-      const th = heads.find((h) => h.dataset.key === key);
       for (const h of heads) h.removeAttribute('aria-sort');
-      if (!th) return;
       th.setAttribute('aria-sort', desc ? 'descending' : 'ascending');
       const num = th.dataset.type === 'num';
       const sorted = [...rows].sort((a, b) => {
@@ -55,65 +73,60 @@ const { table, chips, defaultSort } = Astro.props;
         return (desc ? -c : c) || original.get(a)! - original.get(b)!;
       });
       tbody.append(...sorted);
-    };
+    }
 
-    const sync = () => {
+    function sync() {
       const q = input.value.trim().toLowerCase();
       let shown = 0;
       for (const r of rows) {
         const tags = (r.dataset.tags ?? '').split(' ');
-        const ok = (!q || r.textContent!.toLowerCase().includes(q)) && [...active].every((t) => tags.includes(t));
-        r.hidden = !ok;
-        if (ok) shown++;
+        r.hidden = (q !== '' && !r.textContent!.toLowerCase().includes(q)) || ![...active].every(t => tags.includes(t));
+        if (!r.hidden) shown++;
       }
-      count.textContent = `${shown}/${rows.length}`;
-      for (const a of document.querySelectorAll<HTMLElement>('a[data-f]')) a.classList.toggle('on', active.has(a.dataset.f!));
-      activeBox.replaceChildren(
-        ...[...active].map((f) => {
-          const a = document.createElement('a');
-          a.className = 't on x';
-          a.href = '#';
-          a.dataset.f = f;
-          a.title = `Remove ${f}`;
-          a.textContent = `${f.split(':')[0]}: ${labelFor(f)} ×`;
-          return a;
-        }),
-      );
+      const sorted = heads.find(h => h.hasAttribute('aria-sort'))!;
+      const message = `${shown} of ${rows.length} ${table.id}. Sorted by ${sorted.textContent}, ${sorted.getAttribute('aria-sort')}.`;
+      if (count.textContent !== message) count.textContent = message;
+      for (const b of toggles) {
+        const pressed = active.has(b.dataset.f!);
+        b.classList.toggle('on', pressed);
+        b.setAttribute('aria-pressed', String(pressed));
+      }
+      activeBox.replaceChildren(...[...active].map(f => {
+        const label = labels.get(f) ?? f.split(':').slice(1).join(':');
+        const name = `${f.split(':')[0]}: ${label}`;
+        const remove = button(`${name} ×`);
+        remove.className = 't on';
+        remove.setAttribute('aria-label', `Remove ${name} ×`);
+        remove.addEventListener('click', () => {
+          active.delete(f);
+          sync();
+          (activeBox.querySelector('button') ?? input).focus();
+        });
+        return remove;
+      }));
       const u = new URL(location.href);
       if (active.size) u.searchParams.set('f', [...active].join(','));
       else u.searchParams.delete('f');
-      if (sort && sort !== defaultSort) u.searchParams.set('sort', sort);
+      if (sort !== defaultSort) u.searchParams.set('sort', sort);
       else u.searchParams.delete('sort');
-      history.replaceState(null, '', u.pathname + (u.search ? decodeURIComponent(u.search) : ''));
-    };
-
-    for (const th of heads) {
-      th.tabIndex = 0;
-      const toggle = () => {
-        const key = th.dataset.key!;
-        const firstDesc = th.dataset.type === 'num' || th.dataset.type === 'date';
-        const cur = sort.replace(/^-/, '');
-        sort = cur === key ? (sort.startsWith('-') ? key : `-${key}`) : firstDesc ? `-${key}` : key;
-        applySort();
-        sync();
-      };
-      th.addEventListener('click', toggle);
-      th.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          toggle();
-        }
-      });
+      history.replaceState(null, '', u);
     }
 
-    document.addEventListener('click', (e) => {
-      const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-f]');
-      if (!a || !(box.contains(a) || table.contains(a))) return;
-      e.preventDefault();
-      const f = a.dataset.f!;
-      active.has(f) ? active.delete(f) : active.add(f);
-      sync();
-    });
+    for (const th of heads) {
+      const b = button(th.textContent!);
+      const arrow = document.createElement('span');
+      arrow.className = 'sort-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      b.append(arrow);
+      th.replaceChildren(b);
+      b.addEventListener('click', () => {
+        const key = th.dataset.key!;
+        const firstDesc = th.dataset.type === 'num' || th.dataset.type === 'date';
+        sort = sort.replace(/^-/, '') === key ? (sort.startsWith('-') ? key : `-${key}`) : firstDesc ? `-${key}` : key;
+        applySort();
+        sync();
+      });
+    }
     input.addEventListener('input', sync);
     applySort();
     sync();

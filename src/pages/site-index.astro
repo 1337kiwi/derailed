@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { sightings, techniques } from '../lib/data';
+
+const techs = await techniques();
+const seen = await sightings();
+---
+<Base title="Site index">
+  <h1>Site index</h1>
+  <h2>Pages</h2>
+  <ul>
+    <li><a href="/">Counter-Agent Techniques</a></li>
+    <li><a href="/sightings/">Sightings</a></li>
+    <li><a href="/taxonomy/">Taxonomy and glossary</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/contribute/">Contribution guide</a></li>
+    <li><a href="/api/">API</a></li>
+  </ul>
+  <h2>Techniques</h2>
+  <ul>{techs.map(t => <li><a href={`/techniques/${t.id}/`}>{t.data.name}</a></li>)}</ul>
+  <h2>Sightings</h2>
+  <ul>{seen.map(s => <li><a href={`/sightings/${s.id}/`}>{s.data.title}</a></li>)}</ul>
+</Base>

@@ -10,7 +10,7 @@ try {
 export default defineConfig({
   site: process.env.SITE_URL ?? 'https://derailed.ai',
   trailingSlash: 'ignore',
-  redirects: { '/techniques': '/' },
+  markdown: { shikiConfig: { theme: 'github-dark-high-contrast' } },
   server: {
     allowedHosts: (process.env.ALLOWED_HOSTS ?? '').split(',').filter(Boolean),
   },
