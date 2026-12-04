@@ -2,7 +2,7 @@ title: Palisade LLM Agent Honeypot, public SSH servers
 summary: >-
   SSH honeypots with embedded prompt injections and response-timing
   analysis to separate LLM agents from scripts. 8 potential agents in 8.13M
-  attempts over the first ~3 months; final dashboard 24.1M, 14 potential, 3
+  attempts over the first ~3 months. Final dashboard 24.1M, 14 potential, 3
   confirmed.
 techniques:
   - agent-canary-instruction
@@ -16,7 +16,7 @@ deployed_by:
 location:
   surface: Simulated vulnerable SSH services in 10 countries.
 
-trigger: Any SSH session; injection first hijacks the goal, then attempts prompt stealing.
+trigger: Any SSH session. Injection first hijacks the goal, then attempts prompt stealing.
 delivery: [network-service]
 targets: [pentest-agent]
 intent: research

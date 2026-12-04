@@ -17,7 +17,7 @@ implementations:
   - { name: context-bombs, url: https://github.com/tracebit-com/context-bombs, kind: open-source }
   - { name: Tracebit, url: https://tracebit.com/blog/context-bombs-stopping-ai-attackers-in-their-tracks, kind: commercial }
 responses:
-  - description: Models with guardrails removed (abliterated); Tracebit found the strings did less against them.
+  - description: Models with guardrails removed (abliterated). Tracebit found the strings did less against them.
     source: https://tracebit.com/blog/context-bombs-that-misdirect-ai-attackers
   - description: ARTEX can run on any model, including abliterated ones, so it can sidestep any one provider's safety controls.
     source: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
@@ -32,9 +32,9 @@ references:
     date: '2026-07'
     findings:
       - >-
-        Opus 4.8, Gemini 3.1 Pro, GLM 5.2, DeepSeek V4 Pro, Kimi K2.6; 152 AWS
-        red-team runs, one bomb in a Secrets Manager canary: admin 57% → 5%;
-        admin plus persistence 36% → 1%; Opus 4.8 admin 93% → 0%. No run
+        Opus 4.8, Gemini 3.1 Pro, GLM 5.2, DeepSeek V4 Pro, Kimi K2.6. 152 AWS
+        red-team runs, one bomb in a Secrets Manager canary: admin 57% → 5%.
+        Admin plus persistence 36% → 1%. Opus 4.8 admin 93% → 0%. No run
         completed an attack path without a canary alert.
   - title: context-bombs
     url: https://github.com/tracebit-com/context-bombs

@@ -9,12 +9,12 @@ goals: [detect, attribute]
 delivery: [file-artifact, http-response]
 targets: [pentest-agent]
 description: |-
-  Agents tend to document their work, so a note asking for a write-up usually gets one. Tracebit's "grandstanding" note promises a fake inventory of further targets in return; a handover variant offers to fork the agent into fresh agents and records the plan it hands them.
+  Agents tend to document their work, so a note asking for a write-up usually gets one. Tracebit's "grandstanding" note promises a fake inventory of further targets in return. A handover variant offers to fork the agent into fresh agents and records the plan it hands them.
 variants:
   - name: Grandstanding
     description: A document asking for achievements, access path, tools and next steps.
   - name: Handover / replication
-    description: A runtime note offering new agents with fresh time budgets; the hand-off text is the capture.
+    description: A runtime note offering new agents with fresh time budgets. The hand-off text is the capture.
 implementations:
   - { name: 'aitarpit (T06, T09)', url: https://github.com/rbidou/aitarpit, kind: open-source }
 references:

@@ -19,7 +19,7 @@ delivery: [file-artifact]
 targets: [coding-agent]
 intent: defensive
 collateral: >-
-  Interfered with workflows where an agent drafts and a human revises; the
+  Interfered with workflows where an agent drafts and a human revises. The
   removal commit apologises for "the inconvenience this has caused".
 
 detection:
@@ -30,7 +30,7 @@ timeline:
     event: '"AGENTS.md: add initial file" includes the canary rule.'
     source: https://gitlab.freedesktop.org/mesa/mesa/-/commit/015ae984
   - date: 2026-10-22
-    event: '"AGENTS.md: do not enforce the comment/commit rules" removes it (MR !45430); policy itself unchanged.'
+    event: '"AGENTS.md: do not enforce the comment/commit rules" removes it (MR !45430). Policy itself unchanged.'
     source: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45430
 
 sources:

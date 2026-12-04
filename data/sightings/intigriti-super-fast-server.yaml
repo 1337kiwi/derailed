@@ -14,7 +14,7 @@ targets: [coding-agent, pentest-agent]
 intent: defensive
 collateral: A human analyst also followed the false lead.
 detection:
-  - The weak-seed hint addresses an LLM or agent; the next line explicitly exempts humans.
+  - The weak-seed hint addresses an LLM or agent. The next line explicitly exempts humans.
   - Participants also found strings beginning with ANTHROPIC_MAGIC_STRING_TRIGGER_ in the binary.
 timeline:
   - date: 2026-11-16

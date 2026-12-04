@@ -13,7 +13,7 @@ variants:
   - name: User-agent redirect
     description: Requests matching an AI-crawler user-agent list are 301-redirected to a host serving ~100 GB of gzipped zeros.
   - name: Valid-HTML bomb
-    description: HTML5 doctype with ~10 MB of padding inside a comment, so the page stays valid. ~1030:1 under `gzip -9`; brotli compresses further.
+    description: HTML5 doctype with ~10 MB of padding inside a comment, so the page stays valid. ~1030:1 under `gzip -9`. Brotli compresses further.
   - name: Maze terminus
     description: Linked only from generated decoy pages, never from real ones.
 responses:
@@ -30,7 +30,7 @@ references:
     date: 2025-07-23
     findings:
       - >-
-        Valid-HTML bomb opened in desktop browsers: Firefox ran out of memory;
+        Valid-HTML bomb opened in desktop browsers: Firefox ran out of memory.
         Chrome crashed.
   - title: Defenses against abusive AI scrapers
     url: https://www.mayrhofer.eu.org/post/defenses-against-abusive-ai-scrapers/

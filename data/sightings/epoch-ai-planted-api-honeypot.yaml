@@ -21,7 +21,7 @@ intent: defensive
 
 timeline:
   - date: 2026-10-05
-    event: Planted endpoint launched; periodic traffic from agents seeking benchmark scores.
+    event: Planted endpoint launched. Periodic traffic from agents seeking benchmark scores.
     source: https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website
   - date: 2026-10-20
     event: >-
@@ -32,7 +32,7 @@ timeline:
     event: Another 4 messages and 95 calls from the same IP as the spike.
     source: https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website
   - date: 2026-10-26
-    event: An authorized test aimed at a staging copy reaches the live site; 133 messages, 65,460 calls.
+    event: An authorized test aimed at a staging copy reaches the live site. 133 messages, 65,460 calls.
     source: https://epoch.ai/publications/incident-report-ai-agents-attempted-exploits-on-our-website
   - date: 2026-11-13
     event: Epoch and Trajectory publish incident reports.

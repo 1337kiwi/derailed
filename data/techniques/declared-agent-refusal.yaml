@@ -56,6 +56,6 @@ references:
     findings:
       - >-
         3,686 Tranco-ranked domains, 31 daily crawls: 17.6% block at least one
-        AI crawler that feeds chat answers; 4.2% block all of them.
+        AI crawler that feeds chat answers. 4.2% block all of them.
 added: 2026-12-01
 updated: 2026-12-03

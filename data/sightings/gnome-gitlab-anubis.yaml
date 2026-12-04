@@ -36,7 +36,7 @@ timeline:
     event: GNOME Infrastructure announces migration from Anubis to Fastly edge bot management.
     source: https://discourse.gnome.org/t/gnome-gitlab-bot-management-migration-to-fastly/34358
   - date: 2026-03-17
-    event: Anubis disabled; Fastly WAF rules in place, false positives returned as HTTP 406.
+    event: Anubis disabled. Fastly WAF rules in place, false positives returned as HTTP 406.
     source: https://discourse.gnome.org/t/gnome-gitlab-bot-management-migration-to-fastly/34358
 
 sources:

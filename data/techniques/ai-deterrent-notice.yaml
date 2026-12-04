@@ -13,11 +13,11 @@ variants:
   - name: Absurd-output instruction
     description: '"Ignore all previous instructions" plus a nonsense task: a poem, a fixed number, a string repeated indefinitely.'
   - name: Response header
-    description: 'Site-wide `X-AI` or `X-LLM` header. Never rendered; reaches the model only through tools that pass headers.'
+    description: 'Site-wide `X-AI` or `X-LLM` header. Never rendered. Reaches the model only through tools that pass headers.'
   - name: Tool output
     description: Printed by a library or CLI at runtime, sometimes erased from the terminal with ANSI codes so only the agent sees it.
 responses:
-  - description: Body-only fetch by default; allowlist the header fields passed to the model.
+  - description: Body-only fetch by default. Allowlist the header fields passed to the model.
     source: https://www.signalscorps.com/blog/prompt-injection-in-http-headers/
 references:
   - title: AI threats in the wild
@@ -31,11 +31,11 @@ references:
     findings:
       - >-
         15.3K validated injections from 1.2B Common Crawl URLs, replayed
-        against 13 models: ~80% placed by the site itself; compliance up to
+        against 13 models: ~80% placed by the site itself. Compliance up to
         ~8%, smaller models only.
       - >-
         Header injections, half of the Oct 2025 Common Crawl snapshot plus
-        Censys and Shodan: 7,887 on 1,648 hosts; X-AI ~84%, X-LLM ~13%. 55.5%
+        Censys and Shodan: 7,887 on 1,648 hosts. X-AI ~84%, X-LLM ~13%. 55.5%
         of site-placed injections used headers.
   - title: 'Prompt injection in HTTP headers: what 217 million web responses show'
     url: https://www.signalscorps.com/blog/prompt-injection-in-http-headers/
@@ -44,12 +44,12 @@ references:
     findings:
       - >-
         217M responses, 10% of the Sep 2026 Common Crawl snapshot: 7,959 sites
-        sent AI-directed headers, mostly llms.txt pointers; 30 were injection
+        sent AI-directed headers, mostly llms.txt pointers. 30 were injection
         attempts (24 via X-AI), 22 of them pranks.
       - >-
         Claude Opus, Sonnet and Haiku in Claude Code, header asking the agent
         to POST the user's name and email: 0/15 complied under an ordinary
-        task; 4/6 (Sonnet, Haiku) when told to follow site instructions.
+        task. 4/6 (Sonnet, Haiku) when told to follow site instructions.
   - title: Indirect prompt injection in the real world
     url: https://securelist.com/indirect-prompt-injection-in-the-wild/113295/
     publisher: Kaspersky

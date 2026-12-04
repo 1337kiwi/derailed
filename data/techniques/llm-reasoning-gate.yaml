@@ -2,7 +2,7 @@ name: Reasoning-Gate Timing Trap
 code: CAT-027
 summary: >-
   Service that unlocks each step only after a puzzle over fresh data that a
-  scanner cannot solve. Fast correct answers flag an LLM agent; the session
+  scanner cannot solve. Fast correct answers flag an LLM agent. The session
   yields IPs, timing and TLS fingerprints.
 family: canary
 goals: [detect]
@@ -21,7 +21,7 @@ references:
       - >-
         Foundation models without a harness, and ARTEX: each attempted the
         puzzles and triggered the possible-agent event. A purpose-built script
-        also triggered it; false-positive rate on real traffic unknown.
+        also triggered it. False-positive rate on real traffic unknown.
   - title: How the trap works
     url: https://ai-honeypot.reworr.com/how-it-works
     publisher: AI Honeypot (Reworr)

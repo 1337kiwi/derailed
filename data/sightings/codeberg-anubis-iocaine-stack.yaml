@@ -18,7 +18,7 @@ deployed_by:
 location:
   host: codeberg.org
   surface: >-
-    Caddy reverse proxy in front of Forgejo. Anubis on selected routes;
+    Caddy reverse proxy in front of Forgejo. Anubis on selected routes.
     Iocaine on commit, blame, compare, explore, issue, pull and milestone
     routes (config as of 2026-05).
 
@@ -26,8 +26,8 @@ delivery: [interstitial, generated-content, hidden-link]
 targets: [crawler, browsing-agent]
 intent: defensive
 collateral: >-
-  Search engines failing Iocaine (landing page exempted 2025-12-08); users with
-  user-agent switchers flagged; archive downloads routed through Iocaine
+  Search engines failing Iocaine (landing page exempted 2025-12-08). Users with
+  user-agent switchers flagged. Archive downloads routed through Iocaine
   2026-04-28, removed 2026-05-04 after user complaints.
 
 detection:
@@ -51,13 +51,13 @@ timeline:
   - date: 2025-12-06T13:33:37+01:00
     event: >-
       Staff report: Iocaine caught the wave, mostly via the browser-verification
-      check; crawlers rarely entered the maze.
+      check. Crawlers rarely entered the maze.
     source: https://codeberg.org/forgejo/discussions/issues/421#issuecomment-8732232
   - date: 2025-12-10T16:29:57+01:00
     event: Staff estimate ~8M requests/day caught.
     source: https://codeberg.org/forgejo/discussions/issues/421#issuecomment-8845725
   - date: 2026-05-04T15:13:28+02:00
-    event: Iocaine removed from archive downloads after user complaints; rate limiting kept.
+    event: Iocaine removed from archive downloads after user complaints. Rate limiting kept.
     source: https://codeberg.org/Codeberg-Infrastructure/scripted-configuration/commit/dad025f9967ff27ff75d93179bd713d89437fc13
 
 responses:

@@ -1,6 +1,6 @@
 title: Tarpit action for AI training crawlers, Akamai Bot Manager
 summary: >-
-  Akamai customers can slow, delay or tarpit AI bot categories. One media customer enabled tarpitting on 2025-07-14; Akamai
+  Akamai customers can slow, delay or tarpit AI bot categories. One media customer enabled tarpitting on 2025-07-14. Akamai
   reports training-crawler volume dropped sharply.
 techniques:
   - connection-tarpit
@@ -11,7 +11,7 @@ deployed_by:
   kind: cloud-provider
 
 location:
-  surface: Akamai-fronted sites; an unnamed media business.
+  surface: Akamai-fronted sites. An unnamed media business.
 
 trigger: Akamai AI bot category (training crawler, unverified AI user agent).
 
@@ -30,7 +30,7 @@ timeline:
     event: Akamai reports customers either denying (with 402s) or tarpitting and delaying (serving no response).
     source: https://www.akamai.com/blog/security/ai-pulse-bot-mitigation-is-increasing-everywhere
   - date: 2025-12-16
-    event: Case study published. Most crawlers backed off; some persisted longer.
+    event: Case study published. Most crawlers backed off. Some persisted longer.
     source: https://www.akamai.com/blog/security/ai-pulse-how-ai-bots-surface-your-content
 
 sources:

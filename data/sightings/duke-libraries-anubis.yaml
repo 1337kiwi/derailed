@@ -21,13 +21,13 @@ collateral: 12 user reports via the challenge-page form in one week.
 
 timeline:
   - date: 2025-04-30
-    event: Anubis deployed as a stopgap on the Digital Repository and ArcLight; removed 2025-05-01.
+    event: Anubis deployed as a stopgap on the Digital Repository and ArcLight. Removed 2025-05-01.
     source: https://hdl.handle.net/10161/32990
   - date: 2025-05-02
-    event: Outages return without it; Anubis back in production for the Digital Repository and ArcLight.
+    event: Outages return without it. Anubis back in production for the Digital Repository and ArcLight.
     source: https://hdl.handle.net/10161/32990
   - date: 2025-06-01
-    event: Catalog peak before Anubis, 3.4M requests from 2.1M unique IPs; page loads over 70 s.
+    event: Catalog peak before Anubis, 3.4M requests from 2.1M unique IPs. Page loads over 70 s.
     source: https://hdl.handle.net/10161/32990
   - date: 2025-06-03
     event: Anubis deployed on the catalog.

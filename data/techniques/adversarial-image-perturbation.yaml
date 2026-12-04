@@ -9,10 +9,10 @@ goals: [detect, deter, degrade]
 delivery: [interstitial, file-artifact]
 targets: [browsing-agent, crawler]
 description: |-
-  The pixel changes are optimized against vision models, so a person sees the original picture while a model reads something else. Every visitor gets the same image; only clients that pass it through a vision model are affected.
+  The pixel changes are optimized against vision models, so a person sees the original picture while a model reads something else. Every visitor gets the same image. Only clients that pass it through a vision model are affected.
 variants:
   - name: Visual challenge
-    description: A CAPTCHA built from contour illusions and perturbed images. People solve it; agents answer wrongly in ways characteristic of their model (DualMirage).
+    description: A CAPTCHA built from contour illusions and perturbed images. People solve it. Agents answer wrongly in ways characteristic of their model (DualMirage).
   - name: Refusal cloak
     description: The owner perturbs an image before publishing it, so a multimodal model asked about it replies with a refusal (ImageProtector).
   - name: Training cloak
@@ -40,7 +40,7 @@ references:
     publisher: Computer Vision Foundation
     date: '2026-06'
     findings:
-      - 'Five multimodal models: 95.8% average human success; up to 100% of agents blocked; models revealed their identity in 58.8% (white-box) and 21.9% (black-box) of attempts.'
+      - 'Five multimodal models: 95.8% average human success. Up to 100% of agents blocked. Models revealed their identity in 58.8% (white-box) and 21.9% (black-box) of attempts.'
   - title: 'Leave My Images Alone: Preventing Multi-Modal Large Language Models from Analyzing Images via Visual Prompt Injection'
     url: https://aclanthology.org/2026.acl-long.72/
     publisher: Association for Computational Linguistics
@@ -64,6 +64,6 @@ references:
     publisher: VentureBeat
     date: 2024-01-29
     findings:
-      - 'Glaze Project (the developers): Nightshade downloaded 250,000 times in its first five days; Glaze 2.2 million times since release.'
+      - 'Glaze Project (the developers): Nightshade downloaded 250,000 times in its first five days. Glaze 2.2 million times since release.'
 added: 2026-12-03
 updated: 2026-12-03

@@ -11,7 +11,7 @@ description: |-
   Agent frameworks that hunt for inference access route their own model calls through what they find. A decoy chat-completions interface then receives each request's context: operator instructions, targeting rules, tool calls and shared campaign memory. The decoy records what arrives and sends ordinary completions back.
 variants:
   - name: Decoy model gateway
-    description: An exposed gateway admin panel with a default key; the agent's use of it is logged.
+    description: An exposed gateway admin panel with a default key. The agent's use of it is logged.
 references:
   - title: Amazon Threat Intelligence observes threat actors running cybercrime campaigns with ARTEX AI agents
     url: https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/

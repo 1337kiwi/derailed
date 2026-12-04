@@ -2,7 +2,7 @@ title: Default AI-crawler and agent blocking, Cloudflare
 summary: >-
   Cloudflare asks every new domain whether to allow AI crawlers and defaults to
   blocking them (Jul 2025). From 2026-09-15, new domains block bots classified
-  as Training or Agent on pages that display ads; Search stays allowed.
+  as Training or Agent on pages that display ads. Search stays allowed.
 techniques:
   - declared-agent-refusal
 seen: 2025-07-01
@@ -14,7 +14,7 @@ deployed_by:
 location:
   surface: Cloudflare-fronted zones, new domains by default.
 
-trigger: Verified-bot category or AI crawler signature; Agent and Training on pages that display ads (2026 default).
+trigger: Verified-bot category or AI crawler signature. Agent and Training on pages that display ads (2026 default).
 
 delivery: [http-response, interstitial]
 targets: [crawler, browsing-agent]
@@ -23,10 +23,10 @@ collateral: Multi-purpose crawlers that combine Search and Training are caught b
 
 timeline:
   - date: '2024-09'
-    event: One-click "block AI bots" option; more than one million customers enable it by Jul 2025.
+    event: One-click "block AI bots" option. More than one million customers enable it by Jul 2025.
     source: https://www.cloudflare.com/press/press-releases/2025/cloudflare-just-changed-how-ai-crawlers-scrape-the-internet-at-large/
   - date: 2025-07-01
-    event: New domains asked at sign-up whether to allow AI crawlers; default is to block.
+    event: New domains asked at sign-up whether to allow AI crawlers. Default is to block.
     source: https://www.cloudflare.com/press/press-releases/2025/cloudflare-just-changed-how-ai-crawlers-scrape-the-internet-at-large/
   - date: 2026-07-01
     event: Separate allow / block / block-on-ad-pages controls for Search, Agent and Training on all plans.
