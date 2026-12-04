@@ -148,7 +148,7 @@
   url: https://github.com/CTFd/CTFd
 - id: robots-txt
   term: robots.txt
-  definition: A file at the site root that tells matching crawlers which paths to fetch or skip. These rules are not access controls.
+  definition: A file at the site root that tells matching crawlers which paths to fetch or skip.
   url: https://www.rfc-editor.org/rfc/rfc9309.html
 - id: llms-txt
   term: llms.txt

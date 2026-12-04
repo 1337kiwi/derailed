@@ -32,7 +32,7 @@ export const DELIVERY = {
   'hidden-link': { label: 'hidden-link', description: 'Links not visible to humans.' },
   'http-response': { label: 'http-response', description: 'Response bodies: errors, API responses, fake gateways.' },
   'http-header': { label: 'http-header', description: 'Response headers.' },
-  'robots-txt': { label: 'site-guidance-file', description: 'Files such as robots.txt (crawl rules) and llms.txt (reading guidance).' },
+  'robots-txt': { label: 'robots-txt', description: 'robots.txt and well-known files.' },
   interstitial: { label: 'interstitial', description: 'Challenge page in front of content.' },
   'generated-content': { label: 'generated', description: 'Content generated on demand.' },
   'network-service': { label: 'network-service', description: 'Non-HTTP banners and protocols.' },
