@@ -39,6 +39,7 @@ const date = z.union([z.date(), z.string()]).transform((v, ctx): PDate => {
 
 const sourceShape = {
   title: z.string(),
+  lang: z.string().optional(), // Language of the title when it differs from the page.
   url: z.url(),
   publisher: z.string().optional(),
   date: date.optional(),

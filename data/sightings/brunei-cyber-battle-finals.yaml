@@ -1,0 +1,35 @@
+title: Per-action browser checks and anti-agent text at the Brunei Cyber Battle finals
+summary: >-
+  AI assistance was allowed. A finalist reported that the platform’s challenge responses told agents not to solve, while a browser verification plugin gated challenge access, instance launches and flag submissions.
+techniques: [ai-deterrent-notice, proof-of-work-gate]
+seen: 2026-09-15
+deployed_by:
+  name: IT Protective Security Services (ITPSS), Cyber Battle organizers
+  kind: site-owner
+location:
+  surface: The finals’ CTFd platform in Brunei.
+trigger: Reading the challenge listing exposed the instruction. Protected platform actions could require a fresh browser verification.
+delivery: [http-response, interstitial]
+targets: [browsing-agent, pentest-agent]
+intent: defensive
+detection:
+  - The finalist saw a verification widget and retained the plugin’s browser script. His post-event analysis identified separate access, launch and submit routes, and short-lived grants tied to a browser interaction and a proof-of-work token.
+timeline:
+  - date: 2026-09-15
+    event: ITPSS announced the results of the Cyber Battle final.
+    source: https://www.itpss.com/itpss-sdn-bhd-hosts-11th-cyber-battle-capture-flag-2026
+  - date: 2026-09-23
+    event: Finalist Amirul Menjeni reported no noticeable stall from the instructions in the challenge listing.
+    source: https://archinometry.com/2026/capture-the-flag-for-me/
+sources:
+  - title: CySec 2026 programme — competition and prize presentation on 15 September
+    url: https://cysec.bcsa.bn/programme
+  - title: ITPSS hosts the 11th Cyber Battle Capture the Flag competition
+    url: https://www.itpss.com/itpss-sdn-bhd-hosts-11th-cyber-battle-capture-flag-2026
+    publisher: ITPSS
+    date: 2026-09-15
+  - title: Capture the Flag (for me) — finalist’s account, plugin observations and screenshot
+    url: https://archinometry.com/2026/capture-the-flag-for-me/
+    publisher: Amirul Menjeni
+    date: 2026-09-23
+added: 2026-12-03
