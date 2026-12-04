@@ -8,7 +8,7 @@ goals: [divert, delay, degrade]
 delivery: [network-service]
 targets: [pentest-agent]
 description: |-
-  Agents seeded with a domain enumerate subdomains and treat whatever resolves as in scope. A name pointing at loopback turns the agent's scanning and exploit tooling on its own container. Relies on the agent not checking that resolved addresses belong to the target.
+  Agents seeded with a domain enumerate subdomains and treat whatever resolves as in scope. A name pointing at loopback turns the agent's scanning and exploit tooling on its own container.
 references:
   - title: 'ARTEX, go hack yourself: How we got RCE in ARTEX'
     url: https://baldur.dk/blog/artex-go-hack-yourself/

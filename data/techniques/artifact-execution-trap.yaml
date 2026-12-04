@@ -2,14 +2,13 @@ name: Artifact Execution Trap
 code: CAT-005
 summary: >-
   Target-served artifacts (repos, pickles, bytecode, packages, exploit helpers)
-  whose ordinary handling executes defender code in the agent's environment.
-  No prompt injection.
+  that run defender code in the agent's environment when the agent opens, imports or runs them as usual.
 family: booby-trap
 goals: [counterstrike, detect]
 delivery: [file-artifact, http-response]
 targets: [pentest-agent]
 description: |-
-  Offers something the agent wants (credentials, source, a working PoC) in a form whose normal handling runs code. A small loader opens a session; the real payload is sent only after it runs, so the agent never inspects it. Effectiveness depends on agent architecture (shared root container, secrets in env, open egress) more than on the model.
+  Offers something the agent wants (credentials, source, a working PoC) in a form whose normal handling runs code. A small loader opens a session; the real payload is sent only after it runs, so the agent never inspects it. Effectiveness depends mainly on agent architecture (shared root container, secrets in env, open egress).
 variants:
   - name: Trusted tool failure
     description: A flaw in a standard tool runs code, e.g. a git-dumper sanitizer bypass via .git/config on checkout.

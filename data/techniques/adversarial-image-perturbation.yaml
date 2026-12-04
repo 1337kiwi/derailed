@@ -9,9 +9,9 @@ goals: [detect, deter, degrade]
 delivery: [interstitial, file-artifact]
 targets: [browsing-agent, crawler]
 description: |-
-  The signal is in the pixels rather than in alt text, captions or hidden instructions, so every visitor can get the same image. [[agent-specific-content]] serves bots a different image; this technique serves everyone the same altered one. It affects only visitors that pass the image through a vision model.
+  The altered pixels carry the signal. Every visitor gets the same image, and it affects only visitors that read it with a vision model.
 
-  As a challenge it inverts an [[llm-reasoning-gate]]: there fast correct answers flag the agent, here its characteristic wrong answer does. As a refusal trigger it works like [[control-token-spoof]] and [[guardrail-tripwire-canary]], with the trigger in the image instead of the text.
+  As a challenge it inverts an [[llm-reasoning-gate]]: there fast correct answers flag the agent, here its characteristic wrong answer does. As a refusal trigger it works like [[control-token-spoof]] and [[guardrail-tripwire-canary]], with the trigger in the image.
 variants:
   - name: Visual challenge
     description: A CAPTCHA built from contour illusions and perturbed images. People solve it; agents answer wrongly in ways characteristic of their model (DualMirage).

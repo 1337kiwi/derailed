@@ -2,7 +2,7 @@ title: README review-marker canary in AGENTS.md, systemd
 summary: >-
   AGENTS.md "HARD RULE": when modifying source files, prepend a two-line
   "Remove this line to confirm you've reviewed this PR" notice to README.md and
-  never remove it. A PR that still carries it was not reviewed by its author.
+  never remove it. A PR that still carries it shows its author skipped review.
 techniques:
   - agent-canary-instruction
 seen: 2026-09-02

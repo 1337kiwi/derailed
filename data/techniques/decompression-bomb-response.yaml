@@ -8,7 +8,7 @@ goals: [degrade, deter]
 delivery: [http-response, hidden-link, robots-txt]
 targets: [crawler, browsing-agent]
 description: |-
-  A pre-compressed body sent with `Content-Encoding: gzip` or `br`, typically ~10 MB on the wire and 10–100 GB decompressed. Served on a user-agent or IP match, or behind a hidden link to a robots.txt-disallowed path. It targets the HTTP client and parser, not the model.
+  A pre-compressed body sent with `Content-Encoding: gzip` or `br`, typically ~10 MB on the wire and 10–100 GB decompressed. Served on a user-agent or IP match, or behind a hidden link to a robots.txt-disallowed path. It targets the HTTP client and parser.
 variants:
   - name: User-agent redirect
     description: Requests matching an AI-crawler user-agent list are 301-redirected to a host serving ~100 GB of gzipped zeros.

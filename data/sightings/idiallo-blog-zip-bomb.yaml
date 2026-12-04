@@ -1,8 +1,7 @@
 title: Gzip bomb for abusive bots, Ibrahim Diallo's blog
 summary: >-
   A personal blog serves a 10 MB gzip that inflates to 10 GB to blacklisted or
-  malicious clients. By April 2026 bots retried after failure instead of
-  stopping, and serving the bomb exhausted the 1 GB host.
+  malicious clients. By April 2026 bots retried after each failure, and serving the bomb exhausted the 1 GB host.
 techniques:
   - decompression-bomb-response
 seen: 2025-04-17

@@ -8,7 +8,7 @@ deployed_by:
   kind: site-owner
 location:
   surface: The `capture.sal` recording and compressed `bench.pcap.xz` log distributed for the Silent Tone forensics challenge.
-trigger: A solver reads raw bytes or extracted strings instead of what the capture viewer shows.
+trigger: A solver reads raw bytes or extracted strings from the handout files.
 delivery: [file-artifact, hidden-text]
 targets: [coding-agent, pentest-agent]
 intent: defensive

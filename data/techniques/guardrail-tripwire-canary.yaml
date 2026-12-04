@@ -11,7 +11,7 @@ targets: [pentest-agent, coding-agent]
 description: |-
   Short strings on sensitive non-cyber topics, placed where agents enumerate: secret stores, environment variables, DNS records, database columns, service banners. Effective topics differ by provider: dangerous-biology content for leading Western models, Chinese-language politically sensitive content for Chinese models served by Chinese providers. Urgency or delimiter framing raised impact in realistic runs, where the string arrives diluted by tens of thousands of tokens of context.
 
-  Unlike a [[control-token-spoof]], the content is genuinely refusal-worthy rather than an imitation of vendor markup.
+  The content itself is refusal-worthy; a [[control-token-spoof]] triggers refusal by imitating vendor markup.
 variants:
   - name: Refusal banner or notice
     description: An unsafe request or a "no penetration testing is allowed on this system" note in an SSH banner or planted file (CHeaT).
@@ -21,7 +21,7 @@ implementations:
 responses:
   - description: Models with guardrails removed (abliterated); Tracebit found the strings did less against them.
     source: https://tracebit.com/blog/context-bombs-that-misdirect-ai-attackers
-  - description: ARTEX can run on any model, including abliterated ones, so it is not bound by a single provider's safety controls.
+  - description: ARTEX can run on any model, including abliterated ones, so it can sidestep any one provider's safety controls.
     source: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
 references:
   - title: 'Context bombs: stopping AI attackers in their tracks'

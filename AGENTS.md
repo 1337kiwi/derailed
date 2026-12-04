@@ -44,6 +44,7 @@ A new or changed entry is merged when it is:
 
 - Pages lead with what they show, then the data. A technique page opens with its summary and tags, then the mechanism; index pages open with their tables. Data is sortable, filterable tables, key/value blocks, and tags that act as filters.
 - Copy is short. Titles are noun phrases. Guidance for contributors lives in CONTRIBUTING.md.
+- Copy states what a mechanism is and does. Contrast framing ("not X but Y", "rather than", "instead of", "unlike") is rewritten as a plain description, and a related technique is linked for what it does.
 - Theme: black `#000`, lime `#daf902`, lavender `#b9b6fe`, hack-back orange `#ff3600`, borders `#262626` / `#404040`; Clash Display headings, IBM Plex Mono and IBM Plex Sans text.
 - In Astro templates, inline links sit mid-line so the spaces around them survive the build.
 
