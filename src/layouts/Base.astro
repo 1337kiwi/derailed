@@ -235,11 +235,17 @@ const nav = [
 
   .filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 16px; }
   .filter label { font: 14px var(--mono); }
-  .filter input { font: 14px var(--mono); padding: 8px 10px; width: 260px; max-width: 100%; border: 1px solid var(--dim); background: var(--bg); color: var(--fg); margin-right: 10px; }
+  .filter input { font: 14px var(--mono); padding: 8px 10px; width: 200px; max-width: 100%; border: 1px solid var(--dim); background: var(--bg); color: var(--fg); margin-right: 10px; }
   .filter input:focus { border-color: var(--lime); }
-  .filter > .t { padding: 6px 9px; margin: 0; }
-  .filter .active { display: contents; }
-  .filter .active .t { padding: 6px 9px; margin: 0; }
+  .facet { display: inline-flex; align-items: stretch; border: 1px solid var(--dim); font: 12px var(--mono); }
+  .filter .facet span { display: flex; align-items: center; padding: 0 8px; color: var(--muted); border-right: 1px solid var(--dim); font: inherit; }
+  .facet select { appearance: none; font: inherit; color: var(--body); background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 8px center / 9px 6px; border: 0; padding: 7px 26px 7px 8px; field-sizing: content; min-width: 64px; max-width: 170px; text-overflow: ellipsis; cursor: pointer; }
+  .facet:hover, .facet:focus-within { border-color: var(--lime); }
+  .facet select:focus-visible { outline: none; }
+  .facet:has(select:focus-visible) { outline: 1px solid var(--lime); outline-offset: 2px; }
+  .facet.on { border-color: var(--lime); }
+  .facet.on span { border-right-color: var(--lime); color: var(--bg); background: var(--lime); }
+  .facet.on select { color: var(--fg); }
   .filter [data-count] { margin-left: 8px; color: var(--dim); font-size: 12px; }
 
   ul.refs { margin: 0; padding-left: 0; list-style: none; }
@@ -304,7 +310,13 @@ const nav = [
     table.kv, table.kv tbody, table.kv tr, table.kv th, table.kv td { display: block; width: auto; max-width: none; }
     table.kv tr { border-bottom: 1px solid var(--line); padding: 8px 0; }
     table.kv th, table.kv td { border: 0; padding: 2px 0; }
-    .filter input { width: 100%; margin: 0 0 4px; }
+    .filter { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .filter [data-count] { order: -1; justify-self: end; align-self: center; margin: 0; }
+    .filter > label:first-child { order: -2; }
+    .filter input { grid-column: 1 / -1; width: 100%; margin: 0 0 2px; font-size: 16px; }
+    .facet { min-width: 0; }
+    .filter .facet span { flex: none; padding: 0 7px; font-size: 11px; }
+    .facet select { flex: 1; min-width: 0; max-width: none; field-sizing: fixed; font-size: 16px; padding: 9px 24px 9px 8px; }
     #techniques { display: table; }
     #techniques th:nth-child(n+3):nth-child(-n+6), #techniques td:nth-child(n+3):nth-child(-n+6) { display: none; }
     #techniques th { white-space: normal; overflow-wrap: normal; }
