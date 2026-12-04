@@ -22,12 +22,12 @@ const ctx = await pageCtx();
   <p class="sub"><Fragment set:html={rich(d.summary, ctx)} /></p>
 
   <table class="kv">
-    <tr><th>family</th><td><Tag dim="family" value={d.family} /></td></tr>
-    <tr><th>goals</th><td>{d.goals.map((g) => <Tag dim="goal" value={g} />)}</td></tr>
-    <tr><th>delivery</th><td>{d.delivery.map((x) => <Tag dim="delivery" value={x} />)}</td></tr>
-    <tr><th>targets</th><td>{d.targets.map((x) => <Tag dim="target" value={x} />)}</td></tr>
+    <tr><th scope="row">family</th><td><Tag dim="family" value={d.family} /></td></tr>
+    <tr><th scope="row">goals</th><td>{d.goals.map((g) => <Tag dim="goal" value={g} />)}</td></tr>
+    <tr><th scope="row">delivery</th><td>{d.delivery.map((x) => <Tag dim="delivery" value={x} />)}</td></tr>
+    <tr><th scope="row">targets</th><td>{d.targets.map((x) => <Tag dim="target" value={x} />)}</td></tr>
     {d.implementations.length > 0 && (
-      <tr><th>implementations</th><td>{d.implementations.map((i, n) => <>{n > 0 && ', '}<a href={i.url}>{i.name}</a> <span class="muted">({i.kind})</span></>)}</td></tr>
+      <tr><th scope="row">implementations</th><td>{d.implementations.map((i, n) => <>{n > 0 && ', '}<a href={i.url}>{i.name}</a> <span class="muted">({i.kind})</span></>)}</td></tr>
     )}
   </table>
 
@@ -55,7 +55,7 @@ const ctx = await pageCtx();
   {d.variants.length > 0 && (
     <>
       <h2>variants</h2>
-      <table class="kv">{d.variants.map((v) => <tr><th>{v.name}</th><td><Fragment set:html={rich(v.description, ctx)} /></td></tr>)}</table>
+      <table class="kv">{d.variants.map((v) => <tr><th scope="row">{v.name}</th><td><Fragment set:html={rich(v.description, ctx)} /></td></tr>)}</table>
     </>
   )}
 
@@ -63,8 +63,9 @@ const ctx = await pageCtx();
     <>
       <h2>countermeasures</h2>
       <table>
+        <thead><tr><th scope="col">response</th><th scope="col">source</th></tr></thead>
         <tbody>
-          {d.responses.map((c) => <tr><td><Fragment set:html={rich(c.description, ctx)} /></td><td class="n">{c.source && <a href={c.source}>src</a>}</td></tr>)}
+          {d.responses.map((c, i) => <tr><td id={`response-${i}`}><Fragment set:html={rich(c.description, ctx)} /></td><td class="n">{c.source && <a href={c.source} aria-describedby={`response-${i}`}>src</a>}</td></tr>)}
         </tbody>
       </table>
     </>

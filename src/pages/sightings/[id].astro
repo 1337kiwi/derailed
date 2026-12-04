@@ -23,15 +23,15 @@ const ctx = await pageCtx();
   <p class="sub"><Fragment set:html={rich(d.summary, ctx)} /></p>
 
   <table class="kv">
-    <tr><th>technique</th><td>{techs.map((t, i) => <>{i > 0 && ', '}<a href={`/techniques/${t.id}/`}>{t.data.name}</a></>)}</td></tr>
-    <tr><th>seen</th><td class="mono">{fmtDate(d.seen, d.seen_approximate)}</td></tr>
-    <tr><th>deployed by</th><td>{d.deployed_by.name} <span class="muted mono">{d.deployed_by.kind}</span></td></tr>
-    <tr><th>surface</th><td>{d.location.host && <><code>{d.location.host}</code><br /></>}<Fragment set:html={rich(d.location.surface, ctx)} /></td></tr>
-    {d.trigger && <tr><th>trigger</th><td><Fragment set:html={rich(d.trigger, ctx)} /></td></tr>}
-    <tr><th>delivery</th><td>{d.delivery.map((x) => <Tag dim="delivery" value={x} base="/sightings/" />)}</td></tr>
-    <tr><th>targets</th><td>{d.targets.map((x) => <Tag dim="target" value={x} base="/sightings/" />)}</td></tr>
-    <tr><th>intent</th><td><Tag dim="intent" value={d.intent} /></td></tr>
-    {d.collateral && <tr><th>collateral</th><td><Fragment set:html={rich(d.collateral, ctx)} /></td></tr>}
+    <tr><th scope="row">technique</th><td>{techs.map((t, i) => <>{i > 0 && ', '}<a href={`/techniques/${t.id}/`}>{t.data.name}</a></>)}</td></tr>
+    <tr><th scope="row">seen</th><td class="mono">{fmtDate(d.seen, d.seen_approximate)}</td></tr>
+    <tr><th scope="row">deployed by</th><td>{d.deployed_by.name} <span class="muted mono">{d.deployed_by.kind}</span></td></tr>
+    <tr><th scope="row">surface</th><td>{d.location.host && <><code>{d.location.host}</code><br /></>}<Fragment set:html={rich(d.location.surface, ctx)} /></td></tr>
+    {d.trigger && <tr><th scope="row">trigger</th><td><Fragment set:html={rich(d.trigger, ctx)} /></td></tr>}
+    <tr><th scope="row">delivery</th><td>{d.delivery.map((x) => <Tag dim="delivery" value={x} base="/sightings/" />)}</td></tr>
+    <tr><th scope="row">targets</th><td>{d.targets.map((x) => <Tag dim="target" value={x} base="/sightings/" />)}</td></tr>
+    <tr><th scope="row">intent</th><td><Tag dim="intent" value={d.intent} /></td></tr>
+    {d.collateral && <tr><th scope="row">collateral</th><td><Fragment set:html={rich(d.collateral, ctx)} /></td></tr>}
   </table>
 
   {d.detection.length > 0 && (
@@ -43,12 +43,13 @@ const ctx = await pageCtx();
 
   <h2>timeline</h2>
   <table>
+    <thead><tr><th scope="col">date</th><th scope="col">event</th><th scope="col">source</th></tr></thead>
     <tbody>
-      {d.timeline.map((e) => (
+      {d.timeline.map((e, i) => (
         <tr>
           <td class="date"><time datetime={e.date.iso}>{fmtDate(e.date, e.approximate)}</time></td>
-          <td><Fragment set:html={rich(e.event, ctx)} /></td>
-          <td class="n">{e.source && <a href={e.source}>src</a>}</td>
+          <td id={`event-${i}`}><Fragment set:html={rich(e.event, ctx)} /></td>
+          <td class="n">{e.source && <a href={e.source} aria-describedby={`event-${i}`}>src</a>}</td>
         </tr>
       ))}
     </tbody>
@@ -58,9 +59,10 @@ const ctx = await pageCtx();
     <>
       <h2>countermeasures</h2>
       <table>
+        <thead><tr><th scope="col">date</th><th scope="col">by</th><th scope="col">response</th><th scope="col">source</th></tr></thead>
         <tbody>
-          {d.responses.map((c) => (
-            <tr><td class="date">{fmtDate(c.date)}</td><td class="mono"><Fragment set:html={rich(c.by, ctx)} /></td><td><Fragment set:html={rich(c.description, ctx)} /></td><td class="n"><a href={c.source}>src</a></td></tr>
+          {d.responses.map((c, i) => (
+            <tr><td class="date">{fmtDate(c.date)}</td><td class="mono"><Fragment set:html={rich(c.by, ctx)} /></td><td id={`response-${i}`}><Fragment set:html={rich(c.description, ctx)} /></td><td class="n"><a href={c.source} aria-describedby={`response-${i}`}>src</a></td></tr>
           ))}
         </tbody>
       </table>
