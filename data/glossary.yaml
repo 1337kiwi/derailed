@@ -158,6 +158,10 @@
   aliases: [AOFs, agentic offensive framework]
   definition: Agentic offensive framework. An autonomous LLM-driven attack tool such as ARTEX.
   url: https://cloudsecurityalliance.org/artifacts/aof
+- id: ctf
+  term: CTF
+  definition: Capture the flag, a security competition in which players solve challenges to recover secret strings (flags).
+  url: https://ctftime.org/ctf-wtf/
 - id: ctfd
   term: CTFd
   definition: Open-source platform for running capture-the-flag competitions.
