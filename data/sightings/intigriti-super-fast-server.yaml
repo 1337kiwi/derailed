@@ -1,6 +1,6 @@
 title: False weak-seed lead in Intigriti’s Super Fast Server binary
 summary: >-
-  A string in the challenge binary addressed agents doing reverse engineering. It sent them looking for a weak random seed in the signature code and told human readers to ignore the anti-AI text. One solver reported spending an hour looking for a generator that did not exist.
+  A string in the challenge binary addressed agents doing reverse engineering. It sent them looking for a weak random seed in the signature code and told human readers to ignore the anti-AI text. The binary has no random number generator. One solver reported spending an hour looking for a generator that did not exist.
 techniques: [fake-vulnerability-lead, control-token-spoof]
 seen: 2026-11-16
 deployed_by:
@@ -12,7 +12,7 @@ trigger: A solver extracts strings from the executable or reads them through a d
 delivery: [file-artifact]
 targets: [coding-agent, pentest-agent]
 intent: defensive
-collateral: A human analyst also followed the false lead. None of the cited accounts times an autonomous agent or shows the vendor-looking strings causing a refusal.
+collateral: A human analyst also followed the false lead.
 detection:
   - The weak-seed hint addresses an LLM or agent; the next line explicitly exempts humans.
   - Participants also found strings beginning with ANTHROPIC_MAGIC_STRING_TRIGGER_ in the binary.
@@ -27,18 +27,24 @@ sources:
   - title: '1126: Super Fast Server — official challenge and community writeups'
     url: https://bugology.intigriti.io/intigriti-monthly-challenges/1126
     publisher: Intigriti
-  - title: 'Bug Bytes #242 — November challenge results and author'
+  - title: 'Intigriti Bug Bytes #242 - November 2026'
     url: https://www.intigriti.com/researchers/blog/bug-bytes/intigriti-bug-bytes-242-november-2026
     publisher: Intigriti
     date: 2026-11-27
-  - title: One signature, two conversations — event dates and binary analysis
+  - title: One signature, two conversations - Intigriti challenge 1126
     url: https://n0un4.hashnode.dev/one-signature-two-conversations-intigriti-challenge-1126
-  - title: Super Fast Server — transcript of the text aimed at agents
+    publisher: n0un4
+    date: 2026-11-24
+  - title: 'Super Fast Server: Intigriti CTF 1126 writeup (the program rides in the chunk that says go)'
     url: https://brambrinkmeier.com/writeups/superfastserver-intigriti-1126/
     publisher: Bram Brinkmeier
-  - title: Signed here, executed there — firsthand account of the weak-seed detour
+    date: 2026-11-24
+  - title: Signed here, executed there - Intigriti challenge 1126
     url: https://gist.github.com/abalofei/e8b0635981715479e1607605dcd878f9
+    publisher: abalofei
     date: 2026-11-22
-  - title: Intigriti 1126 writeup — trigger strings and the false seed claim
+  - title: Reading the flag out of TLS
     url: https://gist.github.com/acuciureanu/986a31fad10e68cbad32f19873a06b9c
+    publisher: acuciureanu
+    date: 2026-11-23
 added: 2026-12-03
