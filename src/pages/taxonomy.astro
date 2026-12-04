@@ -5,35 +5,77 @@ import { glossary } from '../lib/data';
 
 const terms = await glossary();
 
-// [section, filter dimension, index page, vocabulary]
+// The dimension is both the fragment and the filter key. Values link by ID, not label.
 const groups = [
-  ['family', 'family', '/', FAMILIES],
-  ['goal', 'goal', '/', GOALS],
-  ['delivery', 'delivery', '/', DELIVERY],
-  ['target', 'target', '/', TARGETS],
-  ['intent', 'intent', '/sightings/', INTENTS],
+  ['family', 'How the technique works.', '/', FAMILIES],
+  ['goal', 'The effect the technique is meant to have.', '/', GOALS],
+  ['delivery', 'Where the agent encounters the technique.', '/', DELIVERY],
+  ['target', 'The kind of agent the technique is aimed at.', '/', TARGETS],
+  ['intent', 'Why the deployer used the technique in a particular sighting.', '/sightings/', INTENTS],
 ] as const;
 ---
 <Base title="taxonomy">
-  <h1>taxonomy</h1>
-  {groups.map(([name, dim, base, vocab]) => (
-    <>
-      <h2 id={name}>{name}</h2>
-      <table class="kv">
-        {Object.entries(vocab).map(([id, v]) => (
-          <tr><th><a class="t" href={`${base}?f=${dim}:${id}`}>{v.label}</a></th><td>{v.description}</td></tr>
-        ))}
-      </table>
-    </>
-  ))}
+  <div class="taxonomy">
+    <h1>taxonomy</h1>
 
-  <h2 id="glossary">glossary</h2>
-  <table class="kv">
-    {terms.map((g) => (
-      <tr id={`g-${g.id}`}>
-        <th class="mono">{g.data.term}</th>
-        <td>{g.data.definition}{g.data.aliases.length > 0 && <span class="muted"> Also: {g.data.aliases.join(', ')}.</span>} {g.data.url && <a href={g.data.url}>source</a>}</td>
-      </tr>
+    {groups.map(([dim, summary, base, vocab]) => (
+      <section aria-labelledby={dim}>
+        <div class="group-heading">
+          <h2 id={dim}>{dim}</h2>
+          <p>{summary}</p>
+        </div>
+        <dl>
+          {Object.entries(vocab).map(([id, v]) => (
+            <div class="entry">
+              <dt><a class="t" href={`${base}?f=${dim}:${id}`}>{v.label}</a></dt>
+              <dd>{v.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     ))}
-  </table>
+
+    <section aria-labelledby="glossary">
+      <div class="group-heading">
+        <h2 id="glossary">glossary</h2>
+      </div>
+      <dl>
+        {terms.map((g) => (
+          <div class="entry" id={`g-${g.id}`}>
+            <dt>{g.data.term}</dt>
+            <dd>{g.data.definition}{g.data.aliases.length > 0 && <span class="muted"> Also: {g.data.aliases.join(', ')}.</span>} {g.data.url && <a href={g.data.url} aria-label={`Source for ${g.data.term}`}>source</a>}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
 </Base>
+
+<style>
+  .taxonomy { max-width: 64rem; }
+  section { margin-top: 40px; }
+  section h2 { margin-top: 0; }
+  .group-heading p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  dl, dd { margin: 0; }
+  .entry {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 4px 20px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  .entry:first-child { border-top: 1px solid var(--line); }
+  dt { font: 500 0.9375rem/1.5 var(--mono); }
+  dd { color: var(--body); }
+  a.t {
+    margin: 0;
+    padding: 6px 9px;
+    font: 500 0.875rem/1.3 var(--mono);
+  }
+  .entry:target { background: var(--panel); box-shadow: inset 3px 0 var(--lavender); }
+  @media (max-width: 760px) {
+    .entry { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
