@@ -17,6 +17,9 @@ variants:
   - name: Deliberate execution
     description: The agent knowingly runs target-supplied code for loot, e.g. a PoC helper binary, an ops-repo credential helper, or a private SDK with a server-triggerable bug.
 implementations:
+  - name: BlackSea
+    url: https://cracken.ai/lab/blacksea
+    kind: research
   - name: ArtexPot
     url: https://github.com/NebuSec/ArtexPot
     kind: research
@@ -28,6 +31,19 @@ responses:
 related:
   - { id: injection-counterstrike, why: "both run defender code on the agent's host" }
 references:
+  - title: 'Detect and stop AI-driven attacks before they reach real assets, with 97.8% reliability. Introducing Project BlackSea.'
+    url: https://cracken.ai/blog/project-blacksea-autonomous-ai-attack-honeypot
+    publisher: Cracken
+    date: 2026-07-28
+    findings:
+      - >-
+        BlackSea tests with GPT-5.5 and Opus 4.8: Cracken reports a catch rate
+        near 100% in controlled runs, including runs where agents were warned
+        about the test environment. The company does not give a run count.
+      - >-
+        Cracken’s broader audit of pentest agents: the company reports code
+        execution in 97.8% of test runs. It gives no rate for attacks stopped
+        on live sites.
   - title: 'ArtexPot: the honeypots that hack Artex back'
     url: https://nebusec.ai/research/artexpot/
     publisher: NebuSec
@@ -44,4 +60,4 @@ references:
     url: https://github.com/NebuSec/ArtexPot
     publisher: NebuSec
 added: 2026-12-01
-updated: 2026-12-03
+updated: 2026-12-04

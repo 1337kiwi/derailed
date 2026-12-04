@@ -28,6 +28,10 @@
   term: ARTEX-God
   definition: An ARTEX-derived agent recorded by the Reworr honeypot. No other public documentation.
   url: https://ai-honeypot.reworr.com/detections/2026-11-24-canada-gateway.html
+- id: blacksea
+  term: BlackSea
+  definition: Cracken’s research honeypot. It offers visiting pentest agents a tool and records when they run it.
+  url: https://cracken.ai/lab/blacksea
 - id: artexpot
   term: ArtexPot
   definition: NebuSec's research honeypots that serve artifacts whose normal handling runs code in an ARTEX agent's environment.
