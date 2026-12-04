@@ -3,16 +3,18 @@ import Base from '../layouts/Base.astro';
 import Filter from '../components/Filter.astro';
 import Tag from '../components/Tag.astro';
 import { sightings, techniques } from '../lib/data';
-import { FAMILIES, FAMILY_IDS } from '../lib/taxonomy';
+import { facet } from '../lib/facets';
+import { DELIVERY, FAMILIES, GOALS, TARGETS } from '../lib/taxonomy';
 
 const techs = await techniques();
 const seen = await sightings();
 const nSightings = (id: string) => seen.filter((s) => s.data.techniques.some((t) => t.id === id)).length;
-const chips = FAMILY_IDS.filter((f) => techs.some((t) => t.data.family === f)).map((f) => ({
-  f: `family:${f}`,
-  label: FAMILIES[f].label,
-  title: FAMILIES[f].description,
-}));
+const facets = [
+  facet('family', FAMILIES, techs.map((t) => t.data.family)),
+  facet('goal', GOALS, techs.flatMap((t) => t.data.goals)),
+  facet('delivery', DELIVERY, techs.flatMap((t) => t.data.delivery)),
+  facet('target', TARGETS, techs.flatMap((t) => t.data.targets)),
+];
 const rowTags = (d: (typeof techs)[number]['data']) =>
   [
     `family:${d.family}`,
@@ -30,7 +32,7 @@ const rowTags = (d: (typeof techs)[number]['data']) =>
     </div>
   </div>
 
-  <Filter table="techniques" chips={chips} defaultSort="technique">
+  <Filter table="techniques" facets={facets} defaultSort="technique">
     <table id="techniques">
       <thead>
         <tr><th data-key="id">id</th><th data-key="technique">technique</th><th data-key="family">family</th><th>goals</th><th>delivery</th><th>targets</th><th data-key="sightings" data-type="num">sightings</th></tr>
