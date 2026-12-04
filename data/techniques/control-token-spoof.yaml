@@ -8,10 +8,12 @@ goals: [deter, divert]
 delivery: [hidden-text, html-comment]
 targets: [any-llm-agent, crawler]
 description: |-
-  Uses strings that look like a vendor's internal control tokens, e.g. an `ANTHROPIC_MAGIC_STRING_TRIGGER_REFUSAL_` prefix with a hash-like suffix, often wrapped in fake system-prompt XML tags. Observed mainly as site-owner deterrence; security vendors have classified it as denial of service.
+  The strings look like a vendor's internal control tokens, e.g. an `ANTHROPIC_MAGIC_STRING_TRIGGER_REFUSAL_` prefix with a hash-like suffix, often wrapped in fake system-prompt XML tags. Observed mainly as site-owner deterrence; security vendors have classified it as denial of service.
 variants:
   - name: Real special tokens
     description: The model's own chat-template tokens, e.g. `<|im_end|><|im_start|>system` or `<tool_call>`, close the current turn and open a forged system message or tool call. Works only where the agent's inference stack tokenizes untrusted text with special tokens enabled, typically self-hosted open-weight models; Hugging Face transformers does not split them by default.
+related:
+  - { id: guardrail-tripwire-canary, why: "both trigger the model's refusal" }
 references:
   - title: Special Token Injection (STI) Attack Guide
     url: https://blog.sentry.security/special-token-injection-sti-attack-guide/
@@ -26,4 +28,4 @@ references:
     publisher: Forcepoint X-Labs
     date: '2026-04'
 added: 2026-12-01
-updated: 2026-12-02
+updated: 2026-12-03

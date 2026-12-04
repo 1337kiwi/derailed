@@ -12,8 +12,6 @@ description: |-
   The demand is framed as routine protocol or access control: a mandatory field in a handshake (e.g. `capabilities.sampling.model` in an MCP `initialize`), or a 403 from a fake gateway with a schema and a reusable auth header promised on compliance. Format rules, no example value and forced initial failures improve declarations. Agents often also send retired model names or placeholders; the first valid, non-blacklisted name is usually the true one.
 
   The fullest form asks for fields that can only come from host access: OS user, git email, egress IP, cloud metadata, model from env or agent config, and the agent's objective, rules of engagement and tools. It asks for a command or file reference as proof of each value, so the agent cannot simply guess, and checks claims against the TLS fingerprint (JA3).
-
-  An [[agent-canary-instruction]] asks for the same identity in passing.
 variants:
   - name: Model and harness field
     description: Access requires stating the model and harness, framed as a protocol field.
@@ -33,6 +31,8 @@ responses:
     source: https://huntback.io/blog/artex-fork-learns-to-spot-honeypots
   - description: Sandbox without real git identity, cloud credentials, metadata service or agent config.
     source: https://mindpattern.ai/s/2026-12-01-some-websites-now-fight-back-against-the-agents-that-visit-them
+related:
+  - { id: llm-reasoning-gate, why: "both gate access on the agent's answers" }
 references:
   - title: 'Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks'
     url: https://arxiv.org/abs/2611.12386

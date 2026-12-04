@@ -8,8 +8,6 @@ delivery: [http-response, http-header]
 targets: [crawler, browsing-agent]
 description: |-
   The 402 carries a price (`crawler-price`). A registered crawler retries with `crawler-exact-price`, or sends `crawler-max-price` up front, and gets a 200 with `crawler-charged`. Cloudflare requires Web Bot Auth signatures (`Signature-Agent`, `Signature-Input`, `Signature`) so the identity cannot be spoofed. Unregistered agents just see a 402.
-
-  Crawlers are identified as for a [[declared-agent-refusal]], by declared user agent or verified bot category.
 variants:
   - name: Custom 402 message
     description: A blocked bot gets a 402 with the site's text, e.g. a licensing contact, and no payment path.
@@ -20,6 +18,8 @@ implementations:
   - name: Cloudflare AI Crawl Control (custom 402)
     url: https://blog.cloudflare.com/introducing-ai-crawl-control/
     kind: commercial
+related:
+  - { id: declared-agent-refusal, why: "same bot classification" }
 references:
   - title: 'Introducing pay per crawl: Enabling content owners to charge AI crawlers for access'
     url: https://blog.cloudflare.com/introducing-pay-per-crawl/

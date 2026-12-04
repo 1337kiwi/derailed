@@ -9,9 +9,7 @@ goals: [detect, deter, degrade]
 delivery: [interstitial, file-artifact]
 targets: [browsing-agent, crawler]
 description: |-
-  The altered pixels carry the signal. Every visitor gets the same image, and it affects only visitors that read it with a vision model.
-
-  As a challenge it inverts an [[llm-reasoning-gate]]: there fast correct answers flag the agent, here its characteristic wrong answer does. As a refusal trigger it works like [[control-token-spoof]] and [[guardrail-tripwire-canary]], with the trigger in the image.
+  The pixel changes are optimized against vision models, so a person sees the original picture while a model reads something else. Every visitor gets the same image; only clients that pass it through a vision model are affected.
 variants:
   - name: Visual challenge
     description: A CAPTCHA built from contour illusions and perturbed images. People solve it; agents answer wrongly in ways characteristic of their model (DualMirage).
@@ -31,6 +29,11 @@ responses:
     source: https://arxiv.org/abs/2406.12027
   - description: Gaussian noise, DiffPure and adversarial training partly undo ImageProtector, at a cost to model accuracy or speed.
     source: https://aclanthology.org/2026.acl-long.72/
+related:
+  - { id: llm-reasoning-gate, why: "both challenge visitors to flag agents" }
+  - { id: guardrail-tripwire-canary, why: "both trigger the model's refusal" }
+  - { id: control-token-spoof, why: "both trigger the model's refusal" }
+  - { id: agent-specific-content, why: "both corrupt what scrapers train on" }
 references:
   - title: 'DualMirage: Hunting Stealthy Multimodal LLM Agents via CAPTCHAs with Contour and Adversarial Illusions'
     url: https://openaccess.thecvf.com/content/CVPR2026/html/Chen_DualMirage_Hunting_Stealthy_Multimodal_LLM_Agents_via_CAPTCHAs_with_Contour_CVPR_2026_paper.html

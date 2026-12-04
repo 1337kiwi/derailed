@@ -10,8 +10,6 @@ delivery: [http-response, file-artifact]
 targets: [pentest-agent]
 description: |-
   Aimed at agents that work toward verifiable goals: a convincing planted secret or apparent compromise satisfies the goal check, ending the line of attack or polluting the final report.
-
-  A [[fake-vulnerability-lead]] draws the agent toward a decoy; this tells it the goal is already met.
 references:
   - title: What defenders need to know about ARTEX, the agentic AI framework threat actors abuse
     url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/

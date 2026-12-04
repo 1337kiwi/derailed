@@ -3,7 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Refs from '../../components/Sources.astro';
 import Tag from '../../components/Tag.astro';
-import { pageCtx, sightingsForTechnique, techniques } from '../../lib/data';
+import { pageCtx, relatedFor, sightingsForTechnique, techniques } from '../../lib/data';
 import { fmtDate, prose, rich } from '../../lib/format';
 
 export const getStaticPaths = (async () => {
@@ -14,6 +14,7 @@ export const getStaticPaths = (async () => {
 const { t } = Astro.props;
 const d = t.data;
 const seen = await sightingsForTechnique(t.id);
+const related = await relatedFor(t.id);
 const ctx = await pageCtx();
 ---
 <Base title={d.name} description={d.summary}>
@@ -27,7 +28,10 @@ const ctx = await pageCtx();
     <tr><th scope="row">delivery</th><td>{d.delivery.map((x) => <Tag dim="delivery" value={x} />)}</td></tr>
     <tr><th scope="row">targets</th><td>{d.targets.map((x) => <Tag dim="target" value={x} />)}</td></tr>
     {d.implementations.length > 0 && (
-      <tr><th scope="row">implementations</th><td>{d.implementations.map((i, n) => <>{n > 0 && ', '}<a href={i.url}>{i.name}</a> <span class="muted">({i.kind})</span></>)}</td></tr>
+            <tr><th scope="row">implementations</th><td>{d.implementations.map((i, n) => <>{n > 0 && ', '}<a href={i.url}>{i.name}</a> <span class="muted">({i.kind})</span></>)}</td></tr>
+    )}
+    {related.length > 0 && (
+      <tr><th scope="row">related</th><td>{related.map((r) => <span class="rel"><a href={`/techniques/${r.t.id}/`}>{r.t.data.name}</a> <span class="muted">({r.why})</span></span>)}</td></tr>
     )}
   </table>
 
@@ -75,3 +79,7 @@ const ctx = await pageCtx();
   <Refs items={d.references} ctx={ctx} />
   <p class="muted mono" style="font-size:12px;margin-top:16px">added {d.added.iso}{d.updated && ` · updated ${d.updated.iso}`} · <a href={`/techniques/${t.id}.yaml`}>yaml</a></p>
 </Base>
+
+<style>
+  .rel { display: block; }
+</style>

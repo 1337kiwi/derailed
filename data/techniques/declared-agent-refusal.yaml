@@ -9,8 +9,6 @@ delivery: [http-response, interstitial]
 targets: [crawler, browsing-agent]
 description: |-
   The block keys on what the client says it is: an AI user-agent token such as `GPTBot` or `ChatGPT-User`, or a CDN's category for a verified bot (Training, Agent, Search). Mostly set by CDN and WAF defaults. Usually a 403 or challenge page.
-
-  The same classification can also drive a [[crawler-payment-gate]] or a [[connection-tarpit]].
 variants:
   - name: Category block
     description: Block by declared purpose (Training, Agent or Search).

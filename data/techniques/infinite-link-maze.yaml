@@ -9,7 +9,7 @@ goals: [delay, degrade, detect]
 delivery: [hidden-link, generated-content, file-artifact, network-service]
 targets: [crawler, browsing-agent, pentest-agent]
 description: |-
-  Every generated page links to more generated pages. Variants slow responses to a byte drip or fill pages with Markov text to poison training data. Depth doubles as detection, since humans do not follow hidden links several levels deep.
+  Every generated page links to more generated pages. Variants slow responses to a byte drip or fill pages with Markov text to poison training data. Depth also identifies the client: people do not follow hidden links several levels deep.
 variants:
   - name: Endless stream
     description: A single URL that streams text and never completes.

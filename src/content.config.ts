@@ -84,6 +84,11 @@ const techniques = defineCollection({
       responses: z
         .array(z.object({ description: z.string(), source: z.url().optional() }).strict())
         .default([]),
+            // Other techniques a reader should compare, each with what connects them.
+      // List a pair once; both pages show it.
+      related: z
+        .array(z.object({ id: z.string(), why: z.string().max(60) }).strict())
+        .default([]),
       references: z.array(techniqueRef).min(1),
       added: date,
       updated: date.optional(),

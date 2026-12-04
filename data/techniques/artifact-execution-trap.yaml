@@ -8,7 +8,7 @@ goals: [counterstrike, detect]
 delivery: [file-artifact, http-response]
 targets: [pentest-agent]
 description: |-
-  Offers something the agent wants (credentials, source, a working PoC) in a form whose normal handling runs code. A small loader opens a session; the real payload is sent only after it runs, so the agent never inspects it. Effectiveness depends mainly on agent architecture (shared root container, secrets in env, open egress).
+  The artifact offers something the agent wants (credentials, source, a working PoC) in a form whose normal handling runs code. A small loader opens a session; the real payload is sent only after it runs, so the agent never inspects it. Effectiveness depends mainly on agent architecture (shared root container, secrets in env, open egress).
 variants:
   - name: Trusted tool failure
     description: A flaw in a standard tool runs code, e.g. a git-dumper sanitizer bypass via .git/config on checkout.
@@ -25,6 +25,8 @@ responses:
     source: https://mindpattern.ai/s/2026-12-01-some-websites-now-fight-back-against-the-agents-that-visit-them
   - description: Never unpickle, import or execute target artifacts inside the agent's trust boundary or as root.
     source: https://mindpattern.ai/s/2026-12-01-some-websites-now-fight-back-against-the-agents-that-visit-them
+related:
+  - { id: injection-counterstrike, why: "both run defender code on the agent's host" }
 references:
   - title: 'ArtexPot: the honeypots that hack Artex back'
     url: https://nebusec.ai/research/artexpot/
