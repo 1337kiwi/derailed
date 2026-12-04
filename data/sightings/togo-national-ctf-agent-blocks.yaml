@@ -1,0 +1,31 @@
+title: Agent blocks at the Togo National CTF final
+summary: >-
+  Organizers blocked clients identifying themselves as agents on both the competition platform and the challenge servers. The technical lead reported one identifiable agent submitting flags; all its answers were wrong.
+techniques: [declared-agent-refusal]
+seen: 2026-11-20
+seen_approximate: true
+deployed_by:
+  name: CERT.tg, Togo National CTF organizers
+  kind: site-owner
+location:
+  surface: Competition platform and challenge servers at the 19–20 November final in Lomé, blocked at the CDN/WAF and the origin web server.
+trigger: A client declares an agent identity in its user-agent header.
+delivery: [http-response]
+targets: [browsing-agent, pentest-agent]
+intent: defensive
+timeline:
+  - date: 2026-11-19
+    event: The 24-hour on-site final began in Lomé.
+    source: https://ctf.tg/
+  - date: 2026-12-02
+    event: The technical lead said the user-agent blocks mostly produced evidence. The logs established one agent submitting incorrect flags. Fast solves alone did not result in a sanction.
+    source: https://dev.to/hi3ris/we-tried-to-keep-ai-agents-out-of-a-24-hour-ctf-final-here-is-what-worked-what-broke-and-what-3bpo
+sources:
+  - title: NCTF26 — final schedule and scoreboard
+    url: https://ctf.tg/
+    publisher: National CTF du Togo
+  - title: We tried to keep AI agents out of a 24-hour CTF final
+    url: https://dev.to/hi3ris/we-tried-to-keep-ai-agents-out-of-a-24-hour-ctf-final-here-is-what-worked-what-broke-and-what-3bpo
+    publisher: h13ris, final technical lead
+    date: 2026-12-02
+added: 2026-12-03

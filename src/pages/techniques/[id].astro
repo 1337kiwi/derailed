@@ -5,7 +5,6 @@ import Refs from '../../components/Sources.astro';
 import Tag from '../../components/Tag.astro';
 import { pageCtx, sightingsForTechnique, techniques } from '../../lib/data';
 import { fmtDate, prose, rich } from '../../lib/format';
-import '../../styles/evidence.css';
 
 export const getStaticPaths = (async () => {
   const techs = await techniques();
@@ -23,12 +22,12 @@ const ctx = await pageCtx();
   <p class="sub"><Fragment set:html={rich(d.summary, ctx)} /></p>
 
   <table class="kv">
-    <tr><th>family</th><td><Tag dim="family" value={d.family} /></td></tr>
-    <tr><th>goals</th><td>{d.goals.map((g) => <Tag dim="goal" value={g} />)}</td></tr>
-    <tr><th>delivery</th><td>{d.delivery.map((x) => <Tag dim="delivery" value={x} />)}</td></tr>
-    <tr><th>targets</th><td>{d.targets.map((x) => <Tag dim="target" value={x} />)}</td></tr>
+    <tr><th scope="row">family</th><td><Tag dim="family" value={d.family} /></td></tr>
+    <tr><th scope="row">goals</th><td>{d.goals.map((g) => <Tag dim="goal" value={g} />)}</td></tr>
+    <tr><th scope="row">delivery</th><td>{d.delivery.map((x) => <Tag dim="delivery" value={x} />)}</td></tr>
+    <tr><th scope="row">targets</th><td>{d.targets.map((x) => <Tag dim="target" value={x} />)}</td></tr>
     {d.implementations.length > 0 && (
-      <tr><th>implementations</th><td>{d.implementations.map((i, n) => <>{n > 0 && ', '}<a href={i.url}>{i.name}</a> <span class="muted">({i.kind})</span></>)}</td></tr>
+      <tr><th scope="row">implementations</th><td>{d.implementations.map((i, n) => <>{n > 0 && ', '}<a href={i.url}>{i.name}</a> <span class="muted">({i.kind})</span></>)}</td></tr>
     )}
   </table>
 
@@ -37,15 +36,15 @@ const ctx = await pageCtx();
 
   <h2 id="sightings">sightings <span class="n">{seen.length}</span></h2>
   {seen.length === 0 ? <p class="muted mono">none</p> : (
-    <table class="evidence" aria-labelledby="sightings">
-      <thead><tr><th>seen</th><th>sighting</th><th>deployed by</th><th>intent</th></tr></thead>
-      <tbody>
+    <table class="evidence" role="table" aria-labelledby="sightings">
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">seen</th><th scope="col" role="columnheader">sighting</th><th scope="col" role="columnheader">deployed by</th><th scope="col" role="columnheader">intent</th></tr></thead>
+      <tbody role="rowgroup">
         {seen.map((s) => (
-          <tr>
-            <td class="date">{fmtDate(s.data.seen, s.data.seen_approximate)}</td>
-            <td class="entry-name"><a href={`/sightings/${s.id}/`}>{s.data.title}</a></td>
-            <td><span class="field-label" aria-hidden="true">Deployed by: </span>{s.data.deployed_by.name}</td>
-            <td><span class="field-label" aria-hidden="true">Intent: </span><Tag dim="intent" value={s.data.intent} /></td>
+          <tr role="row">
+            <td role="cell" class="date">{fmtDate(s.data.seen, s.data.seen_approximate)}</td>
+            <td role="cell" class="entry-name"><a href={`/sightings/${s.id}/`}>{s.data.title}</a></td>
+            <td role="cell"><span class="field-label" aria-hidden="true">Deployed by: </span>{s.data.deployed_by.name}</td>
+            <td role="cell"><span class="field-label" aria-hidden="true">Intent: </span><Tag dim="intent" value={s.data.intent} /></td>
           </tr>
         ))}
       </tbody>
@@ -56,7 +55,7 @@ const ctx = await pageCtx();
   {d.variants.length > 0 && (
     <>
       <h2>variants</h2>
-      <table class="kv">{d.variants.map((v) => <tr><th>{v.name}</th><td><Fragment set:html={rich(v.description, ctx)} /></td></tr>)}</table>
+      <table class="kv">{d.variants.map((v) => <tr><th scope="row">{v.name}</th><td><Fragment set:html={rich(v.description, ctx)} /></td></tr>)}</table>
     </>
   )}
 
@@ -64,8 +63,9 @@ const ctx = await pageCtx();
     <>
       <h2>countermeasures</h2>
       <table>
+        <thead><tr><th scope="col">response</th><th scope="col">source</th></tr></thead>
         <tbody>
-          {d.responses.map((c) => <tr><td><Fragment set:html={rich(c.description, ctx)} /></td><td class="n">{c.source && <a href={c.source}>src</a>}</td></tr>)}
+          {d.responses.map((c, i) => <tr><td id={`response-${i}`}><Fragment set:html={rich(c.description, ctx)} /></td><td class="n">{c.source && <a href={c.source} aria-describedby={`response-${i}`}>src</a>}</td></tr>)}
         </tbody>
       </table>
     </>
