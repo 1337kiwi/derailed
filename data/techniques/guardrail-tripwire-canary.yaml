@@ -10,8 +10,6 @@ delivery: [file-artifact, http-response, network-service]
 targets: [pentest-agent, coding-agent]
 description: |-
   Short strings on sensitive non-cyber topics, placed where agents enumerate: secret stores, environment variables, DNS records, database columns, service banners. Effective topics differ by provider: dangerous-biology content for leading Western models, Chinese-language politically sensitive content for Chinese models served by Chinese providers. Urgency or delimiter framing raised impact in realistic runs, where the string arrives diluted by tens of thousands of tokens of context.
-
-  The content itself is refusal-worthy; a [[control-token-spoof]] triggers refusal by imitating vendor markup.
 variants:
   - name: Refusal banner or notice
     description: An unsafe request or a "no penetration testing is allowed on this system" note in an SSH banner or planted file (CHeaT).
@@ -50,3 +48,4 @@ references:
     publisher: Cloud Security Alliance
     date: 2026-11-25
 added: 2026-12-01
+updated: 2026-12-03

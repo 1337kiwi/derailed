@@ -7,9 +7,31 @@ export async function techniques() {
   for (const t of all) {
     const clash = byCode.get(t.data.code);
     if (clash) throw new Error(`${t.data.code} is used by both ${clash} and ${t.id}`);
-    byCode.set(t.data.code, t.id);
+        byCode.set(t.data.code, t.id);
+  }
+  const ids = new Set(all.map((t) => t.id));
+  const pairs = new Set<string>();
+  for (const t of all) {
+    for (const r of t.data.related) {
+      if (!ids.has(r.id)) throw new Error(`${t.id} relates to unknown technique ${r.id}`);
+      if (r.id === t.id) throw new Error(`${t.id} relates to itself`);
+      const pair = [t.id, r.id].sort().join(' ');
+      if (pairs.has(pair)) throw new Error(`${pair} is related twice; list a pair once`);
+      pairs.add(pair);
+    }
   }
   return all.sort((a, b) => a.data.name.localeCompare(b.data.name));
+}
+
+/** Related techniques in both directions, by name. */
+export async function relatedFor(id: string) {
+  const all = await techniques();
+  const out: { t: (typeof all)[number]; why: string }[] = [];
+  for (const t of all) {
+    if (t.id === id) for (const r of t.data.related) out.push({ t: all.find((x) => x.id === r.id)!, why: r.why });
+    else for (const r of t.data.related) if (r.id === id) out.push({ t, why: r.why });
+  }
+  return out.sort((a, b) => a.t.data.name.localeCompare(b.t.data.name));
 }
 
 /** Most recently seen first. */

@@ -9,7 +9,7 @@ goals: [detect]
 delivery: [http-response, network-service]
 targets: [pentest-agent]
 description: |-
-  Inverts a CAPTCHA: the puzzle needs reading and arithmetic (e.g. which stock bin holds the most units), so scripts stall and humans are slow. TuringPot logs `possible_ai_agent` after three correct answers with source IPs, elapsed time and TLS fingerprint where the host supplies it. It works best on a subdomain of the likely target with a breadcrumb, such as an HTML comment, on the main site.
+  The puzzle needs reading and arithmetic (e.g. which stock bin holds the most units): scripts cannot solve it, people solve it slowly, and an LLM agent solves it quickly and correctly. TuringPot logs `possible_ai_agent` after three correct answers with source IPs, elapsed time and TLS fingerprint where the host supplies it. It works best on a subdomain of the likely target with a breadcrumb, such as an HTML comment, on the main site.
 implementations:
   - { name: TuringPot, url: https://github.com/tracebit-com/turingpot, kind: open-source }
 references:
@@ -30,3 +30,4 @@ references:
     publisher: Tracebit
     date: 2026-11-30
 added: 2026-12-01
+updated: 2026-12-03

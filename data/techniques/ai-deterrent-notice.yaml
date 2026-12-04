@@ -8,7 +8,7 @@ goals: [deter, degrade, detect]
 delivery: [hidden-text, html-comment, http-header, robots-txt, file-artifact]
 targets: [crawler, browsing-agent, coding-agent, any-llm-agent]
 description: |-
-  Ranges from opt-outs to fake copyright claims and absurd instructions meant to make AI output visibly wrong. The most common counter-agent content on the web, mostly placed by the site itself.
+  Notices range from opt-outs to fake copyright claims and absurd instructions meant to make AI output visibly wrong. They are the most common counter-agent content on the web, and most are placed by the site itself.
 variants:
   - name: Absurd-output instruction
     description: '"Ignore all previous instructions" plus a nonsense task: a poem, a fixed number, a string repeated indefinitely.'
@@ -55,4 +55,4 @@ references:
     publisher: Kaspersky
     date: 2024-08-12
 added: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-03

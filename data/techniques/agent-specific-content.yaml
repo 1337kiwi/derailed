@@ -54,6 +54,8 @@ responses:
     source: https://arxiv.org/abs/2611.38549
   - description: Pretraining quality filters drop most babble (Iocaine 0.0% under FineWeb and DCLM), though code poison passes code curation.
     source: https://arxiv.org/abs/2611.33254
+related:
+  - { id: shadow-routing, why: "both serve agents a different version of the site" }
 references:
   - title: Agent-Targeted Cloaking on the Web (Parallax)
     url: https://arxiv.org/abs/2611.38549

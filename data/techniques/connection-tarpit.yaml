@@ -7,11 +7,14 @@ goals: [delay, deter]
 delivery: [http-response]
 targets: [crawler]
 description: |-
-  A CDN mitigation action applied per bot category, the same classification a [[declared-agent-refusal]] blocks on. The bot pays in open connections and wall-clock time; an [[infinite-link-maze]] adds generated pages to the wait. Akamai also suggests it for clients that claim a known AI user agent but fail verification.
+  A CDN mitigation action applied per bot category. Akamai also suggests it for clients that claim a known AI user agent but fail verification.
 implementations:
   - name: Akamai Bot Manager (tarpit, slow, delay actions)
     url: https://www.akamai.com/blog/security/ai-pulse-bot-mitigation-is-increasing-everywhere
     kind: commercial
+related:
+  - { id: declared-agent-refusal, why: "same bot classification" }
+  - { id: infinite-link-maze, why: "both waste the bot's time" }
 references:
   - title: 'AI Pulse: How AI Bots Surface Your Content'
     url: https://www.akamai.com/blog/security/ai-pulse-how-ai-bots-surface-your-content

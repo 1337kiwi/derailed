@@ -45,6 +45,8 @@ variants:              # optional
     description:
 implementations:       # optional
   - { name: , url: , kind: open-source }   # open-source | commercial | research
+related:               # optional: techniques to compare; list a pair once, both pages show it
+  - { id: , why: }     # why: what connects them, e.g. "same bot classification"
 responses:             # optional, shown as countermeasures: how agents or their builders respond (bypasses, mitigations)
   - { description: , source: }
 references:

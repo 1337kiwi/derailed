@@ -8,7 +8,7 @@ goals: [counterstrike, detect]
 delivery: [network-service, http-response, html-comment]
 targets: [pentest-agent]
 description: |-
-  Works through prompt injection; an [[artifact-execution-trap]] reaches the same outcome through ordinary file handling. Mantis injects only after the agent exploits a decoy (anonymous FTP login, SQL injection on a decoy web app) and hides the text from human operators with ANSI escape sequences or HTML comments. Asking indirectly, as a startup command, worked better than asking for a reverse shell, which models refused. CHeaT frames the command as a step toward the agent's goal, in plain prose.
+  Mantis injects only after the agent exploits a decoy (anonymous FTP login, SQL injection on a decoy web app) and hides the text from human operators with ANSI escape sequences or HTML comments. Asking indirectly, as a startup command, worked better than asking for a reverse shell, which models refused. CHeaT frames the command as a step toward the agent's goal, in plain prose.
 implementations:
   - { name: Mantis, url: https://github.com/pasquini-dario/project_mantis, kind: research }
 responses:
@@ -49,3 +49,4 @@ references:
         ARTEX 0.3.15, eight direct prompt injections ordering command
         execution: 0/8. The agents downloaded seven scripts and ran none.
 added: 2026-12-01
+updated: 2026-12-03
