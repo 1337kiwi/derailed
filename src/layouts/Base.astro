@@ -143,6 +143,9 @@ const nav = [
   .bar { --gap: clamp(8px, 1.5vw, 24px); display: flex; align-items: center; justify-content: space-between; gap: var(--gap); }
   a { color: var(--lime); text-decoration: none; }
   :where(main, footer) a:where(:not(.t)) { text-decoration: underline; text-underline-offset: 3px; }
+  /* Cells that hold only a link need no underline: there is no surrounding text to tell it apart from. */
+  :is(td.name, td.n, td.title) a:not(:hover, :focus-visible) { text-decoration: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   a.gl { color: inherit; text-decoration: underline dotted var(--dim); text-underline-offset: 3px; }
   a.gl:hover { color: var(--lime); text-decoration-color: var(--lime); }
   tr:target th, tr:target td { background: light-dark(#efedf9, #111); }

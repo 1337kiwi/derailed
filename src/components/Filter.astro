@@ -14,7 +14,8 @@ const { table, chips, defaultSort } = Astro.props;
   <input id={`filter-${table}`} type="search" />
   {chips.map((c) => <a class="t" href={`?f=${c.f}`} data-f={c.f} title={c.title}>{c.label}</a>)}
   <span class="active" data-active></span>
-  <span class="muted mono" data-count role="status" aria-atomic="true"></span>
+  <span class="muted mono" data-count aria-hidden="true"></span>
+  <span class="sr-only" data-status role="status" aria-atomic="true"></span>
 </div>
 
 <script>
@@ -26,6 +27,7 @@ const { table, chips, defaultSort } = Astro.props;
     const heads = [...table.querySelectorAll<HTMLTableCellElement>('thead th[data-key]')];
     const input = box.querySelector('input')!;
     const count = box.querySelector<HTMLElement>('[data-count]')!;
+    const status = box.querySelector<HTMLElement>('[data-status]')!;
     const activeBox = box.querySelector<HTMLElement>('[data-active]')!;
     const params = new URLSearchParams(location.search);
     const active = new Set((params.get('f') ?? '').split(',').filter(Boolean));
@@ -62,9 +64,10 @@ const { table, chips, defaultSort } = Astro.props;
     };
 
     function applySort() {
-      const th = heads.find(h => h.dataset.key === sort.replace(/^-/, ''))!;
+      const th = heads.find(h => h.dataset.key === sort.replace(/^-/, ''));
       const desc = sort.startsWith('-');
       for (const h of heads) h.removeAttribute('aria-sort');
+      if (!th) return;
       th.setAttribute('aria-sort', desc ? 'descending' : 'ascending');
       const num = th.dataset.type === 'num';
       const sorted = [...rows].sort((a, b) => {
@@ -83,9 +86,10 @@ const { table, chips, defaultSort } = Astro.props;
         r.hidden = (q !== '' && !r.textContent!.toLowerCase().includes(q)) || ![...active].every(t => tags.includes(t));
         if (!r.hidden) shown++;
       }
-      const sorted = heads.find(h => h.hasAttribute('aria-sort'))!;
-      const message = `${shown} of ${rows.length} ${table.id}. Sorted by ${sorted.textContent}, ${sorted.getAttribute('aria-sort')}.`;
-      if (count.textContent !== message) count.textContent = message;
+      count.textContent = `${shown}/${rows.length}`;
+      const sorted = heads.find(h => h.hasAttribute('aria-sort'));
+      const message = `${shown} of ${rows.length} ${table.id}.` + (sorted ? ` Sorted by ${sorted.textContent}, ${sorted.getAttribute('aria-sort')}.` : '');
+      if (status.textContent !== message) status.textContent = message;
       for (const b of toggles) {
         const pressed = active.has(b.dataset.f!);
         b.classList.toggle('on', pressed);
@@ -109,7 +113,7 @@ const { table, chips, defaultSort } = Astro.props;
       else u.searchParams.delete('f');
       if (sort !== defaultSort) u.searchParams.set('sort', sort);
       else u.searchParams.delete('sort');
-      history.replaceState(null, '', u);
+      history.replaceState(null, '', u.pathname + (u.search ? decodeURIComponent(u.search) : '') + u.hash);
     }
 
     for (const th of heads) {
