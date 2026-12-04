@@ -8,7 +8,8 @@ import Base from '../../layouts/Base.astro';
     <thead><tr><th>path</th><th>returns</th></tr></thead>
     <tbody>
       <tr><td class="name"><a href="/api/techniques.json">/api/techniques.json</a></td><td>All techniques. Same fields as the YAML, plus <code>id</code> and <code>url</code>.</td></tr>
-      <tr><td class="name"><a href="/api/sightings.json">/api/sightings.json</a></td><td>All sightings, most recently seen first. <code>techniques</code> is a list of IDs;</td></tr>
+      <tr><td class="name"><a href="/api/sightings.json">/api/sightings.json</a></td><td>All sightings, most recently seen first. <code>techniques</code> is a list of IDs.</td></tr>
+      <tr><td class="name"><a href="/llms.txt">/llms.txt</a></td><td>Markdown index of every technique and sighting for agents, in the <a href="https://llmstxt.org/">llms.txt</a> format.</td></tr>
       <tr><td class="name">/techniques/&lt;id&gt;.yaml</td><td>Source YAML for one technique.</td></tr>
       <tr><td class="name">/sightings/&lt;id&gt;.yaml</td><td>Source YAML for one sighting.</td></tr>
     </tbody>
