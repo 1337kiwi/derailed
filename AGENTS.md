@@ -36,7 +36,7 @@ A new or changed entry is merged when it is:
 - **Researched.** Every source exists and says what the entry says it does, with a matching date. The best-known real deployments of the mechanism are covered, and known bypasses are recorded as `responses`.
 - **Deduplicated.** No technique, variant, reference, finding or glossary term repeats one already in the catalog. Overlapping techniques are linked with `[[technique-id]]`.
 - **Worth including.** It adds a mechanism, deployment or result the catalog lacks. Toolkits, methods and background that no deployer uses stay out.
-- **In scope.** It meets the definitions above and the scope in CONTRIBUTING.md. An attack on users or models stays out even when described as a defence, unless a source shows it deployed against visiting agents.
+- **In scope.** It meets the definitions above and "What counts" in CONTRIBUTING.md. An attack on users or models stays out even when described as a defence, unless a source shows it deployed against visiting agents.
 - **Transferable.** A CTF or other competition counts only for techniques that would work the same way on a real site, service or file. Puzzle mechanics, such as decoy flags inside a challenge's own logic, stay out.
 - **Framed as above.** The deployer defends its own systems, agents and their builders are neutral, and no named party is cast as an attacker beyond what its sources show.
 
