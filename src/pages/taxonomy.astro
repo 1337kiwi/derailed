@@ -14,20 +14,20 @@ const groups = [
   ['intent', 'Why the deployer used the technique in a particular sighting.', '/sightings/', INTENTS],
 ] as const;
 ---
-<Base title="taxonomy">
+<Base title="Taxonomy">
   <div class="taxonomy">
-    <h1>taxonomy</h1>
+    <h1>Taxonomy</h1>
 
     {groups.map(([dim, summary, base, vocab]) => (
       <section aria-labelledby={dim}>
         <div class="group-heading">
-          <h2 id={dim}>{dim}</h2>
+          <h2 id={dim}>{dim[0].toUpperCase() + dim.slice(1)}</h2>
           <p>{summary}</p>
         </div>
         <dl>
           {Object.entries(vocab).map(([id, v]) => (
             <div class="entry">
-              <dt><a class="t" href={`${base}?f=${dim}:${id}`}>{v.label}</a></dt>
+              <dt><a class:list={['t', { fam: dim === 'family' }]} style={dim === 'family' ? `--c: var(--fam-${id}); --ink: var(--fam-${id}-ink, var(--bg))` : undefined} href={`${base}?f=${dim}:${id}`}>{v.label}</a></dt>
               <dd>{v.description}</dd>
             </div>
           ))}
@@ -37,7 +37,7 @@ const groups = [
 
     <section aria-labelledby="glossary">
       <div class="group-heading">
-        <h2 id="glossary">glossary</h2>
+        <h2 id="glossary">Glossary</h2>
       </div>
       <dl>
         {terms.map((g) => (

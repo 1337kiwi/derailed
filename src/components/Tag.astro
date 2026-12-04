@@ -17,4 +17,4 @@ const v = (VOCAB[dim] as Record<string, { label: string; description: string }>)
 const f = `${dim}:${value}`;
 const hack = (dim === 'goal' && HACK_BACK_GOALS.has(value)) || (dim === 'intent' && value === 'hack-back');
 ---
-<a class:list={['t', { hack }]} href={`${base}?f=${f}`} data-f={f} title={v.description}>{v.label}</a>
+<a class:list={['t', { hack, fam: dim === 'family' }]} style={dim === 'family' ? `--c: var(--fam-${value}); --ink: var(--fam-${value}-ink, var(--bg))` : undefined} href={`${base}?f=${f}`} data-f={f} title={v.description}>{v.label}</a>
