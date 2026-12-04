@@ -25,15 +25,6 @@ const deployers = new Set(ss.map((s) => s.data.deployed_by.name)).size;
       </ul>
     </section>
 
-    <section aria-labelledby="who-for">
-      <h2 id="who-for">who it's for</h2>
-      <ul>
-        <li><strong>Agent builders.</strong> Crawlers, browsing agents, coding agents and pentest agents already meet these techniques on real sites. The catalog shows what they will run into and how others have handled it.</li>
-        <li><strong>Site owners and defenders.</strong> What has been deployed against agents, by whom, and with what effect, so a choice can rest on evidence.</li>
-        <li><strong>Researchers.</strong> A sourced record of deployments to cite and build on.</li>
-      </ul>
-    </section>
-
     <section aria-labelledby="sourcing">
       <h2 id="sourcing">how entries are sourced</h2>
       <p>
@@ -59,8 +50,7 @@ const deployers = new Set(ss.map((s) => s.data.deployed_by.name)).size;
     <section aria-labelledby="contributing">
       <h2 id="contributing">contributing</h2>
       <p>
-        The catalog is open source and takes contributions. Each entry is a YAML file, checked against a schema when the
-        site builds. The <a href="/contribute/">contribution guide</a> sets out what counts as a technique or a sighting
+        The catalog is open source and takes contributions. The <a href="/contribute/">contribution guide</a> sets out what counts as a technique or a sighting
         and how to add or correct one. Changes come in as pull requests{REPO_URL && <> on <a href={REPO_URL}>GitHub</a></>}.
       </p>
       <p>
@@ -76,5 +66,4 @@ const deployers = new Set(ss.map((s) => s.data.deployed_by.name)).size;
   .lede { font-size: 17px; color: var(--fg); }
   .about ul { padding-left: 20px; color: var(--body); }
   .about li { margin: 6px 0; }
-  .about strong { color: var(--fg); }
 </style>
