@@ -55,6 +55,8 @@ const { table, chips, defaultSort } = Astro.props;
       return b;
     }
     const labels = new Map<string, string>();
+    // Filters with a button in the bar already show their state there, so they get no removable chip.
+    const inBar = new Set([...box.querySelectorAll<HTMLAnchorElement>('a[data-f]')].map(a => a.dataset.f!));
     const toggles = [box, table].flatMap(root => [...root.querySelectorAll<HTMLAnchorElement>('a[data-f]')]).map(a => {
       const f = a.dataset.f!;
       const label = a.textContent!;
@@ -108,7 +110,7 @@ const { table, chips, defaultSort } = Astro.props;
         b.classList.toggle('on', pressed);
         b.setAttribute('aria-pressed', String(pressed));
       }
-      activeBox.replaceChildren(...[...active].map(f => {
+      activeBox.replaceChildren(...[...active].filter(f => !inBar.has(f)).map(f => {
         const label = labels.get(f) ?? f.split(':').slice(1).join(':');
         const name = `${f.split(':')[0]}: ${label}`;
         const remove = button(`${name} ×`);
