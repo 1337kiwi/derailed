@@ -1,0 +1,31 @@
+title: Purdue Zero-Day CTF refusal bait and decoy flags
+summary: >-
+  A challenge author hid malware-related wording to trigger refusals, planted flags recognizable in submission logs and included instructions asking agents to identify themselves. Organizers asked flagged players to explain their solves rather than treating a submission as proof of AI use.
+techniques: [guardrail-tripwire-canary, fake-objective-success, agent-canary-instruction]
+seen: 2026-10-18
+deployed_by:
+  name: Purdue National Security & Defense Society and Women in Cybersecurity, Purdue chapter
+  kind: site-owner
+location:
+  surface: Challenges at the joint Zero-Day capture-the-flag event in West Lafayette, Indiana.
+trigger: An agent reads hidden challenge text, or a player submits a planted flag.
+delivery: [hidden-text]
+targets: [any-llm-agent]
+intent: defensive
+collateral: The author says the checks could flag experienced human players; flagged players were questioned before any warning.
+timeline:
+  - date: 2026-10-18
+    event: The two Purdue clubs held the joint competition on their online challenge platform.
+    source: https://www.boilerlink.purdue.edu/event/12898852
+  - date: 2026-10-26
+    event: Challenge author Yegor K. said the hidden wording often caused refusals. Organizers questioned flagged players and issued formal warnings, but disqualified no one.
+    source: https://www.linkedin.com/posts/yegorkryvenka_as-ai-continues-to-change-how-ctfs-are-played-activity-7520497636672712705-kSno
+sources:
+  - title: WiCys x NSDS CTF — event listing
+    url: https://www.boilerlink.purdue.edu/event/12898852
+    publisher: Purdue University
+  - title: Firsthand account of the Zero-Day CTF anti-agent measures
+    url: https://www.linkedin.com/posts/yegorkryvenka_as-ai-continues-to-change-how-ctfs-are-played-activity-7520497636672712705-kSno
+    publisher: Yegor K.
+    date: 2026-10-26
+added: 2026-12-03
