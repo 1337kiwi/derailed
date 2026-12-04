@@ -87,6 +87,7 @@ const { table, facets, defaultSort } = Astro.props;
       const b = button(a.textContent!);
       b.className = a.className;
       b.title = a.title;
+      if (a.style.cssText) b.style.cssText = a.style.cssText;
       b.dataset.f = f;
       a.replaceWith(b);
       b.addEventListener('click', () => {
@@ -137,6 +138,10 @@ const { table, facets, defaultSort } = Astro.props;
       for (const sel of selects) {
         sel.value = active.get(sel.dataset.dim!) ?? '';
         sel.parentElement!.classList.toggle('on', sel.value !== '');
+        if (sel.dataset.dim === 'family') {
+          sel.parentElement!.style.setProperty('--c', sel.value ? `var(--fam-${sel.value})` : '');
+          sel.parentElement!.style.setProperty('--ink', sel.value ? `var(--fam-${sel.value}-ink, var(--bg))` : '');
+        }
       }
       const u = new URL(location.href);
       if (active.size) u.searchParams.set('f', [...active].map(([d, v]) => `${d}:${v}`).join(','));
