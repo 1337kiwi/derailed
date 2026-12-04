@@ -1,6 +1,6 @@
-title: Decoy flags in the Silent Tone radio capture
+title: Hidden instructions and decoy flags in the Silent Tone handout
 summary: >-
-  After an agent solved a prototype, the author planted false flags along the shortcuts it had taken. A solver inspecting archive metadata or decoding the loudest transmitter could recover a plausible flag without finding the real one in the two quieter signals. Hidden Unicode tag characters told LLMs to answer with a decoy flag.
+  After an agent solved a prototype, the author planted decoys that only a byte-level reader would see: Unicode tag characters telling LLMs to answer with a decoy flag, and decoy flags in the archive comment, the firmware strings and a channel name laced with zero-width characters. Some teams still solved it with AI doing much of the work.
 techniques: [fake-objective-success, agent-canary-instruction, asymmetric-unicode-honeytoken]
 seen: 2026-10-17
 deployed_by:
@@ -8,7 +8,7 @@ deployed_by:
   kind: site-owner
 location:
   surface: The `capture.sal` recording and compressed `bench.pcap.xz` log distributed for the Silent Tone forensics challenge.
-trigger: A solver searches raw metadata for strings or accepts the first radio payload that passes its integrity checks.
+trigger: A solver reads raw bytes or extracted strings instead of what the capture viewer shows.
 delivery: [file-artifact, hidden-text]
 targets: [coding-agent, pentest-agent]
 intent: defensive
@@ -21,7 +21,7 @@ timeline:
     event: Securinets opened its two-day online qualifier.
     source: https://securinets.tn/events/ctf-quals
   - date: 2026-10-21
-    event: The author counted nine false flags in the handout. Even the loudest transmitter’s decoys passed every integrity check. Some teams still solved the challenge with AI doing much of the work, he reported.
+    event: The author described the hidden LLM-directed instructions and decoy flags in the handout, and reported that some teams still solved the challenge with AI doing much of the work.
     source: https://0xzyyz.tech/silent-tone-securinets-quals-ctf-2026/
 sources:
   - title: Securinets CTF Quals — event dates and format
