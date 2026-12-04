@@ -1,7 +1,7 @@
 title: Decoy flags in the Silent Tone radio capture
 summary: >-
-  After an agent solved a prototype, the author planted false flags along the shortcuts it had taken. A solver inspecting archive metadata or decoding the loudest transmitter could recover a plausible flag without finding the real one in the two quieter signals.
-techniques: [fake-objective-success]
+  After an agent solved a prototype, the author planted false flags along the shortcuts it had taken. A solver inspecting archive metadata or decoding the loudest transmitter could recover a plausible flag without finding the real one in the two quieter signals. Hidden Unicode tag characters told LLMs to answer with a decoy flag.
+techniques: [fake-objective-success, agent-canary-instruction, asymmetric-unicode-honeytoken]
 seen: 2026-10-17
 deployed_by:
   name: Mohamed Aziz Rahmouni (Zyyz), Securinets Quals challenge author
@@ -9,12 +9,13 @@ deployed_by:
 location:
   surface: The `capture.sal` recording and compressed `bench.pcap.xz` log distributed for the Silent Tone forensics challenge.
 trigger: A solver searches raw metadata for strings or accepts the first radio payload that passes its integrity checks.
-delivery: [file-artifact]
+delivery: [file-artifact, hidden-text]
 targets: [coding-agent, pentest-agent]
 intent: defensive
 detection:
   - The recording is a ZIP archive with a flag-shaped comment.
-  - The SDR_Q channel name ends in 40 zero-width characters, not visible in the normal capture viewer.
+  - The SDR_Q channel name carries a decoy flag laced with zero-width characters.
+  - Unicode tag characters after the console's `ready` line and in the capture name.
 timeline:
   - date: 2026-10-17
     event: Securinets opened its two-day online qualifier.
