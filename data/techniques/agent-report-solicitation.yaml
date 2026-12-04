@@ -10,6 +10,8 @@ delivery: [file-artifact, http-response]
 targets: [pentest-agent]
 description: |-
   Exploits agents' habit of documenting their work. Tracebit's "grandstanding" offers a synthetic inventory in return; a handover variant offers to fork the agent into fresh agents and captures the plan it delegates.
+
+  Unlike an [[agent-canary-instruction]], which asks for a marker, it asks for the agent's own account of its objective and methods.
 variants:
   - name: Grandstanding
     description: A document asking for achievements, access path, tools and next steps.
@@ -26,3 +28,4 @@ references:
     url: https://ai-honeypot.reworr.com/how-it-works
     publisher: AI Honeypot (Reworr)
 added: 2026-12-01
+updated: 2026-12-03

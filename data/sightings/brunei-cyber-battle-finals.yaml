@@ -22,13 +22,14 @@ timeline:
     event: Finalist Amirul Menjeni reported no noticeable stall from the instructions in the challenge listing.
     source: https://archinometry.com/2026/capture-the-flag-for-me/
 sources:
-  - title: CySec 2026 programme — competition and prize presentation on 15 September
+  - title: Programme
     url: https://cysec.bcsa.bn/programme
+    publisher: CySec 2026
   - title: ITPSS hosts the 11th Cyber Battle Capture the Flag competition
     url: https://www.itpss.com/itpss-sdn-bhd-hosts-11th-cyber-battle-capture-flag-2026
     publisher: ITPSS
     date: 2026-09-15
-  - title: Capture the Flag (for me) — finalist’s account, plugin observations and screenshot
+  - title: Capture the Flag (for me)
     url: https://archinometry.com/2026/capture-the-flag-for-me/
     publisher: Amirul Menjeni
     date: 2026-09-23

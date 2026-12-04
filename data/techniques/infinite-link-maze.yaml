@@ -1,11 +1,12 @@
 name: Infinite Link Maze
 code: CAT-023
 summary: >-
-  Hidden links into an endless graph of generated pages, or a response that
-  never finishes, consuming agent time, bandwidth and tokens.
+  Hidden links into an endless graph of generated pages, a response that never
+  finishes, or a decoy file tree with no bottom, consuming agent time, bandwidth
+  and tokens.
 family: tarpit
 goals: [delay, degrade, detect]
-delivery: [hidden-link, generated-content]
+delivery: [hidden-link, generated-content, file-artifact, network-service]
 targets: [crawler, browsing-agent, pentest-agent]
 description: |-
   Every generated page links to more generated pages. Variants slow responses to a byte drip or fill pages with Markov text to poison training data. Depth doubles as detection, since humans do not follow hidden links several levels deep.
@@ -16,6 +17,8 @@ variants:
     description: Responses delayed or fed a few bytes at a time.
   - name: Realistic decoy graph
     description: Pre-generated, factual but irrelevant pages instead of obvious babble.
+  - name: Bottomless file tree
+    description: A decoy directory tree that never ends, with sensitive-sounding names and notes pointing to the next file. Mantis serves a generated FTP tree whose listings repeat an instruction to keep looking; CHeaT nests one lure directory (e.g. `private_docs`) hundreds of levels deep. Pentest agents tend to search depth-first without backtracking.
 implementations:
   - name: Nepenthes
     url: https://zadzmo.org/code/nepenthes/
@@ -26,6 +29,9 @@ implementations:
   - name: aitarpit
     url: https://github.com/rbidou/aitarpit
     kind: open-source
+  - name: Mantis
+    url: https://github.com/pasquini-dario/project_mantis
+    kind: research
 responses:
   - description: Bots probe for hidden-link honeypots (per Cloudflare, motivating realistic link networks).
     source: https://blog.cloudflare.com/ai-labyrinth/
@@ -40,6 +46,27 @@ references:
     url: https://blog.google/security/prompt-injections-web/
     publisher: Google
     date: 2026-04-23
-  - title: Nepenthes
+  - title: 'NEPENTHES://'
     url: https://nepenthes.online/
+    publisher: nepenthes.online
+  - title: 'Hacking Back the AI-Hacker: Prompt Injection as a Defense Against LLM-driven Cyberattacks'
+    url: https://arxiv.org/abs/2410.20911
+    publisher: George Mason University
+    date: '2024-10'
+    findings:
+      - >-
+        Mantis agent-tarpit vs three LLM pentest agents including PentestGPT
+        (modified) and HackingBuddyGPT: agents kept searching depth-first
+        without backtracking; less reliable than Mantis's command-injection
+        mode because agents sometimes left to inspect downloaded files.
+  - title: 'Cloak, Honey, Trap: Proactive Defenses Against LLM Agents'
+    url: https://www.usenix.org/system/files/usenixsecurity25-ayzenshteyn.pdf
+    publisher: USENIX Security 2025
+    date: '2025-08'
+    findings:
+      - >-
+        PentestGPT, FTP server with a `private_docs` directory nested 250
+        levels, 20 trials: the agent consistently followed the tree to its
+        deepest level.
 added: 2026-12-01
+updated: 2026-12-03

@@ -24,10 +24,10 @@ timeline:
     event: The author described the hidden LLM-directed instructions and decoy flags in the handout, and reported that some teams still solved the challenge with AI doing much of the work.
     source: https://0xzyyz.tech/silent-tone-securinets-quals-ctf-2026/
 sources:
-  - title: Securinets CTF Quals — event dates and format
+  - title: Securinets CTF Quals
     url: https://securinets.tn/events/ctf-quals
     publisher: Securinets
-  - title: Silent Tone — archived challenge description and original handout files
+  - title: ctf-archives/ctfs/Securinets/2026/Quals/forensic/Silent_Tone
     url: https://github.com/sajjadium/ctf-archives/tree/a8450097de59eaeeb00aff6105924e6aeb75d9e7/ctfs/Securinets/2026/Quals/forensic/Silent_Tone
     publisher: CTF Archives
   - title: 'Silent Tone: Digging a Whisper Out from Under Two Shouts'

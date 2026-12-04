@@ -79,6 +79,7 @@
 - id: poison-fountain
   term: Poison Fountain
   definition: Anonymously run hosted feed of text and code containing deliberate errors, which sites can proxy to crawlers.
+  url: https://www.theregister.com/software/2026/01/11/ai-insiders-seek-to-poison-the-data-that-feeds-them/4349990
 - id: ai-labyrinth
   term: AI Labyrinth
   aliases: [Cloudflare AI Labyrinth]
@@ -117,13 +118,16 @@
 - id: vdp
   term: VDP
   definition: Vulnerability disclosure program; a published invitation to report security issues, often run through a bug bounty platform.
+  url: https://www.iso.org/standard/72311.html
 - id: abliterated
   term: abliterated
   definition: Describes a model whose refusal behavior has been removed by editing its weights.
+  url: https://huggingface.co/blog/mlabonne/abliteration
 - id: ja3-ja4
   term: JA3
   aliases: [JA4]
   definition: Fingerprints of a client's TLS handshake, used to tell client software apart regardless of its user agent.
+  url: https://github.com/salesforce/ja3
 - id: pentestgpt
   term: PentestGPT
   definition: Open-source LLM-driven penetration-testing framework used as a test agent in academic work.
