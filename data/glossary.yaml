@@ -52,6 +52,10 @@
   term: MadPot
   definition: Amazon's distributed honeypot sensor network.
   url: https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+- id: beelzebub
+  term: Beelzebub
+  definition: Open-source honeypot framework that runs decoy services and logs how visitors interact with them.
+  url: https://github.com/beelzebub-labs/beelzebub
 - id: turingpot
   term: TuringPot
   definition: Tracebit's open-source honeypot that flags AI agents by how quickly they solve puzzles.
