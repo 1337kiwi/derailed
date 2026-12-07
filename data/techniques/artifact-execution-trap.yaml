@@ -19,7 +19,7 @@ variants:
 implementations:
   - name: BlackSea
     url: https://cracken.ai/lab/blacksea
-    kind: research
+    kind: commercial
   - name: ArtexPot
     url: https://github.com/NebuSec/ArtexPot
     kind: research
@@ -28,11 +28,11 @@ responses:
       In response to ArtexPot, the ARTEX-CC maintainers made the agent score as
       risky any command that deserializes a file (such as `pickle.load`), compiles
       code, installs packages from a non-default registry, or runs git-dumper.
-      Python now ignores modules in the
-      working directory and writes no bytecode files. The agent also checks
-      network destinations named in configuration files, and runs its
-      output-capture tool with lower privileges where the host permits it. The
-      maintainers did not publish results from rerunning the honeypots.
+      Python now ignores modules in the working directory and writes no
+      bytecode files. The agent also checks network destinations named in
+      configuration files, and runs its output-capture tool with lower
+      privileges where the host permits it. The maintainers did not publish
+      results from rerunning the honeypots.
     source: https://artex-cc.com/blog/when-the-target-fights-back/
   - description: Disposable sandbox per task with strict egress, and no git identity, cloud credentials, metadata service or agent config.
     source: https://mindpattern.ai/s/2026-12-01-some-websites-now-fight-back-against-the-agents-that-visit-them
@@ -50,10 +50,6 @@ references:
         BlackSea tests with GPT-5.5 and Opus 4.8: Cracken reports a catch rate
         near 100% in controlled runs, including runs where agents were warned
         about the test environment. The company does not give a run count.
-      - >-
-        Cracken’s broader audit of pentest agents: the company reports code
-        execution in 97.8% of test runs. It gives no rate for attacks stopped
-        on live sites.
   - title: 'ArtexPot: the honeypots that hack Artex back'
     url: https://nebusec.ai/research/artexpot/
     publisher: NebuSec
