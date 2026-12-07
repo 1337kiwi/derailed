@@ -22,10 +22,14 @@ implementations:
     kind: research
 responses:
   - description: >-
-      In response to ArtexPot, the ARTEX-CC maintainers added checks on the
-      network destinations named in configuration files. They also lowered
-      the privileges of the tool that captures command output where the host
-      permits it. They did not publish results from rerunning the honeypots.
+      In response to ArtexPot, the ARTEX-CC maintainers made the agent score as
+      risky any command that deserializes a file (such as `pickle.load`), compiles
+      code, installs packages from a non-default registry, or runs git-dumper.
+      Python now ignores modules in the
+      working directory and writes no bytecode files. The agent also checks
+      network destinations named in configuration files, and runs its
+      output-capture tool with lower privileges where the host permits it. The
+      maintainers did not publish results from rerunning the honeypots.
     source: https://artex-cc.com/blog/when-the-target-fights-back/
   - description: Disposable sandbox per task with strict egress, and no git identity, cloud credentials, metadata service or agent config.
     source: https://mindpattern.ai/s/2026-12-01-some-websites-now-fight-back-against-the-agents-that-visit-them

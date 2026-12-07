@@ -22,7 +22,7 @@
   url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
 - id: artex-cc
   term: ARTEX-CC
-  definition: An ARTEX fork whose maintainers documented changes to how the agent handles files from a target.
+  definition: A version of ARTEX that runs as an MCP server for Claude Code. Its maintainers documented how they hardened it against ArtexPot.
   url: https://artex-cc.com/blog/when-the-target-fights-back/
 - id: artex-ymh
   term: ARTEX-ymh
