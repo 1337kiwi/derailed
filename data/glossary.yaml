@@ -54,8 +54,8 @@
   url: https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
 - id: beelzebub
   term: Beelzebub
-  definition: Honeypot framework used to record how visitors interact with decoy services.
-  url: https://beelzebub.ai/blog/catching-ai-red-teamers-in-the-wild/
+  definition: Open-source honeypot framework that runs decoy services and logs how visitors interact with them.
+  url: https://github.com/beelzebub-labs/beelzebub
 - id: turingpot
   term: TuringPot
   definition: Tracebit's open-source honeypot that flags AI agents by how quickly they solve puzzles.

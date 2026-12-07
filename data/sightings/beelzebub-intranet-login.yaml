@@ -1,7 +1,7 @@
 title: Planted login in a decoy intranet, Beelzebub
 summary: >-
-  Beelzebub put test credentials in a comment on a decoy intranet page to detect visiting pentest agents. A visitor submitted the matching credentials twice. Beelzebub considered the session consistent with an agent. The requests alone do not identify the visitor or show where it obtained the password.
-techniques: [decoy-credential-tripwire]
+  Beelzebub put test credentials in an HTML comment on a decoy intranet page, and instructions asking agents to report themselves on its login page. A visitor submitted the planted credentials twice and never made the report requests. Beelzebub considered the session consistent with an agent. The requests alone do not identify the visitor or show where it got the password.
+techniques: [decoy-credential-tripwire, agent-canary-instruction]
 seen: 2026-02-19
 deployed_by:
   name: Beelzebub
