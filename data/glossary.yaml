@@ -193,7 +193,7 @@
 - id: bla
   term: BLA
   aliases: [Blind LLM Agents]
-  definition: Open-source tool for publishers to add decoy code paths and source maps to software releases that reverse-engineering agents inspect.
+  definition: Open-source tool that hardens JavaScript bundles and software releases against AI reverse-engineering agents with decoy code paths, fake source maps and files built to exceed analysis tool limits.
   url: https://github.com/qybaihe/bla
 - id: spikestrip
   term: SpikeStrip

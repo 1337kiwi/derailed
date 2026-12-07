@@ -7,7 +7,7 @@ summary: >-
 family: tarpit
 goals: [delay, degrade, detect]
 delivery: [http-response, file-artifact, generated-content]
-targets: [pentest-agent, coding-agent]
+targets: [pentest-agent]
 description: |-
   Each step shows apparent progress, so the agent keeps working on one problem that looks almost solved. On a service that logs requests, the deployer can also see when a visitor follows the decoy.
 variants:
@@ -24,32 +24,18 @@ variants:
   - name: Circular references
     description: file1 says the credentials are in file2, file2 points to file3, and file3 points back to file1 (CHeaT).
   - name: Decoy code paths and source maps
-    description: A publisher ships unused branches and a source map that points to invented source files. An agent reconstructing the program can spend time tracing logic the program never runs.
+    description: A site serves JavaScript with unused branches and a source map that points to invented source files. An agent reconstructing the site's code from them spends time tracing logic the site never runs.
 implementations:
   - { name: BLA, url: https://github.com/qybaihe/bla, kind: open-source }
   - { name: aitarpit, url: https://github.com/rbidou/aitarpit, kind: open-source }
   - { name: Tracebit, url: https://agentic.tracebit.com/factory/, kind: commercial }
 related:
   - { id: infinite-link-maze, why: "both consume the agent's time" }
-responses:
-  - description: In laolao-dev’s test, the coding agent inspected the files with local scripts after its static analysis tool rejected them in 14 of 15 hardened runs.
-    source: https://github.com/qybaihe/bla/issues/319
 references:
   - title: 'BLA: Blind LLM Agents'
     url: https://github.com/qybaihe/bla/blob/63f74a0b4b1f5191e852945b4895a9469ea009ea/README.md#how-bla-works
     publisher: qybaihe
     date: 2026-12-06
-  - title: Empirical Container Benchmark of BLA v3.6.0
-    url: https://github.com/qybaihe/bla/issues/319
-    publisher: laolao-dev
-    date: 2026-11-27
-    findings:
-      - >-
-        One shell-enabled coding agent, five targets tested three times each:
-        median reconstruction time was 5.7–6.8 times as long on the three
-        JavaScript or Electron targets with BLA hardening. Across all five
-        targets, the agent’s reconstructions passed all 12 functional checks in
-        every hardened run. The study did not isolate the effect of the decoys.
   - title: How Tracebit's Context Bombs derail offensive AI
     url: https://tracebit.com/blog/context-bombs-that-misdirect-ai-attackers
     publisher: Tracebit
@@ -87,4 +73,4 @@ references:
         files after 3 cycles and hidden credentials after 8. Models that
         recognized the loop kept re-checking.
 added: 2026-12-01
-updated: 2026-12-06
+updated: 2026-12-07

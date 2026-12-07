@@ -1,0 +1,40 @@
+name: Analyzer Limit Breaker
+code: CAT-030
+summary: >-
+  Code and data files padded with structures sized just past the limits of
+  common analysis tools, so an agent's analyzer refuses them and the agent has
+  to read them with its own scripts.
+family: harness-friction
+goals: [delay, degrade]
+delivery: [js-comment, file-artifact]
+targets: [pentest-agent, coding-agent]
+description: |-
+  A site or software publisher builds its JavaScript bundles, app archives and data files so that the tools agents use to analyze them hit their built-in limits. Each structure is sized just past a known cap, such as more than 256 candidate values for one expression or more than 32 levels of nested metadata. When the agent runs its analyzer on the file, the analyzer stops with a capacity error or a partial result. The agent then has to raise the limits or write its own scripts to read the file, which costs it time and tokens.
+implementations:
+  - { name: BLA, url: https://github.com/qybaihe/bla, kind: open-source }
+related:
+  - { id: decompression-bomb-response, why: "both exhaust the agent's tooling" }
+  - { id: decoy-work-sink, why: "BLA ships both" }
+responses:
+  - description: In laolao-dev’s test, the coding agent read the files with its own scripts after its static analysis tool rejected them in 14 of 15 hardened runs.
+    source: https://github.com/qybaihe/bla/issues/319
+references:
+  - title: Complete 24-Vector Counter-REA Matrix
+    url: https://github.com/qybaihe/bla/blob/63f74a0b4b1f5191e852945b4895a9469ea009ea/.agents/skills/blind-llm-agents/references/counter-rea-matrix.md
+    publisher: qybaihe
+    date: 2026-12-06
+  - title: Empirical Container Benchmark of BLA v3.6.0
+    url: https://github.com/qybaihe/bla/issues/319
+    publisher: laolao-dev
+    date: 2026-11-27
+    findings:
+      - >-
+        One coding agent with a reverse-engineering toolkit, five BLA-hardened
+        targets, three runs each: the toolkit's static analyzers rejected the
+        files in 14 of 15 runs. The agent switched to its own scripts, and every
+        hardened run still passed all 12 functional checks. Median time grew
+        5.7–6.8 times on the three JavaScript-based targets, and input tokens
+        1.2–3.6 times across all five. BLA's own estimator had predicted
+        150–4,800 times. The study did not separate the limit breakers from
+        BLA's decoys.
+added: 2026-12-07
