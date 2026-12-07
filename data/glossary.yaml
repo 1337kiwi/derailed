@@ -20,6 +20,10 @@
   term: ARTEX
   definition: Open-source autonomous AI penetration-testing framework, released July 2026. Forks remain in circulation after the original repository went private.
   url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+- id: artex-cc
+  term: ARTEX-CC
+  definition: A version of ARTEX that runs as an MCP server for Claude Code. Its maintainers documented how they hardened it against ArtexPot.
+  url: https://artex-cc.com/blog/when-the-target-fights-back/
 - id: artex-ymh
   term: ARTEX-ymh
   definition: A fork of ARTEX with honeypot-detection code, recovered from an open directory and analyzed by huntback.
@@ -28,6 +32,10 @@
   term: ARTEX-God
   definition: An ARTEX-derived agent recorded by the Reworr honeypot. No other public documentation.
   url: https://ai-honeypot.reworr.com/detections/2026-11-24-canada-gateway.html
+- id: blacksea
+  term: BlackSea
+  definition: Cracken’s commercial honeypot for autonomous AI attackers. Its lures lead an agent to run a planted tool, which executes code on the agent’s machine and reports back.
+  url: https://cracken.ai/lab/blacksea
 - id: artexpot
   term: ArtexPot
   definition: NebuSec's research honeypots that serve artifacts whose normal handling runs code in an ARTEX agent's environment.
@@ -52,6 +60,10 @@
   term: MadPot
   definition: Amazon's distributed honeypot sensor network.
   url: https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+- id: beelzebub
+  term: Beelzebub
+  definition: Open-source honeypot framework that runs decoy services and logs how visitors interact with them.
+  url: https://github.com/beelzebub-labs/beelzebub
 - id: turingpot
   term: TuringPot
   definition: Tracebit's open-source honeypot that flags AI agents by how quickly they solve puzzles.
