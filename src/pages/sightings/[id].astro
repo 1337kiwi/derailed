@@ -36,12 +36,12 @@ const ctx = await pageCtx();
 
   {d.detection.length > 0 && (
     <>
-      <h2>detection</h2>
+      <h2>Detection</h2>
       <pre><code>{d.detection.join('\n')}</code></pre>
     </>
   )}
 
-  <h2 id="timeline">timeline</h2>
+  <h2 id="timeline">Timeline</h2>
   <table class="evidence" role="table" aria-labelledby="timeline">
     <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">date</th><th scope="col" role="columnheader">event</th><th scope="col" role="columnheader">source</th></tr></thead>
     <tbody role="rowgroup">
@@ -57,7 +57,7 @@ const ctx = await pageCtx();
 
   {d.responses.length > 0 && (
     <>
-      <h2 id="countermeasures">countermeasures</h2>
+      <h2 id="countermeasures">Countermeasures</h2>
       <table class="evidence" role="table" aria-labelledby="countermeasures">
         <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">date</th><th scope="col" role="columnheader">by</th><th scope="col" role="columnheader">response</th><th scope="col" role="columnheader">source</th></tr></thead>
         <tbody role="rowgroup">
@@ -70,7 +70,7 @@ const ctx = await pageCtx();
   )}
 
 
-  <h2>sources</h2>
+  <h2>Sources</h2>
   <Refs items={d.sources} />
   <p class="muted mono" style="font-size:12px;margin-top:16px">added {d.added.iso}{d.updated && ` · updated ${d.updated.iso}`} · <a href={`/sightings/${s.id}.yaml`}>yaml</a></p>
 </Base>

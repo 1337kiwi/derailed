@@ -26,6 +26,7 @@ pnpm check      # type-check + build
 
 - `/`, `/sightings/`, `/taxonomy/`, `/about/`, `/contribute/`, `/api/`
 - `/api/techniques.json`, `/api/sightings.json`: the full dataset
+- `/llms.txt`: Markdown index of every technique and sighting for agents, generated from the data
 - `/techniques/<id>.yaml`, `/sightings/<id>.yaml`: source entries
 
 ## Deploy

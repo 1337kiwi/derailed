@@ -1,13 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { Content } from '../../CONTRIBUTING.md';
-import { REPO_URL } from '../lib/site';
 ---
-<Base title="contribute">
+<Base title="Contribute">
   <div class="prose">
     <Content />
   </div>
-  {REPO_URL && <p class="mono"><a href={REPO_URL}>{REPO_URL}</a></p>}
 </Base>
 
 <style>

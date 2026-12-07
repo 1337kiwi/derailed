@@ -4,15 +4,18 @@ import Filter from '../../components/Filter.astro';
 import Tag from '../../components/Tag.astro';
 import { sightings, techniques } from '../../lib/data';
 import { fmtDate } from '../../lib/format';
-import { INTENTS, INTENT_IDS } from '../../lib/taxonomy';
+import { facet } from '../../lib/facets';
+import { DELIVERY, INTENTS, TARGETS } from '../../lib/taxonomy';
 
 const seen = await sightings();
 const names = Object.fromEntries((await techniques()).map((t) => [t.id, t.data.name]));
-const chips = INTENT_IDS.filter((i) => seen.some((s) => s.data.intent === i)).map((i) => ({
-  f: `intent:${i}`,
-  label: INTENTS[i].label,
-  title: INTENTS[i].description,
-}));
+const byName = Object.fromEntries(Object.entries(names).sort((a, b) => a[1].localeCompare(b[1])).map(([id, label]) => [id, { label }]));
+const facets = [
+  facet('intent', INTENTS, seen.map((s) => s.data.intent)),
+  facet('technique', byName, seen.flatMap((s) => s.data.techniques.map((t) => t.id))),
+  facet('delivery', DELIVERY, seen.flatMap((s) => s.data.delivery)),
+  facet('target', TARGETS, seen.flatMap((s) => s.data.targets)),
+];
 const rowTags = (d: (typeof seen)[number]['data']) =>
   [
     `intent:${d.intent}`,
@@ -21,9 +24,9 @@ const rowTags = (d: (typeof seen)[number]['data']) =>
     ...d.targets.map((x) => `target:${x}`),
   ].join(' ');
 ---
-<Base title="sightings">
-  <h1>sightings</h1>
-  <Filter table="sightings" chips={chips} defaultSort="-seen">
+<Base title="Sightings">
+  <h1>Sightings</h1>
+  <Filter table="sightings" facets={facets} defaultSort="-seen">
     <table id="sightings">
       <thead>
         <tr><th data-key="seen" data-type="date">seen</th><th data-key="sighting">sighting</th><th data-key="deployed">deployed by</th><th data-key="technique">technique</th><th data-key="intent">intent</th></tr>

@@ -2,18 +2,27 @@
 // Rows carry namespaced tags ("family:tarpit goal:detect"). defaultSort names
 // the server-rendered order. Progressively enhance only this index's controls;
 // tags elsewhere remain links to the filtered index.
+import type { Facet } from '../lib/facets';
+
 interface Props {
   table: string;
-  chips: { f: string; label: string; title?: string }[];
+  facets: Facet[];
   defaultSort: string;
 }
-const { table, chips, defaultSort } = Astro.props;
+const { table, facets, defaultSort } = Astro.props;
 ---
 <div class="filter" data-filter-for={table} data-default-sort={defaultSort}>
   <label for={`filter-${table}`}>Filter {table}</label>
   <input id={`filter-${table}`} type="search" />
-  {chips.map((c) => <a class="t" href={`?f=${c.f}`} data-f={c.f} title={c.title}>{c.label}</a>)}
-  <span class="active" data-active></span>
+  {facets.map((f) => (
+    <label class="facet">
+      <span>{f.dim}</span>
+      <select data-dim={f.dim}>
+        <option value="">any</option>
+        {f.options.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+    </label>
+  ))}
   <span class="muted mono" data-count aria-hidden="true"></span>
   <span class="sr-only" data-status role="status" aria-atomic="true"></span>
 </div>
@@ -41,9 +50,27 @@ const { table, chips, defaultSort } = Astro.props;
     const input = box.querySelector('input')!;
     const count = box.querySelector<HTMLElement>('[data-count]')!;
     const status = box.querySelector<HTMLElement>('[data-status]')!;
-    const activeBox = box.querySelector<HTMLElement>('[data-active]')!;
+    const selects = [...box.querySelectorAll<HTMLSelectElement>('select[data-dim]')];
     const params = new URLSearchParams(location.search);
-    const active = new Set((params.get('f') ?? '').split(',').filter(Boolean));
+    // One value per dimension; a later value in the URL replaces an earlier one.
+    const active = new Map<string, string>();
+    for (const f of (params.get('f') ?? '').split(',').filter(Boolean)) {
+      const i = f.indexOf(':');
+      if (i > 0) active.set(f.slice(0, i), f.slice(i + 1));
+    }
+    // Drop values a select doesn't offer, so the URL and the controls agree.
+    for (const sel of selects) {
+      const v = active.get(sel.dataset.dim!);
+      if (v !== undefined && ![...sel.options].some(o => o.value === v)) active.delete(sel.dataset.dim!);
+    }
+    const split = (f: string) => [f.slice(0, f.indexOf(':')), f.slice(f.indexOf(':') + 1)] as const;
+    for (const sel of selects) {
+      sel.addEventListener('change', () => {
+        if (sel.value) active.set(sel.dataset.dim!, sel.value);
+        else active.delete(sel.dataset.dim!);
+        sync();
+      });
+    }
     const defaultSort = box.dataset.defaultSort ?? '';
     let sort = params.get('sort') ?? defaultSort;
     if (!heads.some(h => h.dataset.key === sort.replace(/^-/, ''))) sort = defaultSort;
@@ -54,18 +81,17 @@ const { table, chips, defaultSort } = Astro.props;
       b.textContent = text;
       return b;
     }
-    const labels = new Map<string, string>();
-    const toggles = [box, table].flatMap(root => [...root.querySelectorAll<HTMLAnchorElement>('a[data-f]')]).map(a => {
+    const toggles = [...table.querySelectorAll<HTMLAnchorElement>('a[data-f]')].map(a => {
       const f = a.dataset.f!;
-      const label = a.textContent!;
-      labels.set(f, label);
-      const b = button(label);
+      const [dim, value] = split(f);
+      const b = button(a.textContent!);
       b.className = a.className;
       b.title = a.title;
+      if (a.style.cssText) b.style.cssText = a.style.cssText;
       b.dataset.f = f;
       a.replaceWith(b);
       b.addEventListener('click', () => {
-        active.has(f) ? active.delete(f) : active.add(f);
+        active.get(dim) === value ? active.delete(dim) : active.set(dim, value);
         sync();
       });
       return b;
@@ -96,7 +122,7 @@ const { table, chips, defaultSort } = Astro.props;
       let shown = 0;
       for (const r of rows) {
         const tags = (r.dataset.tags ?? '').split(' ');
-        r.hidden = (q !== '' && !r.textContent!.toLowerCase().includes(q)) || ![...active].every(t => tags.includes(t));
+        r.hidden = (q !== '' && !r.textContent!.toLowerCase().includes(q)) || ![...active].every(([d, v]) => tags.includes(`${d}:${v}`));
         if (!r.hidden) shown++;
       }
       count.textContent = `${shown}/${rows.length}`;
@@ -104,25 +130,21 @@ const { table, chips, defaultSort } = Astro.props;
       const message = `${shown} of ${rows.length} ${table.id}.` + (sorted ? ` Sorted by ${sorted.textContent}, ${sorted.getAttribute('aria-sort')}.` : '');
       if (status.textContent !== message) status.textContent = message;
       for (const b of toggles) {
-        const pressed = active.has(b.dataset.f!);
+        const [dim, value] = split(b.dataset.f!);
+        const pressed = active.get(dim) === value;
         b.classList.toggle('on', pressed);
         b.setAttribute('aria-pressed', String(pressed));
       }
-      activeBox.replaceChildren(...[...active].map(f => {
-        const label = labels.get(f) ?? f.split(':').slice(1).join(':');
-        const name = `${f.split(':')[0]}: ${label}`;
-        const remove = button(`${name} ×`);
-        remove.className = 't on';
-        remove.setAttribute('aria-label', `Remove ${name} ×`);
-        remove.addEventListener('click', () => {
-          active.delete(f);
-          sync();
-          (activeBox.querySelector('button') ?? input).focus();
-        });
-        return remove;
-      }));
+      for (const sel of selects) {
+        sel.value = active.get(sel.dataset.dim!) ?? '';
+        sel.parentElement!.classList.toggle('on', sel.value !== '');
+        if (sel.dataset.dim === 'family') {
+          sel.parentElement!.style.setProperty('--c', sel.value ? `var(--fam-${sel.value})` : '');
+          sel.parentElement!.style.setProperty('--ink', sel.value ? `var(--fam-${sel.value}-ink, var(--bg))` : '');
+        }
+      }
       const u = new URL(location.href);
-      if (active.size) u.searchParams.set('f', [...active].join(','));
+      if (active.size) u.searchParams.set('f', [...active].map(([d, v]) => `${d}:${v}`).join(','));
       else u.searchParams.delete('f');
       if (sort !== defaultSort) u.searchParams.set('sort', sort);
       else u.searchParams.delete('sort');

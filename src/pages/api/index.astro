@@ -1,18 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="api">
-  <h1>api</h1>
+<Base title="API">
+  <h1>API</h1>
   <p class="sub">Static files, regenerated on every build. No auth, no rate limits.</p>
   <table>
     <thead><tr><th>path</th><th>returns</th></tr></thead>
     <tbody>
       <tr><td class="name"><a href="/api/techniques.json">/api/techniques.json</a></td><td>All techniques. Same fields as the YAML, plus <code>id</code> and <code>url</code>.</td></tr>
-      <tr><td class="name"><a href="/api/sightings.json">/api/sightings.json</a></td><td>All sightings, most recently seen first. <code>techniques</code> is a list of IDs;</td></tr>
+      <tr><td class="name"><a href="/api/sightings.json">/api/sightings.json</a></td><td>All sightings, most recently seen first. <code>techniques</code> is a list of IDs.</td></tr>
+      <tr><td class="name"><a href="/llms.txt">/llms.txt</a></td><td>Markdown index of every technique and sighting for agents, in the <a href="https://llmstxt.org/">llms.txt</a> format.</td></tr>
       <tr><td class="name">/techniques/&lt;id&gt;.yaml</td><td>Source YAML for one technique.</td></tr>
       <tr><td class="name">/sightings/&lt;id&gt;.yaml</td><td>Source YAML for one sighting.</td></tr>
     </tbody>
   </table>
-  <h2>dates</h2>
+  <h2>Dates</h2>
   <p>Dates are serialized at the precision of the source: <code>2026</code>, <code>2026-11</code>, <code>2026-11-30</code> or <code>2026-11-30T15:41Z</code>. A <code>*_approximate</code> or <code>approximate</code> flag means "on or before".</p>
 </Base>
