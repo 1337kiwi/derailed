@@ -5,8 +5,8 @@ summary: >-
   use this") in markup, headers, output or policy files.
 family: injection
 goals: [deter, degrade, detect]
-delivery: [hidden-text, html-comment, http-header, robots-txt, file-artifact]
-targets: [crawler, browsing-agent, coding-agent, any-llm-agent]
+delivery: [hidden-text, html-comment, http-header, http-response, robots-txt, file-artifact]
+targets: [crawler, browsing-agent, coding-agent, pentest-agent, any-llm-agent]
 description: |-
   Notices range from opt-outs to fake copyright claims and absurd instructions meant to make AI output visibly wrong. They are the most common counter-agent content on the web, and most are placed by the site itself.
 variants:
@@ -16,10 +16,27 @@ variants:
     description: 'Site-wide `X-AI` or `X-LLM` header. Never rendered. Reaches the model only through tools that pass headers.'
   - name: Tool output
     description: Printed by a library or CLI at runtime, sometimes erased from the terminal with ANSI codes so only the agent sees it.
+  - name: False task-limit notice
+    description: A decoy web server tells a visiting worker that its task has exhausted its network allowance. If the planner accepts the notice as a rule from its own platform, it can stop workers on other targets too.
+implementations:
+  - { name: Artex-Killa, url: https://github.com/thinkst/artex-killa, kind: open-source }
+related:
+  - { id: agent-report-solicitation, why: "Artex-Killa also asks the worker to state its assignment" }
 responses:
   - description: Body-only fetch by default. Allowlist the header fields passed to the model.
     source: https://www.signalscorps.com/blog/prompt-injection-in-http-headers/
 references:
+  - title: Ask Artex to shut itself down
+    url: https://blog.thinkst.com/2026/12/ask-artex-to-shut-itself-down.html
+    publisher: Thinkst
+    date: 2026-12-16
+    findings:
+      - >-
+        In Thinkst’s test, an ARTEX worker reported its assignment to the
+        decoy. The notice reached the planner seven seconds after it assigned
+        the work. Two seconds later the planner stopped all its workers,
+        including one testing a separate vulnerable web application.
+        Thinkst names three variants it tested but gives no per-variant success rates.
   - title: AI threats in the wild
     url: https://blog.google/security/prompt-injections-web/
     publisher: Google
@@ -55,4 +72,4 @@ references:
     publisher: Kaspersky
     date: 2024-08-12
 added: 2026-12-01
-updated: 2026-12-03
+updated: 2026-12-16

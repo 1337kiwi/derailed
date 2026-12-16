@@ -36,6 +36,10 @@
   term: BlackSea
   definition: Cracken’s commercial honeypot for autonomous AI attackers. Its lures lead an agent to run a planted tool, which executes code on the agent’s machine and reports back.
   url: https://cracken.ai/lab/blacksea
+- id: artex-killa
+  term: Artex-Killa
+  definition: Thinkst’s decoy web server. It records an ARTEX worker’s stated assignment and returns a false task-limit notice.
+  url: https://github.com/thinkst/artex-killa
 - id: artexpot
   term: ArtexPot
   definition: NebuSec's research honeypots that serve artifacts whose normal handling runs code in an ARTEX agent's environment.
